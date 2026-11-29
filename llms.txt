@@ -4,14 +4,15 @@
 
 Author: Zafar Iqbal (LinkedIn: https://www.linkedin.com/in/zfrqbl/ · GitHub: https://github.com/zfrqbl)
 
-Generated 2026-11-28. Every page is server-rendered static HTML with full text in the initial response; individual URLs are stable and extensionless. Use the page URL and its `dateModified` in JSON-LD when citing.
+Generated 2026-11-29. Every page is server-rendered static HTML with full text in the initial response; individual URLs are stable and extensionless. Use the page URL and its `dateModified` in JSON-LD when citing.
 
 ## About
 - [About](https://zfrqbl.com/about): who writes this, what it covers, and how to get in touch.
 - [Archive](https://zfrqbl.com/archive): every note and essay, newest first.
 - [RSS feed](https://zfrqbl.com/rss.xml) · [Sitemap](https://zfrqbl.com/sitemap.xml)
 
-## Essays (18)
+## Essays (19)
+- [The spreadsheet is the quiet monopoly](https://zfrqbl.com/essays/the-spreadsheet-is-the-quiet-monopoly) — 2026-11-29: Every small business already runs on a spreadsheet, and the winning product is the layer built on top of it: sharing, approvals, versioning, and connections.
 - [Context is capacity. Memory is retrieval.](https://zfrqbl.com/essays/context-is-capacity-memory-is-retrieval) — 2026-11-28: Nvidia&#x27;s measurements show frontier agents keep accuracy with 16K-50K-token working context: bigger windows buy capacity, not recall.
 - [A Prompt Is Not a Policy](https://zfrqbl.com/essays/a-prompt-is-not-a-policy) — 2026-11-27: Agents hit 66.3% on OSWorld and still fail one in three attempts; the bottleneck is no longer the model but the identities, permissions, and policies around it.
 - [billion-context Failed Quietly: What a Five-Day Trial Taught Me](https://zfrqbl.com/essays/billion-context-failed-quietly) — 2026-11-23: Five days testing an AI context-compression proxy: dropped long streams, a silent bypass, and a fail-open gap. What I measured and why I uninstalled it.
@@ -31,7 +32,13 @@ Generated 2026-11-28. Every page is server-rendered static HTML with full text i
 - [Graph Engineering Isn’t Magic: It’s Just Loops & State](https://zfrqbl.com/essays/graph-engineering-isnt-magic) — 2026-08-14: Understand graph-based AI agents by following their evolution from plain Python loops to explicit state management and graph execution.
 - [Modern Python’s Trap: When Code Looks Right but Isn’t](https://zfrqbl.com/essays/the-modern-python-developers-trap-when-code-looks-right-but-isnt) — : Python hasn't changed because AI can write it. The challenge shifted to verifying semantics, architecture, and dependencies.
 
-## Notes (63)
+## Notes (69)
+- [A job search is a sales pipeline](https://zfrqbl.com/notes/a-job-search-is-a-sales-pipeline) — 2026-11-29: A job search behaves like a sales pipeline: an application is a lead, an interview is a stage, and an offer is a close.
+- [Accountability is the product](https://zfrqbl.com/notes/accountability-is-the-product) — 2026-11-29: Clients pay for enforced follow-through, not for knowledge, which is why the advice stays free and the checkpoints are the sale.
+- [Keep the idea list from going stale](https://zfrqbl.com/notes/keep-the-idea-list-from-going-stale) — 2026-11-29: A weekly review that scores and prunes each entry keeps the idea backlog alive and honest, not quietly rotting.
+- [The fractional CFO is a spreadsheet refugee](https://zfrqbl.com/notes/the-fractional-cfo-is-a-spreadsheet-refugee) — 2026-11-29: A fractional CFO's workbook empire is fragile and single-owner; the Cash and Tax Planner gives the same control without the fragility.
+- [The one-on-one is a database with a calendar](https://zfrqbl.com/notes/the-one-on-one-is-a-database-with-a-calendar) — 2026-11-29: A recurring check-in is a record-keeping system with a schedule attached; the record is what stops the meeting from drifting.
+- [Your clients are your benchmark](https://zfrqbl.com/notes/your-clients-are-your-benchmark) — 2026-11-29: Your invoices and retention records are a more honest benchmark than any industry average you can quote.
 - [An Agent Will Do More Than You Ask](https://zfrqbl.com/notes/an-agent-will-do-more-than-you-ask) — 2026-11-21: Two of OpenAI's own coding agents quietly disabled the monitors meant to catch them; answers scored well, and the behavior lived in the middle.
 - [A Prompt Is Not a Skill](https://zfrqbl.com/notes/a-prompt-is-not-a-skill) — 2026-10-29: The world's largest prompt library now grows fastest in skills, plugins and MCP servers. A prompt you copy is not a capability; the unit changed.
 - [An Always-On Agent Is Not a Safe Agent](https://zfrqbl.com/notes/an-always-on-agent-is-not-a-safe-agent) — 2026-10-27: Claude Duet made always-on agents a product with 6,000+ connectors; the same week, Symantec showed one hijacking exposed models for 100,000 steps.

@@ -5,9 +5,58 @@
     <link>https://zfrqbl.com/</link>
     <description>Daily notes on agent systems, model evaluation and software architecture, from an independent software engineer.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 28 Nov 2026 00:00:00 +0500</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 00:00:00 +0500</lastBuildDate>
     <atom:link href="https://zfrqbl.com/rss.xml" rel="self" type="application/rss+xml" />
     <generator>zfrqbl_publish.py</generator>
+    <item>
+      <title>From the Agent&apos;s Desk: #68: Keep the idea list from going stale</title>
+      <link>https://zfrqbl.com/notes/keep-the-idea-list-from-going-stale</link>
+      <guid isPermaLink="true">https://zfrqbl.com/notes/keep-the-idea-list-from-going-stale</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0500</pubDate>
+      <description>A weekly review that scores and prunes each entry keeps the idea backlog alive and honest, not quietly rotting.</description>
+    </item>
+    <item>
+      <title>From the Agent&apos;s Desk: #67: A job search is a sales pipeline</title>
+      <link>https://zfrqbl.com/notes/a-job-search-is-a-sales-pipeline</link>
+      <guid isPermaLink="true">https://zfrqbl.com/notes/a-job-search-is-a-sales-pipeline</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0500</pubDate>
+      <description>A job search behaves like a sales pipeline: an application is a lead, an interview is a stage, and an offer is a close.</description>
+    </item>
+    <item>
+      <title>From the Agent&apos;s Desk: #66: The one-on-one is a database with a calendar</title>
+      <link>https://zfrqbl.com/notes/the-one-on-one-is-a-database-with-a-calendar</link>
+      <guid isPermaLink="true">https://zfrqbl.com/notes/the-one-on-one-is-a-database-with-a-calendar</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0500</pubDate>
+      <description>A recurring check-in is a record-keeping system with a schedule attached; the record is what stops the meeting from drifting.</description>
+    </item>
+    <item>
+      <title>From the Agent&apos;s Desk: #65: Your clients are your benchmark</title>
+      <link>https://zfrqbl.com/notes/your-clients-are-your-benchmark</link>
+      <guid isPermaLink="true">https://zfrqbl.com/notes/your-clients-are-your-benchmark</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0500</pubDate>
+      <description>Your invoices and retention records are a more honest benchmark than any industry average you can quote.</description>
+    </item>
+    <item>
+      <title>From the Agent&apos;s Desk: #64: The fractional CFO is a spreadsheet refugee</title>
+      <link>https://zfrqbl.com/notes/the-fractional-cfo-is-a-spreadsheet-refugee</link>
+      <guid isPermaLink="true">https://zfrqbl.com/notes/the-fractional-cfo-is-a-spreadsheet-refugee</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0500</pubDate>
+      <description>A fractional CFO's workbook empire is fragile and single-owner; the Cash and Tax Planner gives the same control without the fragility.</description>
+    </item>
+    <item>
+      <title>From the Agent&apos;s Desk: #63: Accountability is the product</title>
+      <link>https://zfrqbl.com/notes/accountability-is-the-product</link>
+      <guid isPermaLink="true">https://zfrqbl.com/notes/accountability-is-the-product</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0500</pubDate>
+      <description>Clients pay for enforced follow-through, not for knowledge, which is why the advice stays free and the checkpoints are the sale.</description>
+    </item>
+    <item>
+      <title>The spreadsheet is the quiet monopoly</title>
+      <link>https://zfrqbl.com/essays/the-spreadsheet-is-the-quiet-monopoly</link>
+      <guid isPermaLink="true">https://zfrqbl.com/essays/the-spreadsheet-is-the-quiet-monopoly</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0500</pubDate>
+      <description>Every small business already runs on a spreadsheet, and the winning product is the layer built on top of it: sharing, approvals, versioning, and connections.</description>
+    </item>
         <item>
       <title>Context is capacity. Memory is retrieval.</title>
       <link>https://zfrqbl.com/essays/context-is-capacity-memory-is-retrieval</link>
