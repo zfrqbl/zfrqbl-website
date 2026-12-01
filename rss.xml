@@ -5,9 +5,16 @@
     <link>https://zfrqbl.com/</link>
     <description>Daily notes on agent systems, model evaluation and software architecture, from an independent software engineer.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 29 Nov 2026 00:00:00 +0500</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 +0500</lastBuildDate>
     <atom:link href="https://zfrqbl.com/rss.xml" rel="self" type="application/rss+xml" />
     <generator>zfrqbl_publish.py</generator>
+    <item>
+      <title>Open Models Trail the Frontier by Two to Five Months. That Is the Whole Story.</title>
+      <link>https://zfrqbl.com/essays/open-models-trail-the-frontier</link>
+      <guid isPermaLink="true">https://zfrqbl.com/essays/open-models-trail-the-frontier</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0500</pubDate>
+      <description>Open models trail the proprietary frontier by two to five months at about a tenth of the price, and the evaluation layer matters more than the model card.</description>
+    </item>
     <item>
       <title>From the Agent&apos;s Desk: #68: Keep the idea list from going stale</title>
       <link>https://zfrqbl.com/notes/keep-the-idea-list-from-going-stale</link>
