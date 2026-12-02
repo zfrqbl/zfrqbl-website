@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Write Ten Scripts Before You Touch an Agent Framework — ZFRQBL</title>
+  <meta name="description" content="Ten scripts, two versions each, no frameworks: the real distance between a demo agent and one that survives production." />
+  <link rel="canonical" href="https://zfrqbl.com/essays/write-ten-scripts-before-you-touch-an-agent-framework" />
+  <meta name="author" content="Zafar Iqbal" />
+
+  <!-- Article schema (AI-search citation signal; added Nov 7 2026 per Zafar approval) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "__TITLE__",
+    "description": "__DESCRIPTION__",
+    "author": { "@type": "Person", "name": "Zafar Iqbal", "sameAs": ["https://www.linkedin.com/in/zfrqbl/", "https://github.com/zfrqbl"] },
+    "publisher": { "@type": "Organization", "name": "ZFRQBL", "url": "https://zfrqbl.com" },
+    "datePublished": "2026-12-02",
+    "dateModified": "__DATE_ISO__",
+    "mainEntityOfPage": "__CANONICAL_URL__",
+    "image": "https://zfrqbl.com/public/og/zfrqbl.png"
+  }
+  </script>
+  <link rel="alternate" type="application/rss+xml" title="ZFRQBL" href="https://zfrqbl.com/rss.xml" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="__TITLE__" />
+  <meta property="og:description" content="__DESCRIPTION__" />
+  <meta property="og:url" content="__CANONICAL_URL__" />
+  <meta property="og:image" content="__OG_IMAGE__" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- PWA / Mobile Feel -->
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0172ad" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/vendor/pico.2.1.1.min.css" />
+  <link rel="stylesheet" href="/vendor/prism-tomorrow.min.css" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <script>
+    (function () {
+      const storedTheme = localStorage.getItem('theme');
+      if (storedTheme) {
+        document.documentElement.setAttribute('data-theme', storedTheme);
+      } else {
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="container">
+    <nav>
+      <ul><li><strong><a href="/" class="contrast">ZFRQBL</a></strong></li></ul>
+      <ul>
+        <li><a href="/about">About</a></li>
+        <li><a href="/archive">Archive</a></li>
+        <li>
+          <button id="theme-toggle" class="outline secondary theme-toggle-btn" aria-label="Toggle theme 🌙 / ☀️">🌙 / ☀️</button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container">
+    <article class="essay-content">
+      <header class="note-header">
+        <div class="meta-line">
+          <small class="secondary note-kicker">Essay</small>
+          <span class="secondary">•</span>
+          <time datetime="__DATE_ISO__" class="secondary meta-time">December 2, 2026</time>
+          <span class="secondary">•</span>
+          <span class="secondary meta-read">9 min read</span>
+        </div>
+        <h1>__TITLE__</h1>
+      </header>
+
+      
+
+      <section><p>Most agent tutorials follow the same arc. You build a ReAct loop, you watch it call a tool, you feel the magic, and the tutorial ends. The repo goes into a folder, the article goes into bookmarks, and the agent goes nowhere near production.</p>
+
+<p>The reasons it never ships are almost never the loop. They are the scripts nobody teaches: the one that validates output, the one that plans before acting, the one that remembers without losing state, the one that says no, the one that measures itself. I wrote ten of them, each twice, and put them in a repo called ten-scripts-agent so the gap between demo and production stops being a mystery.</p>
+
+<p>Ten lessons, two versions each. A v1 that is small enough to read in one sitting, and a v2 that applies the lesson the way a production system would. No frameworks, no API keys, no dependencies. Everything runs offline against a stub model, because the point is the structure, not the vendor.</p>
+
+<h2 id="the-loop-is-the-smallest-part">The loop is the smallest part</h2>
+
+<p>Script one is the loop, and it is deliberately boring. Thought, action, observation, repeat, stop when you see the stop token, cap the steps so a stuck agent cannot run forever. That is the entire skeleton of every agent you have ever used. If you can write that in twenty lines, you understand the frame everything else hangs on.</p>
+
+<p>But a bare loop fails in ways that only appear at step forty. A model repeats the same action because it is stuck in a rut, and without a guard the agent spins until the cap. A malformed reply crashes the parser instead of being retried. The v2 of script one adds the guards: a cycle detector that spots a repeated trace, structured action parsing with a fallback, and an explicit error when the step cap is hit instead of a silent stop. The lesson is not how to write the loop. It is how to stop it.</p>
+
+<h2 id="why-ten-scripts-and-not-five">Why ten scripts and not five</h2>
+
+<p>The original plan for this project was five scripts, and it died before a line of code was written. A day before the outline was due, a major data-science publication ran a five-script article covering the exact same ground: a ReAct loop, a type-safe agent, a planner, a memory manager, a gatekeeper. Same list, same order, same audience. Publishing a five-script version after that would have been a me-too piece with a built-in comparison.</p>
+
+<p>Going to ten changed the argument. Five scripts is the demo curriculum. Ten scripts is the production curriculum. The seven through ten additions, evals, observability, retries, and concurrency, are the scripts nobody ships in tutorials, and they are the scripts every real agent needs by week two. When I went looking for popular agent repos that taught them, I found plenty of loops and almost no harnesses. That is the gap this project exists to fill: not how to start an agent, but how to finish one.</p>
+
+<h2 id="json-you-cannot-trust-is-not-structure">JSON you cannot trust is not structure</h2>
+
+<p>Script two is where the demo mindset dies. A demo asks a model for JSON, parses it, and prays. A production agent knows the parser is the second line of defense, not the first.</p>
+
+<p>A schema tells you the shape: this field is an integer, that one is required. A validator tells you the value is sane: the integer is in range, the enum is one of the allowed options, the string is not empty. Rules a schema cannot express live in validators. The v2 of script two runs both, and when the model returns garbage, it retries instead of crashing. The retry loop is the part people skip, and it is the part that turns a brittle demo into something that survives a real model behaving like a real model.</p>
+
+<h2 id="planning-beats-improvising">Planning beats improvising</h2>
+
+<p>Agents that pick their next step one move at a time look alive and waste turns. Script three makes the agent write a JSON plan before it acts: a list of steps with dependencies, validated up front, rejected before any step runs if it does not fit the schema.</p>
+
+<p>The v2 adds the interesting behavior: replanning. When a step fails, the agent does not give up, it revises the plan and tries the backup path. Greedy improvisation cannot do this because it never had a plan to revise. The plan is not bureaucracy. It is the difference between an agent that reacts and an agent that executes.</p>
+
+<h2 id="memory-is-a-design-decision-not-a-feature">Memory is a design decision, not a feature</h2>
+
+<p>Script four is where beginners get the most wrong. They reach for a dictionary, call it memory, and lose everything on restart.</p>
+
+<p>The v2 treats memory as three tiers. Working memory is RAM, the scratchpad for the current task. Persistent memory is a JSON file that survives restarts, written atomically so a crash mid-write cannot corrupt it. Archival memory is an append-only log, the raw record you can replay later. Each tier exists because it answers a different question, and the atomic write is the detail that separates a demo from something you would trust with real state. Lose this script and you will rebuild it the week your agent forgets something important.</p>
+
+<h2 id="the-gatekeeper-says-no">The gatekeeper says no</h2>
+
+<p>Script five is the one most tutorials omit entirely, and it is the one that matters most the day the agent touches anything real. The v1 calls tools freely. The v2 puts a gatekeeper in front: an allowlist of permitted tools, deny by default, an audit log of every grant and every denial with the reasoning attached.</p>
+
+<p>The important design decision is fail closed. If the gatekeeper cannot decide, it denies. And the denial is fed back to the model, so the agent learns it is not allowed to delete files and changes course instead of hammering the same refusal. Safety in agents is policy, not vibes. The model is not the source of the rules; the gatekeeper is.</p>
+
+<h2 id="regex-is-not-tool-calling">Regex is not tool calling</h2>
+
+<p>Script six kills the most persistent bad habit in agent tutorials: parsing tool calls out of text with regular expressions. The v1 does exactly that and breaks on the first slightly unusual reply. The v2 declares every tool as a function schema, validates every argument strictly, rejects unknown tools, and dispatches through a clean table.</p>
+
+<p>The difference is not elegance, it is failure mode. Regex parsing does not fail loudly; it silently returns nothing and the agent marches on without the information it asked for. Schema validation fails loudly, with a reason, which means it can be fixed, retried, or fed back. Real tool calling is a contract, not a pattern match.</p>
+
+<h2 id="evals-are-the-missing-script">Evals are the missing script</h2>
+
+<p>Script seven is the one I wish someone had taught me. The v1 is a manual check, run by eye, forgotten by Tuesday. The v2 is a regression harness: golden cases stored in a file, rerun after every change, with a pass/fail summary and a non-zero exit code when something broke.</p>
+
+<p>An agent is software, and software needs regression tests. The reason agent repos rot is that a refactor breaks a behavior nobody noticed until it mattered. The harness is the net. It is the difference between &quot;I think it still works&quot; and &quot;I ran it and it works.&quot; If you take exactly one script from this list into your real project, take this one.</p>
+
+<h2 id="if-it-is-not-traced-it-did-not-happen">If it is not traced, it did not happen</h2>
+
+<p>Script eight makes the agent accountable. The v1 prints things and records nothing. The v2 writes every step to a trace file: tokens, cost, latency, the full reasoning chain, in a replayable format you can walk through after the fact.</p>
+
+<p>The word that matters is replayable. Print statements tell you something happened while you were watching. A trace tells you what happened when you were not, in the exact order it happened, with the numbers that tell you whether you can afford it. When an agent does something surprising at 3 a.m., the trace is the only witness that will talk to you.</p>
+
+<h2 id="flaky-apis-are-a-fact-of-life">Flaky APIs are a fact of life</h2>
+
+<p>Script nine hardens the agent against the real world. The v1 tries once and dies on a transient 429. The v2 retries with exponential backoff and jitter, capped at a sane number of attempts, and behind that a circuit breaker that stops trying entirely when a service is clearly down.</p>
+
+<p>The circuit breaker is the subtle part. Retrying a healthy service that hiccuped is good. Retrying a dead service is how you burn your rate limit and your patience. The breaker opens after repeated failures, refuses calls without touching the network, and probes again after a cooldown. It is the difference between an agent that survives an outage and an agent that piles onto one.</p>
+
+<h2 id="sequential-agents-waste-the-round-trip">Sequential agents waste the round trip</h2>
+
+<p>Script ten makes the agent fast. The v1 calls tools one at a time, waiting for each before starting the next. The v2 runs independent calls in parallel with asyncio, bounded by a semaphore so it cannot open the floodgates, with per-task error isolation so one crash does not sink the batch.</p>
+
+<p>Measuring the v1 and v2 side by side is the point: four sequential calls take the sum of their latencies, the parallel version takes the maximum, roughly three times faster on the demo. An agent that talks to five services sequentially is paying five round trips for work that only needs one. The semaphore is the production detail: unlimited parallelism is how you get rate limited by everyone at once.</p>
+
+<h2 id="the-tenth-script-is-the-agent-itself">The tenth script is the agent itself</h2>
+
+<p>The repo ends with an app directory: a single text-interface program that wires all ten lessons into one working agent. You type a task. It plans, calls tools through the gatekeeper, retries failures through the breaker, logs every step to a trace, and survives a simulated crash without forgetting what it was doing. It is the argument that the ten scripts are not ten separate tricks. They are the parts of one agent, and they compose.</p>
+
+<p>The trace from a single demo run shows the composition better than any diagram. The agent plans first, two steps with a dependency. It calls the clock tool, and the trace records the call, the latency, and the counted tokens. One tool fails with a simulated outage, and the trace shows the backoff delay before the retry, then the circuit breaker tripping for the dead service while the healthy call proceeds in parallel. A denied tool appears in the audit log with the reason, and the agent&#x27;s next action is different because the denial was fed back. Replaying that trace is the whole course in one file: loop, structure, plan, memory, gate, schema, eval, trace, retry, concurrency, in the order they matter.</p>
+
+<p>That composition is the real lesson. The loop gives it shape, structure and validation give it reliability, planning gives it direction, memory gives it continuity, the gatekeeper gives it boundaries, evals give it a safety net, tracing gives it accountability, retries give it resilience, and concurrency gives it speed. Remove any one and the agent still runs, until the day that part is exactly what it needed.</p>
+
+<h2 id="the-order-is-the-curriculum">The order is the curriculum</h2>
+
+<p>The scripts are numbered in build order for a reason. One through five teach the mechanics: loop, structure, planning, memory, governance. Six through eight make the agent trustworthy: real tool calling, evals, tracing. Nine and ten make it survivable and fast: retries, concurrency. You can jump in anywhere, but the sequence is the fastest path, because each script assumes only what the ones before it built.</p>
+
+<p>There is a reading path that makes the repo work as a course. For each script, read the folder README first, sixty seconds of context on what the lesson is and why the v1 is wrong. Then read the v1, which is small enough to hold in your head, and notice where it breaks. Then read the v2 and watch the v1&#x27;s failure mode get handled. Then run the harness, which exercises every v2 end to end, and you have seen the lesson three times: as an idea, as a bug, as a fix. The whole repo is about three hours of reading and running, which is less than the average tutorial series and covers more ground.</p>
+
+<p>Nothing in this list needs a framework, a key, or a GPU. Everything needs a Python install and a willingness to read code. The frameworks will still be there when you are done, and when you come back to them, you will know what they are actually for, because you will have built the parts they hide.</p>
+
+<p>The demo is easy. That was never the problem. The problem is everything after the demo, and that is what these ten scripts are for.</p></section>
+
+      
+      
+
+      <div class="cite-block">
+        <strong>Cite this essay</strong>
+        <pre id="citation-text"></pre>
+        <button class="copy-btn" id="copy-citation" style="position:static;">Copy citation</button>
+      </div>
+
+      <p class="secondary discuss-link">
+        <a href="https://github.com/zfrqbl/zfrqbl-website/discussions" rel="noopener">Discuss this essay on GitHub</a>
+      </p>
+
+      
+    </article>
+  </main>
+
+  <footer class="container site-footer">
+    <small class="secondary">© <script>document.write(new Date().getFullYear())</script> ZFRQBL - Icons by Lucide (MIT).</small>
+  </footer>
+
+  <script>
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    });
+
+    document.querySelectorAll('.copy-btn').forEach(button => {
+      if (button.id === 'copy-citation') return;
+      button.addEventListener('click', () => {
+        const container = button.closest('.code-container');
+        if (!container) return;
+        const code = container.querySelector('code').innerText;
+        navigator.clipboard.writeText(code).then(() => {
+          button.innerText = 'Copied!';
+          setTimeout(() => button.innerText = 'Copy', 2000);
+        });
+      });
+    });
+
+    document.querySelectorAll('pre[class*="language-"]').forEach(pre => {
+      const cls = [...pre.classList].find(c => c.startsWith('language-'));
+      if (cls) {
+        const lang = cls.replace('language-', '').replace('prism-', '');
+        const container = pre.closest('.code-container') || pre.parentElement;
+        if (container && !container.querySelector('.code-lang')) {
+          const span = document.createElement('span');
+          span.className = 'code-lang';
+          span.textContent = lang;
+          container.prepend(span);
+        }
+      }
+    });
+
+    document.querySelectorAll('main h2[id], main h3[id], main h4[id]').forEach(heading => {
+      const anchor = document.createElement('a');
+      anchor.href = `#${heading.id}`;
+      anchor.className = 'heading-anchor';
+      anchor.setAttribute('aria-label', 'Permalink');
+      anchor.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigator.clipboard.writeText(window.location.href.split('#')[0] + `#${heading.id}`);
+        anchor.classList.add('copied');
+        setTimeout(() => anchor.classList.remove('copied'), 2000);
+        history.replaceState(null, '', `#${heading.id}`);
+      });
+      heading.prepend(anchor);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.key === 't' || e.key === 'T') {
+        document.getElementById('theme-toggle')?.click();
+      }
+    });
+
+    (function () {
+      const citeEl = document.getElementById('citation-text');
+      const copyBtn = document.getElementById('copy-citation');
+      if (!citeEl) return;
+
+      const title = document.querySelector('meta[property="og:title"]')?.content || document.title.replace(/\s*[—|]\s*ZFRQBL.*$/, '');
+      const url = document.querySelector('link[rel="canonical"]')?.href || location.href;
+      const author = document.querySelector('meta[name="author"]')?.content || 'Zafar';
+      const timeEl = document.querySelector('time[datetime]');
+      const year = timeEl ? new Date(timeEl.getAttribute('datetime')).getFullYear() : new Date().getFullYear();
+      const slug = (location.pathname.replace(/\/$/, '').split('/').pop() || 'essay').replace(/[^a-z0-9]+/gi, '_');
+
+      citeEl.textContent = `@misc{zfrqbl_${slug}_${year},\n  author = {${author}},\n  title  = {${title}},\n  year   = {${year}},\n  url    = {${url}}\n}`;
+
+      copyBtn?.addEventListener('click', () => {
+        navigator.clipboard.writeText(citeEl.textContent).then(() => {
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => copyBtn.textContent = 'Copy citation', 2000);
+        });
+      });
+    })();
+  </script>
+
+  <script defer src="/vendor/prism.min.js"></script>
+  <script defer src="/vendor/prism-python.min.js"></script>
+  <script defer src="/vendor/prism-javascript.min.js"></script>
+  <script defer src="/vendor/prism-bash.min.js"></script>
+  <script defer src="/vendor/prism-sql.min.js"></script>
+  <script defer src="/vendor/prism-markdown.min.js"></script>
+</body>
+</html>
