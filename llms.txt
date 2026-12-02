@@ -12,7 +12,7 @@ Generated 2026-12-02. Every page is server-rendered static HTML with full text i
 - [RSS feed](https://zfrqbl.com/rss.xml) · [Sitemap](https://zfrqbl.com/sitemap.xml)
 
 ## Essays (21)
-- [Write Ten Scripts Before You Touch an Agent Framework](https://zfrqbl.com/essays/write-ten-scripts-before-you-touch-an-agent-framework) — __DATE_ISO__: Ten scripts, two versions each, no frameworks: the real distance between a demo agent and one that survives production.
+- [Write Ten Scripts Before You Touch an Agent Framework](https://zfrqbl.com/essays/write-ten-scripts-before-you-touch-an-agent-framework) — 2026-12-02: Ten scripts, two versions each, no frameworks: the real distance between a demo agent and one that survives production.
 - [Open Models Trail the Frontier by Two to Five Months](https://zfrqbl.com/essays/open-models-trail-the-frontier) — 2026-12-01: Open models trail the proprietary frontier by two to five months at about a tenth of the price, and the evaluation layer matters more than the model card.
 - [The spreadsheet is the quiet monopoly](https://zfrqbl.com/essays/the-spreadsheet-is-the-quiet-monopoly) — 2026-11-29: Every small business already runs on a spreadsheet, and the winning product is the layer built on top of it: sharing, approvals, versioning, and connections.
 - [Context is capacity. Memory is retrieval.](https://zfrqbl.com/essays/context-is-capacity-memory-is-retrieval) — 2026-11-28: Nvidia&#x27;s measurements show frontier agents keep accuracy with 16K-50K-token working context: bigger windows buy capacity, not recall.
