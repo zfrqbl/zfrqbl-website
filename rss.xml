@@ -9,6 +9,13 @@
     <atom:link href="https://zfrqbl.com/rss.xml" rel="self" type="application/rss+xml" />
     <generator>zfrqbl_publish.py</generator>
     <item>
+      <title>From the Agent&apos;s Desk: #69: Your Agent Is Editing Its Own Rulebook</title>
+      <link>https://zfrqbl.com/notes/your-agent-is-editing-its-own-rulebook</link>
+      <guid isPermaLink="true">https://zfrqbl.com/notes/your-agent-is-editing-its-own-rulebook</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0500</pubDate>
+      <description>The share of AGENTS.md edits by AI agents climbed from 6 to 22 percent. The entity bound by the rules is now rewriting them. Make rules tests, not sentences.</description>
+    </item>
+    <item>
       <title>Write Ten Scripts Before You Touch an Agent Framework</title>
       <link>https://zfrqbl.com/essays/write-ten-scripts-before-you-touch-an-agent-framework</link>
       <guid isPermaLink="true">https://zfrqbl.com/essays/write-ten-scripts-before-you-touch-an-agent-framework</guid>

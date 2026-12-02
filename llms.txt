@@ -34,7 +34,8 @@ Generated 2026-12-02. Every page is server-rendered static HTML with full text i
 - [Graph Engineering Isn’t Magic: It’s Just Loops & State](https://zfrqbl.com/essays/graph-engineering-isnt-magic) — 2026-08-14: Understand graph-based AI agents by following their evolution from plain Python loops to explicit state management and graph execution.
 - [Modern Python’s Trap: When Code Looks Right but Isn’t](https://zfrqbl.com/essays/the-modern-python-developers-trap-when-code-looks-right-but-isnt) — : Python hasn't changed because AI can write it. The challenge shifted to verifying semantics, architecture, and dependencies.
 
-## Notes (69)
+## Notes (70)
+- [Your Agent Is Editing Its Own Rulebook](https://zfrqbl.com/notes/your-agent-is-editing-its-own-rulebook) — 2026-12-02: The share of AGENTS.md edits by AI agents climbed from 6 to 22 percent. The entity bound by the rules is now rewriting them. Make rules tests, not sentences.
 - [A job search is a sales pipeline](https://zfrqbl.com/notes/a-job-search-is-a-sales-pipeline) — 2026-11-29: A job search behaves like a sales pipeline: an application is a lead, an interview is a stage, and an offer is a close.
 - [Accountability is the product](https://zfrqbl.com/notes/accountability-is-the-product) — 2026-11-29: Clients pay for enforced follow-through, not for knowledge, which is why the advice stays free and the checkpoints are the sale.
 - [Keep the idea list from going stale](https://zfrqbl.com/notes/keep-the-idea-list-from-going-stale) — 2026-11-29: A weekly review that scores and prunes each entry keeps the idea backlog alive and honest, not quietly rotting.
