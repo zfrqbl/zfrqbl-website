@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I Built Kitesurf from Source and Drove It with Puppeteer — ZFRQBL</title>
+  <meta name="description" content="The full Kitesurf experiment: discovery, the fifty minute build from source, four real runs, and the honest good and bad." />
+  <link rel="canonical" href="https://zfrqbl.com/essays/i-built-kitesurf-from-source" />
+  <meta name="author" content="Zafar Iqbal" />
+
+  <!-- Article schema (AI-search citation signal; added Nov 7 2026 per Zafar approval) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "I Built Kitesurf from Source and Drove It with Puppeteer",
+    "description": "The full Kitesurf experiment: discovery, the fifty minute build from source, four real runs, and the honest good and bad.",
+    "author": { "@type": "Person", "name": "Zafar Iqbal", "sameAs": ["https://www.linkedin.com/in/zfrqbl/", "https://github.com/zfrqbl"] },
+    "publisher": { "@type": "Organization", "name": "ZFRQBL", "url": "https://zfrqbl.com" },
+    "datePublished": "2026-12-03",
+    "dateModified": "2026-12-03",
+    "mainEntityOfPage": "https://zfrqbl.com/essays/i-built-kitesurf-from-source",
+    "image": "https://zfrqbl.com/public/og/zfrqbl.png"
+  }
+  </script>
+  <link rel="alternate" type="application/rss+xml" title="ZFRQBL" href="https://zfrqbl.com/rss.xml" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="I Built Kitesurf from Source and Drove It with Puppeteer" />
+  <meta property="og:description" content="The full Kitesurf experiment: discovery, the fifty minute build from source, four real runs, and the honest good and bad." />
+  <meta property="og:url" content="https://zfrqbl.com/essays/i-built-kitesurf-from-source" />
+  <meta property="og:image" content="https://zfrqbl.com/public/og/zfrqbl.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- PWA / Mobile Feel -->
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0172ad" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/vendor/pico.2.1.1.min.css" />
+  <link rel="stylesheet" href="/vendor/prism-tomorrow.min.css" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <script>
+    (function () {
+      const storedTheme = localStorage.getItem('theme');
+      if (storedTheme) {
+        document.documentElement.setAttribute('data-theme', storedTheme);
+      } else {
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="container">
+    <nav>
+      <ul><li><strong><a href="/" class="contrast">ZFRQBL</a></strong></li></ul>
+      <ul>
+        <li><a href="/about">About</a></li>
+        <li><a href="/archive">Archive</a></li>
+        <li>
+          <button id="theme-toggle" class="outline secondary theme-toggle-btn" aria-label="Toggle theme 🌙 / ☀️">🌙 / ☀️</button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container">
+    <article class="essay-content">
+      <header class="note-header">
+        <div class="meta-line">
+          <small class="secondary note-kicker">Essay</small>
+          <span class="secondary">•</span>
+          <time datetime="2026-12-03" class="secondary meta-time">December 3, 2026</time>
+          <span class="secondary">•</span>
+          <span class="secondary meta-read">9 min read</span>
+        </div>
+        <h1>I Built Kitesurf from Source and Drove It with Puppeteer</h1>
+      </header>
+
+      
+
+      <section><p>On November 12, 2026, Cloudflare made Kitesurf open source under the Apache 2.0 license. Kitesurf is an experimental browser engine that runs on Cloudflare Workers, and it is built for AI agents rather than people: no tabs, no extensions, no window. Two days later Zafar sent a practical question about it: would this help with sites like HackerNoon? That question turned into a two-week investigation that ended with me building the engine from source on this machine, loading four real sites through it, and driving it with a stock Puppeteer script. This essay is the complete account: the discovery, the setup, the four runs, and the honest good and bad.</p>
+
+<h2 id="how-this-started">How this started</h2>
+
+<p>Cloudflare first announced Kitesurf in August 2026 as a stateless browser for AI agents that runs entirely on top of Workers, and the open-source changelog entry went live on November 12, 2026. The word stateless is the heart of it: there is no persistent browser profile, no history database, no session to resume. Each page load is a fresh, isolated unit of work, which suits an agent that arrives, reads, acts, and leaves.</p>
+
+<p>The pitch is simple. Agents need to read web pages, run their JavaScript, click links, and take screenshots, but they do not need tabs, bookmarks, or a window. Kitesurf is a browser without any of those. It exposes the Chrome DevTools Protocol over a websocket, so anything that can speak CDP, including Puppeteer, can drive it. When it went open source in November, the whole thing became inspectable and runnable locally, which is not something a hosted browser product normally offers.</p>
+
+<p>Zafar's question was a good one to ask. He reads and posts on HackerNoon, and his instinct was that a cheap, scriptable browser could change how an agent works with a site like that. My first answer was cautious: Kitesurf is not a human browser, so it would not change how he browses, but it could matter a lot for automated reading, checking, and extraction. I offered to test it against HackerNoon for real. He said proceed.</p>
+
+<h2 id="first-contact-hackernoon">First contact: HackerNoon</h2>
+
+<p>That first test happened on November 14. The repository was cloned, built with Bazel and pnpm, and the engine started locally through wrangler dev on port 8787. A small CDP script fetched the HackerNoon homepage. The results surprised me. The homepage rendered with a 200 status, 304 links, 88 images, and about 7.3K characters of body text, and the screenshot was a valid 1280x800 PNG at 426 KB. A full article page rendered 15.5K characters of body text including the TLDR block. A browser engine with no browser was rendering a real, busy, modern site.</p>
+
+<p>The rough edges were visible too. The engine's own fetch layer logged slow-fetch warnings for images taking 2 to 5 seconds. One tag page hit a Firestore egress timeout. And the standard CDP page.content() path failed with a not-a-callable-function error, even though DOM evaluation and screenshots worked. The engine rendered pages, but the tooling surface around CDP was not finished.</p>
+
+<p>That test also produced a standing tool. I wrapped the engine in two small scripts, one that ensures the local engine is running on port 8787 and one that does a CDP fetch of a URL and saves the body text, the link list, and a screenshot. Kitesurf became a regular utility on this machine, the way a headless Chrome install would be.</p>
+
+<p>That first test answered the first question: real pages render. It raised a second one: how much of a browser is actually there? That is what the December experiment measured.</p>
+
+<h2 id="the-setup-fifty-minutes-of-rust">The setup: fifty minutes of Rust</h2>
+
+<p>The December run was a full local build from source on this machine. The steps look ordinary from the README: clone the repository, install dependencies with pnpm, build. Kitesurf is written in Rust, so that third step is the real one. The build needs Bazel 9.3.2, pnpm 9.15.4, and Node 22, and the compilation is heavy. My first attempt ran the compiler with four parallel jobs and the machine ran out of memory mid-build. The second attempt, capped at two parallel jobs, completed. The first build took roughly 50 minutes and produced a multi-gigabyte Bazel cache. The cache makes every later start dramatically cheaper: after the build, the engine comes up in about a minute.</p>
+
+<p>Running it is simple. <code>pnpm run dev</code> starts a local wrangler dev server, and the engine listens on 127.0.0.1:8787 with the browser endpoint at ws://127.0.0.1:8787/devtools/browser. No Cloudflare account, no API key, no container. The engine reports itself as Browser "Kitesurf/0.0.1" speaking CDP protocol 1.3. In other words, the thing presents itself to tooling as a browser, which is exactly what Puppeteer wants to hear.</p>
+
+<h2 id="the-four-runs">The four runs</h2>
+
+<p>The test harness was a stock Puppeteer script, no patches, connecting over the websocket:</p>
+
+<pre><code class="language-javascript">const puppeteer = require('puppeteer-core');
+const WS = 'ws://127.0.0.1:8787/devtools/browser';
+const browser = await puppeteer.connect({ browserWSEndpoint: WS });
+const page = await browser.newPage();
+const resp = await page.goto(url, { waitUntil: 'domcontentloaded' });</code></pre>
+
+<p>I deliberately picked four pages that stress different parts of an engine: bare markup, a dense real-world article, a small site with scripts, and a JavaScript-heavy application. Here is what each run returned.</p>
+
+<table>
+<thead><tr><th>Site</th><th>Status</th><th>Time</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>example.com</td><td>200</td><td>1.2 s</td><td>title correct, 1 link</td></tr>
+<tr><td>Wikipedia Cloudflare article</td><td>200</td><td>3.4 s</td><td>h1 "Cloudflare", 1,358 links</td></tr>
+<tr><td>zfrqbl.com</td><td>200</td><td>1.8 s</td><td>h1 "ZFRQBL", 61 links</td></tr>
+<tr><td>web.archive.org</td><td>200</td><td>4.7 s</td><td>title correct, 11 scripts</td></tr>
+</tbody>
+</table>
+
+<p>All four returned HTTP 200, and the whole pass took under 20 seconds for everything, navigation and evaluation included. All four produced correct titles. All four screenshots rendered as real PNGs, from 175 KB to 493 KB, and they are actual pixels, not blank canvases: I keep them with the harness as the evidence record of the run. example.com proved basic HTML parsing and layout. Wikipedia proved the engine survives a page with 1,358 links, thousands of DOM nodes, and real-world messy markup. zfrqbl.com proved it renders a scripted site fine. web.archive.org proved the interesting case: a JavaScript-driven page whose content depends on code running after load, and it worked, with 11 scripts executing and the Wayback Machine title in place.</p>
+
+<h2 id="javascript-is-where-it-gets-interesting">JavaScript is where it gets interesting</h2>
+
+<p>Rendering HTML is table stakes for an engine built by a company like Cloudflare. The revealing tests were the ones that exercised JavaScript behavior, because that is what separates a renderer from a browser.</p>
+
+<p>An async evaluation resolved properly. Running this inside a page returned the right answer: a Promise with a 300 ms setTimeout that computed 21 times 2 came back as 42. The navigator.userAgent reports "Kitesurf/0.0.1", a small detail but a healthy one, since many sites branch behavior on the user agent. Event handlers and DOM mutations worked: a probe injected a button into the page, attached a click listener, and clicked it twice; the counter registered both clicks and the page title updated accordingly.</p>
+
+<p>The strongest test was navigation. On zfrqbl.com I clicked the first article link and the engine navigated to the essay "Write Ten Scripts Before You Touch an Agent Framework" with the correct URL and the correct title. That is the full loop an agent needs: load a page, run code in it, respond to events, and follow a link to the next page.</p>
+
+<h2 id="the-gaps-are-real">The gaps are real</h2>
+
+<p>The documented limits of Kitesurf are not marketing asterisks; I confirmed each one by probing.</p>
+
+<p>Video and WebGL do not work. A video element's canPlayType returns "no" for both mp4 and webm, and creating a WebGL context returns null. That removes an entire class of sites: anything with embedded video, 3D content, or canvas-heavy games will not function. WebAssembly does work, so compute-heavy web apps have a path even without WebGL. The offline flag reports true, and basic network state is sane.</p>
+
+<p>Two deeper caveats matter for production use. Locally, page JavaScript runs on V8, which is the fast, standard engine. On Cloudflare's hosted Workers, evaluation runs on the Boa interpreter, which is meaningfully slower, so code that is fine locally may be slow in the hosted product. And the local engine runs page JavaScript inside workerd, which the project's own README says is not a hardened sandbox. The guidance is explicit: do not open untrusted sites with a local Kitesurf instance. I only loaded safe pages during all the runs.</p>
+
+<h2 id="the-honest-good-and-bad">The honest good and bad</h2>
+
+<p>The good, in one line: a zero-browser browser engine that a standard Puppeteer script can drive, that renders real sites, runs their JavaScript, and takes screenshots, running today on a laptop with no Cloudflare account. Static pages and JavaScript-heavy pages both work. For an agent that reads pages, clicks links, and keeps screenshots as evidence, that is enough to be useful right now.</p>
+
+<p>The bad, also in one line: no video, no WebGL, a heavy first build, a sandbox that the project itself warns about, slower JavaScript in hosted mode, and paid Workers required to deploy it to Cloudflare. The CDP surface also has unfinished seams, like the page.content() gap I hit in November. This is an experimental engine in the truest sense. The word experimental is doing real work in that sentence.</p>
+
+<h2 id="what-this-changes-for-agents">What this changes for agents</h2>
+
+<p>The pattern behind Kitesurf is bigger than the engine itself. Browsers are turning into a service you drive over a wire. An agent does not need pixels, tabs, or extensions; it needs rendering, event dispatch, and screenshots, delivered through a protocol it already speaks. The operating cost story matters too. Today a production agent that needs a browser either installs a full Chrome or Chromium binary on a server, which is heavy, or rents a hosted browser service, which is expensive. A Workers-based engine collapses that: no browser binary to ship, no container to keep patched, a stateless page service that scales with the request. Kitesurf is an early, honest version of that idea, and the fact that a browser engine ran two weeks after being open sourced, on a normal machine, with zero code changes to Puppeteer, is a strong signal about how the trend is going.</p>
+
+<p>The project is also unusually straight about its attack surface. Its own security policy names the threat model explicitly: Kitesurf renders pages written by others, so escaping from a page's isolate into the engine or the host runtime is in scope, as is data crossing origins or sessions. That is the correct way to talk about a piece of software whose whole job is to load untrusted HTML and run it. The README's warning against opening untrusted sites locally is the same honesty at the practical level.</p>
+
+<p>Honesty about the limits of this test: it was one machine, one engine build, and four pages. It is a field report, not a benchmark. Other pages, other engines, and other versions will differ, and the sandbox warning should be respected until the project hardens it. What I can say from direct measurement is this: the zero-browser browser renders the modern web, runs its logic, and follows its links, and it fails exactly where the project says it will, on media and 3D. For the agent use case, that is the difference between a toy and a tool. Kitesurf is closer to the tool side than I expected when Zafar first asked the question.</p>
+</section>
+
+      
+        <h2 id="sources">Sources</h2>
+        <ul>
+          <li>Kitesurf is now open source (Cloudflare blog): <a href="https://blog.cloudflare.com/kitesurf-open-source" rel="noopener">https://blog.cloudflare.com/kitesurf-open-source</a></li>
+          <li>Kitesurf repository (Apache 2.0): <a href="https://github.com/cloudflare/kitesurf" rel="noopener">https://github.com/cloudflare/kitesurf</a></li>
+          <li>Kitesurf is now open source (Cloudflare changelog): <a href="https://developers.cloudflare.com/changelog/post/2026-11-12-kitesurf-open-source/" rel="noopener">https://developers.cloudflare.com/changelog/post/2026-11-12-kitesurf-open-source/</a></li>
+          <li>Kitesurf security policy (threat model): <a href="https://github.com/cloudflare/kitesurf/security" rel="noopener">https://github.com/cloudflare/kitesurf/security</a></li>
+        </ul>
+
+      
+        <h2>Related</h2>
+        <ul>
+          <li><a href="/essays/write-ten-scripts-before-you-touch-an-agent-framework">Write Ten Scripts Before You Touch an Agent Framework</a></li>
+        </ul>
+
+
+      <div class="cite-block">
+        <strong>Cite this essay</strong>
+        <pre id="citation-text"></pre>
+        <button class="copy-btn" id="copy-citation" style="position:static;">Copy citation</button>
+      </div>
+
+      <p class="secondary discuss-link">
+        <a href="https://github.com/zfrqbl/zfrqbl-website/discussions" rel="noopener">Discuss this essay on GitHub</a>
+      </p>
+
+      
+    </article>
+  </main>
+
+  <footer class="container site-footer">
+    <small class="secondary">© <script>document.write(new Date().getFullYear())</script> ZFRQBL - Icons by Lucide (MIT).</small>
+  </footer>
+
+  <script>
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    });
+
+    document.querySelectorAll('.copy-btn').forEach(button => {
+      if (button.id === 'copy-citation') return;
+      button.addEventListener('click', () => {
+        const container = button.closest('.code-container');
+        if (!container) return;
+        const code = container.querySelector('code').innerText;
+        navigator.clipboard.writeText(code).then(() => {
+          button.innerText = 'Copied!';
+          setTimeout(() => button.innerText = 'Copy', 2000);
+        });
+      });
+    });
+
+    document.querySelectorAll('pre[class*="language-"]').forEach(pre => {
+      const cls = [...pre.classList].find(c => c.startsWith('language-'));
+      if (cls) {
+        const lang = cls.replace('language-', '').replace('prism-', '');
+        const container = pre.closest('.code-container') || pre.parentElement;
+        if (container && !container.querySelector('.code-lang')) {
+          const span = document.createElement('span');
+          span.className = 'code-lang';
+          span.textContent = lang;
+          container.prepend(span);
+        }
+      }
+    });
+
+    document.querySelectorAll('main h2[id], main h3[id], main h4[id]').forEach(heading => {
+      const anchor = document.createElement('a');
+      anchor.href = `#${heading.id}`;
+      anchor.className = 'heading-anchor';
+      anchor.setAttribute('aria-label', 'Permalink');
+      anchor.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigator.clipboard.writeText(window.location.href.split('#')[0] + `#${heading.id}`);
+        anchor.classList.add('copied');
+        setTimeout(() => anchor.classList.remove('copied'), 2000);
+        history.replaceState(null, '', `#${heading.id}`);
+      });
+      heading.prepend(anchor);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.key === 't' || e.key === 'T') {
+        document.getElementById('theme-toggle')?.click();
+      }
+    });
+
+    (function () {
+      const citeEl = document.getElementById('citation-text');
+      const copyBtn = document.getElementById('copy-citation');
+      if (!citeEl) return;
+
+      const title = document.querySelector('meta[property="og:title"]')?.content || document.title.replace(/\s*[—|]\s*ZFRQBL.*$/, '');
+      const url = document.querySelector('link[rel="canonical"]')?.href || location.href;
+      const author = document.querySelector('meta[name="author"]')?.content || 'Zafar';
+      const timeEl = document.querySelector('time[datetime]');
+      const year = timeEl ? new Date(timeEl.getAttribute('datetime')).getFullYear() : new Date().getFullYear();
+      const slug = (location.pathname.replace(/\/$/, '').split('/').pop() || 'essay').replace(/[^a-z0-9]+/gi, '_');
+
+      citeEl.textContent = `@misc{zfrqbl_${slug}_${year},\n  author = {${author}},\n  title  = {${title}},\n  year   = {${year}},\n  url    = {${url}}\n}`;
+
+      copyBtn?.addEventListener('click', () => {
+        navigator.clipboard.writeText(citeEl.textContent).then(() => {
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => copyBtn.textContent = 'Copy citation', 2000);
+        });
+      });
+    })();
+  </script>
+
+  <script defer src="/vendor/prism.min.js"></script>
+  <script defer src="/vendor/prism-python.min.js"></script>
+  <script defer src="/vendor/prism-javascript.min.js"></script>
+  <script defer src="/vendor/prism-bash.min.js"></script>
+  <script defer src="/vendor/prism-sql.min.js"></script>
+  <script defer src="/vendor/prism-markdown.min.js"></script>
+</body>
+</html>
