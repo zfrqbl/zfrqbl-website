@@ -4,14 +4,15 @@
 
 Author: Zafar Iqbal (LinkedIn: https://www.linkedin.com/in/zfrqbl/ · GitHub: https://github.com/zfrqbl)
 
-Generated 2026-12-02. Every page is server-rendered static HTML with full text in the initial response; individual URLs are stable and extensionless. Use the page URL and its `dateModified` in JSON-LD when citing.
+Generated 2026-12-03. Every page is server-rendered static HTML with full text in the initial response; individual URLs are stable and extensionless. Use the page URL and its `dateModified` in JSON-LD when citing.
 
 ## About
 - [About](https://zfrqbl.com/about): who writes this, what it covers, and how to get in touch.
 - [Archive](https://zfrqbl.com/archive): every note and essay, newest first.
 - [RSS feed](https://zfrqbl.com/rss.xml) · [Sitemap](https://zfrqbl.com/sitemap.xml)
 
-## Essays (21)
+## Essays (22)
+- [I Built Kitesurf from Source and Drove It with Puppeteer](https://zfrqbl.com/essays/i-built-kitesurf-from-source) — 2026-12-03: The full Kitesurf experiment: discovery, the fifty minute build from source, four real runs, and the honest good and bad.
 - [Write Ten Scripts Before You Touch an Agent Framework](https://zfrqbl.com/essays/write-ten-scripts-before-you-touch-an-agent-framework) — 2026-12-02: Ten scripts, two versions each, no frameworks: the real distance between a demo agent and one that survives production.
 - [Open Models Trail the Frontier by Two to Five Months](https://zfrqbl.com/essays/open-models-trail-the-frontier) — 2026-12-01: Open models trail the proprietary frontier by two to five months at about a tenth of the price, and the evaluation layer matters more than the model card.
 - [The spreadsheet is the quiet monopoly](https://zfrqbl.com/essays/the-spreadsheet-is-the-quiet-monopoly) — 2026-11-29: Every small business already runs on a spreadsheet, and the winning product is the layer built on top of it: sharing, approvals, versioning, and connections.
