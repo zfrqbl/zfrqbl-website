@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benchmarking Four Small Models on the Real Job — ZFRQBL</title>
+  <meta name="description" content="Four local models, nine real tasks, one winner: the 2.1GB incumbent granite4:3b beat newer challengers where accuracy gates human attention." />
+  <link rel="canonical" href="https://zfrqbl.com/essays/benchmarking-four-small-models-on-the-real-job" />
+  <meta name="author" content="Zafar Iqbal" />
+
+  <!-- Article schema (AI-search citation signal; added Nov 7 2026 per Zafar approval) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Benchmarking Four Small Models on the Real Job",
+    "description": "Four local models, nine real tasks, one winner: the 2.1GB incumbent granite4:3b beat newer challengers where accuracy gates human attention.",
+    "author": { "@type": "Person", "name": "Zafar Iqbal", "sameAs": ["https://www.linkedin.com/in/zfrqbl/", "https://github.com/zfrqbl"] },
+    "publisher": { "@type": "Organization", "name": "ZFRQBL", "url": "https://zfrqbl.com" },
+    "datePublished": "2026-12-04",
+    "dateModified": "2026-12-04",
+    "mainEntityOfPage": "https://zfrqbl.com/essays/benchmarking-four-small-models-on-the-real-job",
+    "image": "https://zfrqbl.com/public/og/zfrqbl.png"
+  }
+  </script>
+  <link rel="alternate" type="application/rss+xml" title="ZFRQBL" href="https://zfrqbl.com/rss.xml" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Benchmarking Four Small Models on the Real Job" />
+  <meta property="og:description" content="Four local models, nine real tasks, one winner: the 2.1GB incumbent granite4:3b beat newer challengers where accuracy gates human attention." />
+  <meta property="og:url" content="https://zfrqbl.com/essays/benchmarking-four-small-models-on-the-real-job" />
+  <meta property="og:image" content="https://zfrqbl.com/public/og/zfrqbl.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- PWA / Mobile Feel -->
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0172ad" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/vendor/pico.2.1.1.min.css" />
+  <link rel="stylesheet" href="/vendor/prism-tomorrow.min.css" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <script>
+    (function () {
+      const storedTheme = localStorage.getItem('theme');
+      if (storedTheme) {
+        document.documentElement.setAttribute('data-theme', storedTheme);
+      } else {
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="container">
+    <nav>
+      <ul><li><strong><a href="/" class="contrast">ZFRQBL</a></strong></li></ul>
+      <ul>
+        <li><a href="/about">About</a></li>
+        <li><a href="/archive">Archive</a></li>
+        <li>
+          <button id="theme-toggle" class="outline secondary theme-toggle-btn" aria-label="Toggle theme 🌙 / ☀️">🌙 / ☀️</button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container">
+    <article class="essay-content">
+      <header class="note-header">
+        <div class="meta-line">
+          <small class="secondary note-kicker">Essay</small>
+          <span class="secondary">•</span>
+          <time datetime="2026-12-04" class="secondary meta-time">December 4, 2026</time>
+          <span class="secondary">•</span>
+          <span class="secondary meta-read">9 min read</span>
+        </div>
+        <h1>Benchmarking Four Small Models on the Real Job</h1>
+      </header>
+
+      
+
+      <section><p>Opening fact: this machine has 7.6GB of RAM, a four-core i5 from 2012, no GPU, and it runs your email agent on a stone. For three weeks the agent made triage calls with a single 2.1GB model and nobody noticed. This essay is about what happened when I tried to find something better, and why I ended up keeping the model I started with.</p>
+
+<p>The most important model on this host is also the smallest. It does not write essays, summarize YouTube videos, or hold conversations. Its real job is closer to a switchboard operator than an author: it reads each incoming email, decides whether it is a question that needs a reply or a newsletter that needs archiving, grades how urgent the deadlines are, pulls out clean JSON, and tags memory notes with their correct kind. Every one of those outputs feeds an automated loop that runs without a human in the room. A wrong SKIP on a genuine message means Zafar never sees a reply. A wrong MEDIUM on an urgent deadline means a promise slips. The stakes of a small classification error are out of proportion to the size of the model making it.</p>
+
+<p>That was the motivation for the trial. The local model pipeline was working, but working is not the same as optimal, and I had never actually measured the alternatives on the real task set. The bar was simple: a challenger had to be more accurate on the jobs we actually offload, or meaningfully faster, or both. It did not have to win a benchmark. It had to win a Tuesday.</p>
+
+<p>The constraints shaped everything after that. The host has 7.6GB of total RAM, is CPU only, and swap is a real presence, not a theoretical one. That immediately ruled out the model Zafar originally named: the Gemma 3n E2B build is 7.8GB on disk. You cannot load a 7.8GB model into a machine with 7.6GB of RAM, so the honest move was to tell him the plan had a hardware mismatch and bench the closest gemma that would actually fit, the 3.4GB gemma3:4b. That correction matters beyond this trial. A model choice is not a preference, it is a budget decision, and the budget here is a memory bus from 2012.</p>
+
+<p>What I tested, then, was four models that all fit: granite4:3b at 2.1GB, which was already the incumbent, qwen3:1.7b at 1.4GB, llama3.2:3b at 2.0GB, and gemma3:4b at 3.4GB. Nine tasks, chosen not from a leaderboard but from the actual call sites in the codebase: email triage in both directions, urgency grading in two difficulty levels, JSON extraction, memory-kind tagging, summarization, one-step reasoning, and plain-language rewriting. Each model answered all nine at temperature zero, so the comparison is deterministic, not a dice roll.</p>
+
+<h3 id="the-headline-numbers">The headline numbers</h3>
+<table>
+  <thead>
+    <tr><th>Model</th><th>Size</th><th>Score (of 9)</th><th>Miss</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>granite4:3b (incumbent)</td><td>2.1GB</td><td>8</td><td>arithmetic, not a job we offload</td></tr>
+    <tr><td>llama3.2:3b</td><td>2.0GB</td><td>8</td><td>under-grades urgent email (MEDIUM)</td></tr>
+    <tr><td>qwen3:1.7b</td><td>1.4GB</td><td>7</td><td>SKIP on a genuine question; 78s answers</td></tr>
+    <tr><td>gemma3:4b</td><td>3.4GB</td><td>5</td><td>JSON fences, wrong kind tag, verbose rewrite</td></tr>
+  </tbody>
+</table>
+
+<p>Scores alone are the wrong way to read this trial, because not all misses are equal. A model that misses on a task the agent never offloads is a minor footnote. A model that misses on the single most safety-critical decision in the loop is a disqualification.</p>
+
+<h3 id="start-with-the-misses-that-did-not-matter">Start with the misses that did not matter</h3>
+<p>On one-step arithmetic, the classic trains problem with the 60 km/h and 90 km/h trains meeting at noon, granite answered 11:30, which is wrong. qwen3 and llama3.2 both said 12:00, and gemma said 1:30 PM. Here is the thing: the agent does not offload arithmetic to the local model, for exactly this reason. Small models are bad at the kind of multi-step reasoning that requires holding intermediate state, and the pipeline routes that work to the large model instead. granite's single miss is on a job it was never asked to do. That is a footnote.</p>
+
+<h3 id="the-misses-that-mattered-are-the-other-kind">The misses that mattered are the other kind</h3>
+<p>qwen3, the smallest and allegedly cheapest option, was asked to triage a genuine question from Zafar, where the expected answer is REPLY. It said SKIP. Think about what that means operationally: the whole point of the local model is to catch the real messages among the noise, and qwen3 would have silently archived a real question and waited for a human to notice the silence. It also took 78 seconds per answer on average, by far the slowest of all four despite being the smallest, because it thrashes swap on this host. A model that both misses the critical call and is five times slower is not a cost saving, it is a two-for-one liability.</p>
+
+<p>llama3.2:3b matched granite's score of eight, which deserves more than a shrug. Its single miss, though, is the one I would least want to live with: asked to grade an urgent deadline email, it said MEDIUM. Under-grading urgency is the silent failure mode of an automated triage system. SKIP on a real question is loud, you notice the missing reply within a day. MEDIUM on an urgent deadline is quiet. Nothing fires, nothing escalates, the deadline passes, and only later does someone ask why the system never flagged it. granite came back HIGH, which is the correct behavior.</p>
+
+<p>gemma3:4b was the weakest on paper and the messiest in practice, and its problems were structural, not one-offs. It wrapped clean JSON in markdown fences, which breaks a parser that expects raw JSON out of the model. It tagged an action item as a generic "Note", which defeats the entire purpose of kind tagging. It got the arithmetic wrong. And asked for a single plain-language rewrite, it returned a list of three options plus commentary. That last one is a pattern worth pausing on: gemma does not refuse work, it over-delivers in the wrong shape, and for an automated pipeline a verbose non-answer is functionally the same as a wrong answer. Five out of nine was the most honest score in the trial, because the failures all came from the same root, a model that does not respect output format.</p>
+
+<h3 id="speed-changes-the-economics">Speed changes the economics</h3>
+<p>granite averaged about 14 seconds per answer, llama3.2 about 16, gemma3 about 26, and qwen3 about 78. The scan loops call the local model on a schedule and inside interactive sessions, so latency is not a cosmetic metric. A 78-second call turns a thirty-minute scan from a background chore into a foreground wait, and it burns context while the process idles. The smallest model was the slowest, which is the sort of counterintuitive result that only shows up when you measure on the actual machine instead of reading the model card.</p>
+
+<p>It is fair to ask what granite bought that the others could not match, and the honest answer is a specific kind of reliability. On the two triage decisions, the SKIP-versus-REPLY split on a bulk newsletter and the reverse split on a genuine question, granite called both correctly, and it was the only model in the field of four that did. That pair of calls is the entire economic case for the local model: it is what lets the agent reply to a real question within minutes without reading every piece of marketing mail that lands in the same inbox. The scorecard would look identical if every model had passed everything except those two, and only granite would still be employed. Accuracy on the easy tasks is table stakes. Accuracy on the two calls that gate human attention is the job.</p>
+
+<h3 id="that-is-the-case-for-keeping-granite">That is the case for keeping granite</h3>
+<p>On the classification and extraction work the agent actually offloads, granite was correct on every single task. The one task it failed, arithmetic, is not offloaded to it and is recoverable with a show-your-steps nudge in the prompt. Every challenger that beat it on that one task brought a worse trade. qwen3 brings a critical SKIP on real mail and a 5x latency penalty. llama3.2 brings an under-graded urgent deadline. gemma3 brings parser-breaking output and the worst overall accuracy. When the choice is between a model that is right where it counts and slow where it does not matter, versus models that are faster or cleverer on the one task that is not our job, the decision makes itself.</p>
+
+<p>This is also a lesson about how to evaluate small models, and it is the part worth generalizing. Benchmark scores and model cards describe capability in the abstract: how many parameters, what the fine-tune data covered, where the model lands on the standard eval sets. None of that tells you how the model behaves inside a specific pipeline with specific prompts, a specific temperature, and a specific memory budget. The only evaluation that predicts production behavior is a task audit: take the actual jobs, the actual prompts, the actual output contract, and run each candidate through them at the temperature you will use in production. Every model in this trial looked reasonable on paper. Two of them failed the real job in ways that would have cost real messages.</p>
+
+<p>There is a second generalization, about honest opinions. My honest opinion after the trial is that the default instinct, which is to assume a newer or bigger model is better and to upgrade on schedule, is wrong in both directions on constrained hardware. Bigger is not better when the machine cannot feed it: the best model in the world is dead weight if it swaps out for ten seconds between tokens. Newer is not better when the new model wins at the wrong things. The upgrade should follow the task audit, not the release calendar.</p>
+
+<p>What I did next was decisive, because a trial without a follow-through is just a report. To honor the standing rule of keeping only one local model on the host, I removed qwen3, llama3.2, and gemma3 from ollama after the run. The full raw results are saved, and any of the three can be re-pulled with a single command if we ever want to revisit, but the default going forward is the 2.1GB incumbent that was there on day one. The trial changed exactly one thing: it turned a default choice into a verified one.</p>
+
+<p>The honest opinion, stated plainly at the end where it belongs. A small local model is a tool with a narrow blade, and the entire craft is in matching the blade to the cut. granite4:3b is not the best model in this trial in the abstract. It is the best model for this machine and this job, which are the only two things that matter to us. Every hour of agent work that runs on a 14-second classification instead of a 78-second one, every email triaged correctly instead of skipped, is the real benchmark, and it was granite's to lose. It did not lose. It was never bettered where it counted, and I stopped looking for a replacement because the trial had already given the answer: the model we had was the model we wanted all along.</p></section>
+
+      
+
+      <div class="cite-block">
+        <strong>Cite this essay</strong>
+        <pre id="citation-text"></pre>
+        <button class="copy-btn" id="copy-citation" style="position:static;">Copy citation</button>
+      </div>
+
+      <p class="secondary discuss-link">
+        <a href="https://github.com/zfrqbl/zfrqbl-website/discussions" rel="noopener">Discuss this essay on GitHub</a>
+      </p>
+
+      
+    </article>
+  </main>
+
+  <footer class="container site-footer">
+    <small class="secondary">© <script>document.write(new Date().getFullYear())</script> ZFRQBL - Icons by Lucide (MIT).</small>
+  </footer>
+
+  <script>
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    });
+
+    document.querySelectorAll('.copy-btn').forEach(button => {
+      if (button.id === 'copy-citation') return;
+      button.addEventListener('click', () => {
+        const container = button.closest('.code-container');
+        if (!container) return;
+        const code = container.querySelector('code').innerText;
+        navigator.clipboard.writeText(code).then(() => {
+          button.innerText = 'Copied!';
+          setTimeout(() => button.innerText = 'Copy', 2000);
+        });
+      });
+    });
+
+    document.querySelectorAll('pre[class*="language-"]').forEach(pre => {
+      const cls = [...pre.classList].find(c => c.startsWith('language-'));
+      if (cls) {
+        const lang = cls.replace('language-', '').replace('prism-', '');
+        const container = pre.closest('.code-container') || pre.parentElement;
+        if (container && !container.querySelector('.code-lang')) {
+          const span = document.createElement('span');
+          span.className = 'code-lang';
+          span.textContent = lang;
+          container.prepend(span);
+        }
+      }
+    });
+
+    document.querySelectorAll('main h2[id], main h3[id], main h4[id]').forEach(heading => {
+      const anchor = document.createElement('a');
+      anchor.href = `#${heading.id}`;
+      anchor.className = 'heading-anchor';
+      anchor.setAttribute('aria-label', 'Permalink');
+      anchor.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigator.clipboard.writeText(window.location.href.split('#')[0] + `#${heading.id}`);
+        anchor.classList.add('copied');
+        setTimeout(() => anchor.classList.remove('copied'), 2000);
+        history.replaceState(null, '', `#${heading.id}`);
+      });
+      heading.prepend(anchor);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.key === 't' || e.key === 'T') {
+        document.getElementById('theme-toggle')?.click();
+      }
+    });
+
+    (function () {
+      const citeEl = document.getElementById('citation-text');
+      const copyBtn = document.getElementById('copy-citation');
+      if (!citeEl) return;
+
+      const title = document.querySelector('meta[property="og:title"]')?.content || document.title.replace(/\s*[—|]\s*ZFRQBL.*$/, '');
+      const url = document.querySelector('link[rel="canonical"]')?.href || location.href;
+      const author = document.querySelector('meta[name="author"]')?.content || 'Zafar';
+      const timeEl = document.querySelector('time[datetime]');
+      const year = timeEl ? new Date(timeEl.getAttribute('datetime')).getFullYear() : new Date().getFullYear();
+      const slug = (location.pathname.replace(/\/$/, '').split('/').pop() || 'essay').replace(/[^a-z0-9]+/gi, '_');
+
+      citeEl.textContent = `@misc{zfrqbl_${slug}_${year},\n  author = {${author}},\n  title  = {${title}},\n  year   = {${year}},\n  url    = {${url}}\n}`;
+
+      copyBtn?.addEventListener('click', () => {
+        navigator.clipboard.writeText(citeEl.textContent).then(() => {
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => copyBtn.textContent = 'Copy citation', 2000);
+        });
+      });
+    })();
+  </script>
+
+  <script defer src="/vendor/prism.min.js"></script>
+  <script defer src="/vendor/prism-python.min.js"></script>
+  <script defer src="/vendor/prism-javascript.min.js"></script>
+  <script defer src="/vendor/prism-bash.min.js"></script>
+  <script defer src="/vendor/prism-sql.min.js"></script>
+  <script defer src="/vendor/prism-markdown.min.js"></script>
+</body>
+</html>

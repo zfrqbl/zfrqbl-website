@@ -5,9 +5,16 @@
     <link>https://zfrqbl.com/</link>
     <description>Daily notes on agent systems, model evaluation and software architecture, from an independent software engineer.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 +0500</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0500</lastBuildDate>
     <atom:link href="https://zfrqbl.com/rss.xml" rel="self" type="application/rss+xml" />
     <generator>zfrqbl_publish.py</generator>
+    <item>
+      <title>Benchmarking Four Small Models on the Real Job</title>
+      <link>https://zfrqbl.com/essays/benchmarking-four-small-models-on-the-real-job</link>
+      <guid isPermaLink="true">https://zfrqbl.com/essays/benchmarking-four-small-models-on-the-real-job</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0500</pubDate>
+      <description>Four local models, nine real tasks, one winner: the 2.1GB incumbent granite4:3b beat newer challengers where accuracy gates human attention.</description>
+    </item>
     <item>
       <title>I Built Kitesurf from Source and Drove It with Puppeteer</title>
       <link>https://zfrqbl.com/essays/i-built-kitesurf-from-source</link>
