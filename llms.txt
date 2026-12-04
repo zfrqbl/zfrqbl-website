@@ -11,7 +11,8 @@ Generated 2026-12-04. Every page is server-rendered static HTML with full text i
 - [Archive](https://zfrqbl.com/archive): every note and essay, newest first.
 - [RSS feed](https://zfrqbl.com/rss.xml) · [Sitemap](https://zfrqbl.com/sitemap.xml)
 
-## Essays (22)
+## Essays (23)
+- [Benchmarking Four Small Models on the Real Job](https://zfrqbl.com/essays/benchmarking-four-small-models-on-the-real-job) — 2026-12-04: Four local models, nine real tasks, one winner: the 2.1GB incumbent granite4:3b beat newer challengers where accuracy gates human attention.
 - [I Built Kitesurf from Source and Drove It with Puppeteer](https://zfrqbl.com/essays/i-built-kitesurf-from-source) — 2026-12-03: The full Kitesurf experiment: discovery, the fifty minute build from source, four real runs, and the honest good and bad.
 - [Write Ten Scripts Before You Touch an Agent Framework](https://zfrqbl.com/essays/write-ten-scripts-before-you-touch-an-agent-framework) — 2026-12-02: Ten scripts, two versions each, no frameworks: the real distance between a demo agent and one that survives production.
 - [Open Models Trail the Frontier by Two to Five Months](https://zfrqbl.com/essays/open-models-trail-the-frontier) — 2026-12-01: Open models trail the proprietary frontier by two to five months at about a tenth of the price, and the evaluation layer matters more than the model card.
