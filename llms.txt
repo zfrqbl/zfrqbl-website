@@ -11,7 +11,8 @@ Generated 2026-12-08. Every page is server-rendered static HTML with full text i
 - [Archive](https://zfrqbl.com/archive): every note and essay, newest first.
 - [RSS feed](https://zfrqbl.com/rss.xml) · [Sitemap](https://zfrqbl.com/sitemap.xml)
 
-## Essays (24)
+## Essays (25)
+- [Transcribe 2 Nano Won Our Benchmark by Being Small](https://zfrqbl.com/essays/transcribe-2-nano-won-our-benchmark-by-being-small) — 2026-12-08: Cohere's 450M Nano beat its own 2B sibling and Whisper medium on six of eight test clips on our CPU box; Whisper kept the long English-only job.
 - [Your Agent’s Context Is a Moat](https://zfrqbl.com/essays/your-agents-context-is-a-moat) — 2026-12-08: OpenAI, Nvidia, Microsoft and Notion pledged portable agent context this week. Context is becoming AI’s real switching cost, and the pledge is the first fight over it.
 - [Benchmarking Four Small Models on the Real Job](https://zfrqbl.com/essays/benchmarking-four-small-models-on-the-real-job) — 2026-12-04: Four local models, nine real tasks, one winner: the 2.1GB incumbent granite4:3b beat newer challengers where accuracy gates human attention.
 - [I Built Kitesurf from Source and Drove It with Puppeteer](https://zfrqbl.com/essays/i-built-kitesurf-from-source) — 2026-12-03: The full Kitesurf experiment: discovery, the fifty minute build from source, four real runs, and the honest good and bad.

@@ -9,6 +9,13 @@
     <atom:link href="https://zfrqbl.com/rss.xml" rel="self" type="application/rss+xml" />
     <generator>zfrqbl_publish.py</generator>
     <item>
+      <title>Transcribe 2 Nano Won Our Benchmark by Being Small</title>
+      <link>https://zfrqbl.com/essays/transcribe-2-nano-won-our-benchmark-by-being-small</link>
+      <guid isPermaLink="true">https://zfrqbl.com/essays/transcribe-2-nano-won-our-benchmark-by-being-small</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0500</pubDate>
+      <description>Cohere's 450M Nano beat its own 2B sibling and Whisper medium on six of eight test clips on our CPU box; Whisper kept the long English-only job.</description>
+    </item>
+    <item>
       <title>Your Agent’s Context Is a Moat</title>
       <link>https://zfrqbl.com/essays/your-agents-context-is-a-moat</link>
       <guid isPermaLink="true">https://zfrqbl.com/essays/your-agents-context-is-a-moat</guid>

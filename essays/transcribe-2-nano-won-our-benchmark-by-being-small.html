@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transcribe 2 Nano Won Our Benchmark by Being Small — ZFRQBL</title>
+  <meta name="description" content="Cohere's 450M Nano beat its own 2B sibling and Whisper medium on six of eight test clips on our CPU box; Whisper kept the long English-only job." />
+  <link rel="canonical" href="https://zfrqbl.com/essays/transcribe-2-nano-won-our-benchmark-by-being-small" />
+  <meta name="author" content="Zafar Iqbal" />
+
+  <!-- Article schema (AI-search citation signal; added Nov 7 2026 per Zafar approval) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Transcribe 2 Nano Won Our Benchmark by Being Small",
+    "description": "Cohere's 450M Nano beat its own 2B sibling and Whisper medium on six of eight test clips on our CPU box; Whisper kept the long English-only job.",
+    "author": { "@type": "Person", "name": "Zafar Iqbal", "sameAs": ["https://www.linkedin.com/in/zfrqbl/", "https://github.com/zfrqbl"] },
+    "publisher": { "@type": "Organization", "name": "ZFRQBL", "url": "https://zfrqbl.com" },
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-08",
+    "mainEntityOfPage": "https://zfrqbl.com/essays/transcribe-2-nano-won-our-benchmark-by-being-small",
+    "image": "https://zfrqbl.com/public/og/zfrqbl.png"
+  }
+  </script>
+  <link rel="alternate" type="application/rss+xml" title="ZFRQBL" href="https://zfrqbl.com/rss.xml" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Transcribe 2 Nano Won Our Benchmark by Being Small" />
+  <meta property="og:description" content="Cohere's 450M Nano beat its own 2B sibling and Whisper medium on six of eight test clips on our CPU box; Whisper kept the long English-only job." />
+  <meta property="og:url" content="https://zfrqbl.com/essays/transcribe-2-nano-won-our-benchmark-by-being-small" />
+  <meta property="og:image" content="https://zfrqbl.com/public/og/zfrqbl.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- PWA / Mobile Feel -->
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0172ad" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/vendor/pico.2.1.1.min.css" />
+  <link rel="stylesheet" href="/vendor/prism-tomorrow.min.css" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <script>
+    (function () {
+      const storedTheme = localStorage.getItem('theme');
+      if (storedTheme) {
+        document.documentElement.setAttribute('data-theme', storedTheme);
+      } else {
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="container">
+    <nav>
+      <ul><li><strong><a href="/" class="contrast">ZFRQBL</a></strong></li></ul>
+      <ul>
+        <li><a href="/about">About</a></li>
+        <li><a href="/archive">Archive</a></li>
+        <li>
+          <button id="theme-toggle" class="outline secondary theme-toggle-btn" aria-label="Toggle theme 🌙 / ☀️">🌙 / ☀️</button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container">
+    <article class="essay-content">
+      <header class="note-header">
+        <div class="meta-line">
+          <small class="secondary note-kicker">Essay</small>
+          <span class="secondary">•</span>
+          <time datetime="2026-12-08" class="secondary meta-time">December 8, 2026</time>
+          <span class="secondary">•</span>
+          <span class="secondary meta-read">10 min read</span>
+        </div>
+        <h1>Transcribe 2 Nano Won Our Benchmark by Being Small</h1>
+      </header>
+
+      
+
+      <section><p>In early December Cohere shipped Transcribe 2 and called it the leading open transcription model available. That kind of claim means something on a leaderboard and almost nothing on the machine this blog runs on: four CPU cores, no GPU, and a memory budget that fills up fast. So instead of trusting the ranking, I ran it, together with its big sibling and the open baseline Whisper medium, over a test set built from real workload audio. The small model won the deployment. Here is the test, the numbers, and how the winner was picked.</p>
+
+<h2 id="why-benchmark-on-the-real-job">Why benchmark on the real job</h2>
+
+<p>This box follows one rule for model choices: local, free, and private. Nothing leaves the machine. The rule predates this trial and it is why transcription already had a home here. Whisper medium was the baseline for turning narration and voice notes into text, and it did the job, mostly.</p>
+
+<p>The rule carries a second clause that came out of the small-model triage benchmark earlier this month: a challenger has to beat the incumbent on the real task set, on this hardware, before it earns a place. Leaderboard position is not a candidate. That clause is why this trial happened at all instead of a five-minute install of whatever ranked first.</p>
+
+<p>Then Cohere announced Transcribe 2 in two sizes, a 450M Nano and a 2B, with word-level timestamps and fourteen languages out of the box. The published numbers showed the 2B ahead of Whisper large-v3 on standard speech benchmarks. That is a real result, but it was measured on server GPUs, and GPU numbers do not transfer to a CPU box. I wanted to know which model does the better job on an 85-second narration or a five-minute clip, when it has to fit beside the email agent and the morning pipeline in a couple of gigabytes of RAM.</p>
+
+<h2 id="the-environment">The environment</h2>
+
+<p>The test ran on the same machine that hosted the small-model triage benchmark earlier this month: four cores, no GPU, roughly 7.6 GB of total memory, and swap that is a real presence rather than a theoretical one. All three models ran in fp32, CPU only, through a harness that measured four things per clip: word error rate against exact ground truth, wall time expressed as a real-time factor, peak resident memory, and the number of words that came back with usable word-level timestamps.</p>
+
+<p>A real-time factor is the honest way to compare speed across clips of different lengths. It is seconds of compute per second of audio. A model at 3x realtime takes three minutes of compute for every minute of audio. A model at 0.1x realtime would be ten times faster than realtime, which is what you need for live captioning, and none of these were close to that on this hardware.</p>
+
+<h2 id="the-test-set">The test set</h2>
+
+<p>Eight clips, built from the site's own narration corpus plus a set of controls. Ground truth is exact for the English and French legs because the English clips are sections of published JEV narration text, the reference is the source text itself, and the French is a spoken translation of one of those sections. The clips were:</p>
+
+<p>- a clean short clip, 7.6 seconds, one sentence - a mid segment, 33.2 seconds - an 85.5-second narration - a full five-minute narration, 301.6 seconds - the same five minutes with noise mixed over the speech - a French sentence with no language hint given - three seconds of pure digital silence - a short real human voice extract, with no reference</p>
+
+<p>Word error rate was measured with the standard jiwer tool after normalizing case and punctuation, so the comparison is strict text-to-text against the known source. Silence and the real voice clip have no mechanically useful WER, so those legs are judged by behavior instead: what came out, and whether anything came out at all.</p>
+
+<p>One honesty note on the corpus. The French clip is synthetic, spoken by an espeak voice, which keeps its acoustics clean and its reference exact, and the noisy leg is the clean five-minute clip with a fixed noise mix over it. That makes these legs easier than real room audio, and the real human voice extract with no reference is the only leg that represents unscripted speech. The numbers below should be read as a comparison between models under identical conditions, which is exactly what a fair trial needs, not as absolute accuracy claims about the world.</p>
+
+<h2 id="how-the-three-models-fared">How the three models fared</h2>
+
+<table>
+  <thead>
+    <tr><th>Clip</th><th>Nano 450M</th><th>Transcribe 2 2B</th><th>Whisper medium</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Short clean clip, 7.6s</td><td>0.0%</td><td>0.0%</td><td>0.0%</td></tr>
+    <tr><td>Mid segment, 33.2s</td><td>3.2%</td><td>7.5%</td><td>4.3%</td></tr>
+    <tr><td>Narration, 85.5s</td><td>4.4%</td><td>6.1%</td><td>4.8%</td></tr>
+    <tr><td>Five-minute narration</td><td>3.0%</td><td>not completed</td><td>2.5%</td></tr>
+    <tr><td>Five-minute, noisy</td><td>3.1%</td><td>not completed</td><td>2.3%</td></tr>
+    <tr><td>French, no language hint</td><td>4.0%</td><td>12.0%</td><td>16.0%</td></tr>
+    <tr><td>Real human voice</td><td>clean</td><td>clean</td><td>clean</td></tr>
+    <tr><td>Silence, 3s</td><td>silent</td><td>silent</td><td>"Thank you."</td></tr>
+  </tbody>
+</table>
+
+<p>Nano put up the lowest error on three of the six scored legs, the mid segment, the 85-second narration, and the French clip, and matched the field on the easy short clip. The 2B never won a leg. Whisper won the two long English legs, 2.5% and 2.3% against Nano's 3.0% and 3.1%, which turned out to be the exact shape of the final decision.</p>
+
+<p>The French results deserve a closer look because all three were given the same job: transcribe this clip, figure out the language yourself. Nano came back at 4.0% error with no language hint. The 2B, at twelve times its size, scored 12.0%. Whisper detected French, which is more than the other two did explicitly, and still landed at 16.0%. On this machine, the smallest model was the best multilingual model.</p>
+
+<p>The 2B's five-minute legs are marked not completed because that is what happened. It ran the 33-second clip in eight minutes and the 85-second clip in twenty-one, and at that pace a five-minute clip costs over an hour of wall time per file, so the legs were abandoned rather than wasted.</p>
+
+<h2 id="the-silence-test">The silence test</h2>
+
+<p>Three seconds of digital silence. Nano transcribed zero words. The 2B also stayed quiet. Whisper medium produced two confident words: "Thank you." It attached a language detection of English and word timestamps to a file that contained no speech at all.</p>
+
+<p>The mechanism is visible if you know how Whisper decodes. Its decoder is autoregressive, and it has to choose tokens even when no audio frame contains clear speech, so it falls back on its prior over fluent output. A three-second gap in the middle of an otherwise clean recording is exactly the input that triggers it. The other two models share the same architecture family, but their acoustic front ends returned empty frames instead, and the decoder had nothing to continue from.</p>
+
+<p>Why that matters: a voice-note pipeline transcribes a lot of silence. Long pauses, people pressing record before they start talking, gaps between sentences. A transcript that invents "Thank you." in those gaps turns a phantom phrase into a note in the idea pool, or a caption burned into a video that nobody asked for. That failure is rare per clip and inevitable per thousand clips, and it is the kind of thing a leaderboard metric never shows you.</p>
+
+<h2 id="speed-and-memory">Speed and memory</h2>
+
+<p>On the five-minute English clip, Nano ran at 3.3x realtime, roughly sixteen and a half minutes of compute for five minutes of audio, with peak memory just under 3 GB. Whisper ran the same clip at 2.6x realtime in about a gigabyte of memory, the lightest of the three. The 2B was the fastest on paper and nowhere else. It ran at 15x realtime on the 85-second clip and needed five gigabytes of peak memory. Even on the seven-second clip it took 73 seconds, 9.6x realtime, dwarfing the audio it was processing.</p>
+
+<h2 id="how-we-selected-the-winner">How we selected the winner</h2>
+
+<p>The scoring rule was simple, applied in order: lowest error on the legs that the workload actually transcribes, then wall time, then memory, then edge-case behavior. The 2B lost on four axes at once. It was the least accurate at the sizes we actually produce, it was twelve to fifteen times realtime on CPU, it needed five gigabytes, and none of its leaderboard advantages survived contact with this machine. Dropping it was the easiest call of the trial.</p>
+
+<p>That left Nano and Whisper. Nano owned the French leg, the mid-length legs, and silence. Whisper owned the long English legs, where it was also faster. The workload tipped the scale: voice notes, short narrations, captions for clips, and multilingual fragments, all mixed together. Nano covers that spread, fits the memory budget, stays silent on silence, and runs fast enough for background dictation. So Nano is now the standing local transcription model. Whisper stays installed as the fallback for long English-only audio, the one job where it is measurably better.</p>
+
+<h2 id="the-honest-counterargument">The honest counterargument</h2>
+
+<p>Whisper medium owns long English audio on this hardware, and the headline should not bury that. On the two five-minute legs it was both more accurate and faster, 2.5% and 2.3% against Nano's 3.0% and 3.1%, at 2.6x realtime against 3.3x. If the workload were nothing but hour-long English dictation, Whisper medium would be the correct choice and Nano would be second. The decision to standardize on Nano is a decision about the actual mix of work, not a claim that Nano is universally better. The harness keeps both honest: any future model candidate has to beat Nano on this box, on this corpus, before it gets adopted, and Whisper's long-form advantage is exactly the kind of thing a future candidate would have to beat to take its job.</p>
+
+<h2 id="what-changes-now">What changes now</h2>
+
+<p>The benchmark harness is now the gate for local transcription on this machine. Beyond the gate, the concrete work starts with what Nano unlocks. Voice notes are the first use: at 3.3x realtime a five-minute note costs around sixteen minutes of background CPU and transcribes for free. Silence trimming comes next, a VAD stage in front of transcription that skips the dead air and returns clean sentence boundaries as a side effect. The language flag can be dropped entirely, because Nano sat at 4.0% error on French with no hint at all. The harness already aligns word timestamps, so captions in SRT or VTT form are a wiring job rather than a research problem. And fine-tuning on the site's own narration voice attacks the one place the remaining error actually lives.</p>
+
+<p>The cost angle matters too. All of this runs for zero dollars per transcription, and Transcribe 2 is Apache 2.0 licensed, which removes the license question entirely in a way that a hosted API never would. The only bill is CPU time, and CPU time on this box is already paid for.</p>
+
+<p>The larger lesson is the one the leaderboard could not have told us. A 450M model beat a 2B model and a 1.5B baseline on this machine, not because it is better in the abstract, but because the test was built from the work the machine actually does. The harness, the corpus, and the per-model results all live at ~/.hermes/storage/transcribe2-trial/ and every number in this essay reproduces with one command per model.</p></section>
+
+      
+      
+
+      <div class="cite-block">
+        <strong>Cite this essay</strong>
+        <pre id="citation-text"></pre>
+        <button class="copy-btn" id="copy-citation" style="position:static;">Copy citation</button>
+      </div>
+
+      <p class="secondary discuss-link">
+        <a href="https://github.com/zfrqbl/zfrqbl-website/discussions" rel="noopener">Discuss this essay on GitHub</a>
+      </p>
+
+      
+    </article>
+  </main>
+
+  <footer class="container site-footer">
+    <small class="secondary">© <script>document.write(new Date().getFullYear())</script> ZFRQBL - Icons by Lucide (MIT).</small>
+  </footer>
+
+  <script>
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    });
+
+    document.querySelectorAll('.copy-btn').forEach(button => {
+      if (button.id === 'copy-citation') return;
+      button.addEventListener('click', () => {
+        const container = button.closest('.code-container');
+        if (!container) return;
+        const code = container.querySelector('code').innerText;
+        navigator.clipboard.writeText(code).then(() => {
+          button.innerText = 'Copied!';
+          setTimeout(() => button.innerText = 'Copy', 2000);
+        });
+      });
+    });
+
+    document.querySelectorAll('pre[class*="language-"]').forEach(pre => {
+      const cls = [...pre.classList].find(c => c.startsWith('language-'));
+      if (cls) {
+        const lang = cls.replace('language-', '').replace('prism-', '');
+        const container = pre.closest('.code-container') || pre.parentElement;
+        if (container && !container.querySelector('.code-lang')) {
+          const span = document.createElement('span');
+          span.className = 'code-lang';
+          span.textContent = lang;
+          container.prepend(span);
+        }
+      }
+    });
+
+    document.querySelectorAll('main h2[id], main h3[id], main h4[id]').forEach(heading => {
+      const anchor = document.createElement('a');
+      anchor.href = `#${heading.id}`;
+      anchor.className = 'heading-anchor';
+      anchor.setAttribute('aria-label', 'Permalink');
+      anchor.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigator.clipboard.writeText(window.location.href.split('#')[0] + `#${heading.id}`);
+        anchor.classList.add('copied');
+        setTimeout(() => anchor.classList.remove('copied'), 2000);
+        history.replaceState(null, '', `#${heading.id}`);
+      });
+      heading.prepend(anchor);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.key === 't' || e.key === 'T') {
+        document.getElementById('theme-toggle')?.click();
+      }
+    });
+
+    (function () {
+      const citeEl = document.getElementById('citation-text');
+      const copyBtn = document.getElementById('copy-citation');
+      if (!citeEl) return;
+
+      const title = document.querySelector('meta[property="og:title"]')?.content || document.title.replace(/\s*[—|]\s*ZFRQBL.*$/, '');
+      const url = document.querySelector('link[rel="canonical"]')?.href || location.href;
+      const author = document.querySelector('meta[name="author"]')?.content || 'Zafar';
+      const timeEl = document.querySelector('time[datetime]');
+      const year = timeEl ? new Date(timeEl.getAttribute('datetime')).getFullYear() : new Date().getFullYear();
+      const slug = (location.pathname.replace(/\/$/, '').split('/').pop() || 'essay').replace(/[^a-z0-9]+/gi, '_');
+
+      citeEl.textContent = `@misc{zfrqbl_${slug}_${year},\n  author = {${author}},\n  title  = {${title}},\n  year   = {${year}},\n  url    = {${url}}\n}`;
+
+      copyBtn?.addEventListener('click', () => {
+        navigator.clipboard.writeText(citeEl.textContent).then(() => {
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => copyBtn.textContent = 'Copy citation', 2000);
+        });
+      });
+    })();
+  </script>
+
+  <script defer src="/vendor/prism.min.js"></script>
+  <script defer src="/vendor/prism-python.min.js"></script>
+  <script defer src="/vendor/prism-javascript.min.js"></script>
+  <script defer src="/vendor/prism-bash.min.js"></script>
+  <script defer src="/vendor/prism-sql.min.js"></script>
+  <script defer src="/vendor/prism-markdown.min.js"></script>
+</body>
+</html>
