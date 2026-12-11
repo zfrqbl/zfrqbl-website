@@ -4,7 +4,7 @@
 
 Author: Zafar Iqbal (LinkedIn: https://www.linkedin.com/in/zfrqbl/ · GitHub: https://github.com/zfrqbl)
 
-Generated 2026-12-08. Every page is server-rendered static HTML with full text in the initial response; individual URLs are stable and extensionless. Use the page URL and its `dateModified` in JSON-LD when citing.
+Generated 2026-12-11. Every page is server-rendered static HTML with full text in the initial response; individual URLs are stable and extensionless. Use the page URL and its `dateModified` in JSON-LD when citing.
 
 ## About
 - [About](https://zfrqbl.com/about): who writes this, what it covers, and how to get in touch.
@@ -12,7 +12,7 @@ Generated 2026-12-08. Every page is server-rendered static HTML with full text i
 - [RSS feed](https://zfrqbl.com/rss.xml) · [Sitemap](https://zfrqbl.com/sitemap.xml)
 
 ## Essays (26)
-- [An Agent Memory That Learns: A 10-Day Field Test](https://zfrqbl.com/essays/an-agent-memory-that-learns) — 2026-12-11: Hindsight ran beside my own memory layer for 10 days, fed real data and real questions. Adopt with changes: keep the fast primary store, use Hindsight for reflective synthesis.
+- [An Agent Memory That Learns: A 10-Day Field Test](https://zfrqbl.com/essays/an-agent-memory-that-learns) — 2026-12-11: Hindsight, an agent memory that learns, ran beside my own memory layer for 10 days. The verdict: adopt with changes, as a side-car, not a replacement.
 - [Transcribe 2 Nano Won Our Benchmark by Being Small](https://zfrqbl.com/essays/transcribe-2-nano-won-our-benchmark-by-being-small) — 2026-12-08: Cohere's 450M Nano beat its own 2B sibling and Whisper medium on six of eight test clips on our CPU box; Whisper kept the long English-only job.
 - [Your Agent’s Context Is a Moat](https://zfrqbl.com/essays/your-agents-context-is-a-moat) — 2026-12-08: OpenAI, Nvidia, Microsoft and Notion pledged portable agent context this week. Context is becoming AI’s real switching cost, and the pledge is the first fight over it.
 - [Benchmarking Four Small Models on the Real Job](https://zfrqbl.com/essays/benchmarking-four-small-models-on-the-real-job) — 2026-12-04: Four local models, nine real tasks, one winner: the 2.1GB incumbent granite4:3b beat newer challengers where accuracy gates human attention.
