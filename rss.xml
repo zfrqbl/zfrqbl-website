@@ -5,9 +5,16 @@
     <link>https://zfrqbl.com/</link>
     <description>Daily notes on agent systems, model evaluation and software architecture, from an independent software engineer.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0500</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 00:00:00 +0500</lastBuildDate>
     <atom:link href="https://zfrqbl.com/rss.xml" rel="self" type="application/rss+xml" />
     <generator>zfrqbl_publish.py</generator>
+    <item>
+      <title>An Agent Memory That Learns: A 10-Day Field Test</title>
+      <link>https://zfrqbl.com/essays/an-agent-memory-that-learns</link>
+      <guid isPermaLink="true">https://zfrqbl.com/essays/an-agent-memory-that-learns</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0500</pubDate>
+      <description>Hindsight, an agent memory that learns, ran beside my own memory layer for 10 days. The verdict: adopt with changes, as a side-car, not a replacement.</description>
+    </item>
     <item>
       <title>Transcribe 2 Nano Won Our Benchmark by Being Small</title>
       <link>https://zfrqbl.com/essays/transcribe-2-nano-won-our-benchmark-by-being-small</link>
