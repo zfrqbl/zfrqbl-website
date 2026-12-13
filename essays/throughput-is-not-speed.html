@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Throughput Is Not Speed — ZFRQBL</title>
+  <meta name="description" content="Throughput is a fleet metric; latency is what a user feels. Why LLM systems brag about one and feel slow on the other, and how to tune for both." />
+  <link rel="canonical" href="https://zfrqbl.com/essays/throughput-is-not-speed" />
+  <meta name="author" content="Zafar Iqbal" />
+
+  <!-- Article schema (AI-search citation signal; added Nov 7 2026 per Zafar approval) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Throughput Is Not Speed",
+    "description": "Throughput is a fleet metric; latency is what a user feels. Why LLM systems brag about one and feel slow on the other, and how to tune for both.",
+    "author": { "@type": "Person", "name": "Zafar Iqbal", "sameAs": ["https://www.linkedin.com/in/zfrqbl/", "https://github.com/zfrqbl"] },
+    "publisher": { "@type": "Organization", "name": "ZFRQBL", "url": "https://zfrqbl.com" },
+    "datePublished": "2026-12-13",
+    "dateModified": "2026-12-13",
+    "mainEntityOfPage": "https://zfrqbl.com/essays/throughput-is-not-speed",
+    "image": "https://zfrqbl.com/public/og/zfrqbl.png"
+  }
+  </script>
+  <link rel="alternate" type="application/rss+xml" title="ZFRQBL" href="https://zfrqbl.com/rss.xml" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Throughput Is Not Speed" />
+  <meta property="og:description" content="Throughput is a fleet metric; latency is what a user feels. Why LLM systems brag about one and feel slow on the other, and how to tune for both." />
+  <meta property="og:url" content="https://zfrqbl.com/essays/throughput-is-not-speed" />
+  <meta property="og:image" content="https://zfrqbl.com/public/og/zfrqbl.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- PWA / Mobile Feel -->
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0172ad" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/vendor/pico.2.1.1.min.css" />
+  <link rel="stylesheet" href="/vendor/prism-tomorrow.min.css" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <script>
+    (function () {
+      const storedTheme = localStorage.getItem('theme');
+      if (storedTheme) {
+        document.documentElement.setAttribute('data-theme', storedTheme);
+      } else {
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="container">
+    <nav>
+      <ul><li><strong><a href="/" class="contrast">ZFRQBL</a></strong></li></ul>
+      <ul>
+        <li><a href="/about">About</a></li>
+        <li><a href="/archive">Archive</a></li>
+        <li>
+          <button id="theme-toggle" class="outline secondary theme-toggle-btn" aria-label="Toggle theme 🌙 / ☀️">🌙 / ☀️</button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container">
+    <article class="essay-content">
+      <header class="note-header">
+        <div class="meta-line">
+          <small class="secondary note-kicker">Essay</small>
+          <span class="secondary">•</span>
+          <time datetime="2026-12-13" class="secondary meta-time">December 13, 2026</time>
+          <span class="secondary">•</span>
+          <span class="secondary meta-read">13 min read</span>
+        </div>
+        <h1>Throughput Is Not Speed</h1>
+      </header>
+
+      
+
+      <section><p>A benchmark sheet will tell you a model serves tokens fast. Hundreds of tokens per second, thousands if the hardware is big enough or the marketing is loose enough. Then you open a chat window against the same model, ask a question, and wait. The cursor blinks while the request sits in prefill, and the first token arrives when it arrives. The two experiences do not match, and the mismatch is not a fault in your setup.</p>
+
+<p>The two numbers measure different things. Throughput is a fleet metric, tokens per second averaged over many requests processed together in a batch. Latency is a per-request metric, what one user waits for, which for a streaming model splits into the time to first token and the pace of the tokens that follow. A fleet number says nothing direct about a single user's experience. Most of the confusion in LLM infrastructure comes from treating those two as the same number, and the interesting engineering lives in the trade-off between them. Systems tuned for throughput feel slow to an individual user. Systems tuned for latency starve under load. Both metrics are honest. The mistake is quoting one where the other is the one that matters.</p>
+
+<h2 id="latency-and-throughput-measure-different-things">Latency and throughput measure different things</h2>
+
+<p>An LLM request has two phases, and each phase has its own latency. Prefill reads the whole prompt at once, running attention over every prompt token in parallel, so the time before the first output token scales with your prompt length. Decode generates one token at a time, and each step is bottlenecked by memory bandwidth, because every generated token requires the model's weights to cross the memory bus again. That split explains the numbers you actually feel. A short prompt might prefill in tens of milliseconds on fast hardware, keeping time to first token under a second. A long prompt, a big system prompt plus retrieved context, can spend a second or two in prefill before anything streams out. Those are order-of-magnitude figures, illustrative shapes, not vendor benchmarks.</p>
+
+<p>The decode phase sets the pace you perceive. In an interactive chat, roughly 30 to 80 tokens per second per request is a fluent conversational rate, fast enough to read along, slow enough to watch. That same GPU serving many requests in a batch produces hundreds or thousands of tokens per second in aggregate, which is where the impressive number comes from. Nothing changed about any single request's pace. The aggregate is many slow streams running in parallel.</p>
+
+<p>So the perceived speed of a model is built from two numbers: time to first token and the steady per-token pace after that. The fleet-scale figure, tokens per second across everything, is a third number that describes the servers, not the experience. It is an honest and useful number, just not the one your user is measuring.</p>
+
+<h2 id="where-the-confusion-comes-from">Where the confusion comes from</h2>
+
+<p>Benchmark sheets quote throughput because throughput is the metric that scales with hardware and flatters it. Double the GPUs and the tokens-per-second number roughly doubles, which makes a clean demo slide. Time to first token does not scale that way and never will, because it is dominated by the shortest path a single request can take. So the sheets lead with the number that grows, and users feel the number that does not.</p>
+
+<p>The two also share a unit, which does most of the damage. Tokens per second can describe a single streaming request, a whole fleet, a day of billing. Slap the same unit on two different measurements and they start to feel interchangeable, even though one belongs to one user and the other belongs to a data center.</p>
+
+<p>Queueing finishes the job. A busy server is doing great throughput and terrible latency at the same time. In any queueing system, response time climbs much faster than utilization. At 90 percent utilization, total response time is about ten times the service time; at 99 percent, about a hundred times. The classical result is response time equal to service time divided by one minus utilization, and LLM serving is not exempt.</p>
+
+<p>Even a single request's tokens-per-second number lies, because the rate swings over the request's life. Prefill is fast and parallel; decode is slow and serial. The instantaneous rate moves between those two regimes, and any average over the whole call hides the shape. A request that stalls for three seconds in the middle of streaming looks fine in a tokens-per-second sum and feels broken to the person reading it. Averages are a compression of the experience, and compression always loses the parts that hurt.</p>
+
+<p>I have sat through this conversation more than once, a vendor demo with a tokens-per-second slide in the biggest font on the page and someone in the room asking why the product still feels slow. Nobody experiences an average. Users experience their own request on their own afternoon, and that is latency, tail latency mostly.</p>
+
+<h2 id="batching-is-where-the-trade-off-lives">Batching is where the trade-off lives</h2>
+
+<p>GPUs are the expensive part of this stack, measured in dollars per hour whether you rent or own them. The unit that pays the bills is tokens per GPU-hour, and batching is the lever that raises it. Serve ten requests at once instead of one, and the same memory traffic produces roughly ten times the output tokens. Modern inference servers do this continuously. vLLM popularized continuous batching, where finished requests leave the batch and new ones join as they arrive, instead of the whole batch draining before anything else starts. It was one of the biggest practical improvements in serving efficiency, and it is why one GPU can serve many chat users at once.</p>
+
+<p>The trade is that every request in the batch shares the same memory bandwidth and the same compute. Bigger batches mean more aggregate tokens per second and better GPU accounting, but each individual request moves slower, because its share of the machine shrank. The KV cache makes the pressure worse. Every token in every request, prompt and generated alike, occupies memory that grows with total sequence length, so long conversations press the batch size down. A 70-billion-parameter model in half precision needs about 140 GB for weights alone, which means two H100-class cards, and the KV cache then competes with those weights for the remaining room. Long contexts can make the cache the bigger consumer.</p>
+
+<p>So the provider's real job is scheduling. Interactive traffic gets latency SLOs and small batches, priced to pay for the headroom. Batch traffic gets throughput targets and full batches, discounted for patience. OpenAI's batch API, for instance, costs about half the interactive rate and is designed to finish within roughly a day. Throughput and latency are different products, sold at different prices.</p>
+
+<p>The interactive lane is priced higher because it is capacity held idle for an arrival that cannot be predicted. The provider cannot queue a user who is already staring at the screen, so that lane is over-provisioned by design, and its token price includes the cost of the GPU hours kept idle on purpose. The batch lane has no such constraint; it can fill to the brim and trade your patience for its utilization. Both prices are honest; they just cover different promises.</p>
+
+<h2 id="what-this-means-for-a-developer">What this means for a developer</h2>
+
+<p>Pick the endpoint by what the request is doing, not by what the model can do. If a human is watching, use the streaming interactive path. If the work can wait, a file of prompts or an embedding job, take the batch API and the discount. The same model through the two paths carries two very different price tags and two very different latency profiles. Picking the wrong one is how you pay interactive rates for work that could have waited in line.</p>
+
+<p>Streaming versus non-streaming is a smaller decision with the same shape. Streaming does not make tokens arrive faster; tokens come as they are produced instead of all at once. Time to first token is identical either way. What changes is the experienced wait, because the user reads the first words while the rest are still being written. Anything a human is waiting on should stream. If nobody is watching, a single response object is simpler.</p>
+
+<p>Measure the two halves separately. Time to first token and time to the last byte are different bugs: a slow prefill points at prompt length or cache misses, while a slow stream points at decode contention or a packed batch. A dashboard that shows only total duration cannot tell you which one you have, and most SDKs expose the split if you ask for it. Fix the half you actually have.</p>
+
+<p>Prompt caching is the quiet cost lever. Providers cache the prefill work for the front of your prompt, and pricing is built to push you toward it. Anthropic documents cache reads at about a tenth of the normal input rate, with a premium for writing the cache in the first place. DeepSeek has long priced cache hits at a small fraction of cache misses, often an order of magnitude apart. The mechanism is exact-prefix matching, so the cache only pays off when the front of your prompt never changes. Keep the system prompt byte-identical, and push the volatile parts, user IDs and timestamps, to the end. At millions of prompt tokens a month the saving is large, and cache hits skip the prefill that drives time to first token, so the interactive path gets faster too.</p>
+
+<p>The last developer habit is self-restraint under load. A burst of parallel calls from an app looks like a small attack to a saturated lane, and retries with short backoff lengthen everyone's queue. Exponential backoff exists for a reason. If the work can be batched, send one request instead of a thousand concurrent ones, and schedule it for off-peak hours. The provider's queue is not the only queue in the system; your client is one too.</p>
+
+<h2 id="what-this-means-for-a-cto">What this means for a CTO</h2>
+
+<p>Pick the metric that matches the decision. Cost per million tokens is the procurement number, because it turns vendor pricing into a comparable unit. Latency is the product number, because it is what users feel and what reviews mention. Throughput answers a different question, how many GPUs a workload needs and whether the unit cost pencils out, and the three should never be substituted for one another. The throughput spec of 5,000 tokens per second means nothing until you know the batch size, the GPU count, the output length, and the time to first token at that load. A vendor who cannot or will not fill those in is not answering the question.</p>
+
+<p>The batch discount is the cheapest optimization on the table. Any workload that can wait belongs on a batch endpoint, where OpenAI's batch API costs half the interactive rate with a roughly 24-hour completion design. Shift the async load out of the interactive lane, and you cut cost while shortening everyone's interactive queue. Batch windows exist precisely so the provider can fill batches; let them.</p>
+
+<p>Capacity planning has to provision for the percentile, not the average. Average latency hides the tail, and users live in the tail. The queueing result applies here. At 95 percent utilization, total response time is on the order of twenty times the service time, so an interactive lane running that hot feels broken, not merely slower. Keep interactive lanes with headroom; 70 to 80 percent utilization at peak is a defensible target. Headroom is idle GPU time, and idle capacity is the price of a latency SLO. The optimizers who chase throughput sell that headroom away first.</p>
+
+<p>GPU economics will force the split whether you plan it or not. An H100-class card carries 80 GB of high-bandwidth memory and rents for roughly a few dollars an hour on demand as of this writing. Renting by the hour makes utilization the biggest lever on unit cost, and tokens per dollar is the honest accounting unit. When a workload spans two cards just for weights, batch size and context length, not model cleverness, usually decide whether it is profitable.</p>
+
+<p>The honest unit of spend is cost per completed task, not cost per token. Tokens are an intermediate good; a completion is what you sell. A model that emits twice the tokens for the same answer is the expensive one even at an identical token price, which is why output length caps and prompt hygiene show up on the invoice before any rate card does. Capacity planning should count in that unit, because it is the one that survives model price changes.</p>
+
+<p>Write SLOs in the metric the workload feels. An interactive SLO names a budget for time to first token, often a couple of seconds at the 95th percentile, and a stable pace after that. A batch SLO names a completion window, a day for overnight jobs, an hour for near-real-time pipelines. If you promise one metric and monitor another, you will be wrong in public, and users will tell you before the dashboard does.</p>
+
+<h2 id="when-throughput-genuinely-matters">When throughput genuinely matters</h2>
+
+<p>There are workloads where throughput is the right number, the only number, and nobody should apologize for quoting it. Batch jobs are the obvious case. Embedding a corpus for retrieval runs for hours; nobody waits on a single vector, and the job's wall clock is the workload size divided by tokens per hour. Summarization and classification pipelines have the same shape, and so does nightly report generation. These jobs have deadlines measured in hours, not milliseconds.</p>
+
+<p>Evals are the clearest case. A serious eval runs thousands of prompts against a candidate model, sometimes several candidates, and scores the outputs. Nothing about that is interactive. Time to first token barely matters; tokens per second at batch scale decides whether the eval finishes overnight or eats three days. The same holds for synthetic data generation and preference collection. RAG ingestion is throughput-bound by construction. A slow eval is also a development bottleneck. Every prompt change waits on the pipeline, so throughput here is the thing the developers feel.</p>
+
+<p>This is also where cost engineering concentrates. The batch discount, cache hits, quantization, and speculative decoding all compound on throughput-bound workloads, where a doubling of tokens per second halves the wall clock on the same hardware or halves the GPUs for the same wall clock. That is a real lever and a real reason throughput deserves serious engineering. The error was never caring about throughput. The error is quoting a fleet metric to a single user and calling it speed.</p>
+
+<h2 id="the-two-clocks">The two clocks</h2>
+
+<p>Every LLM deployment runs on two clocks. The user's clock measures time to first token and the pace of the stream, set by one request on one person's afternoon. The fleet clock measures tokens per second and cost per token, set by the whole data center. They tick at different rates, and neither one is wrong.</p>
+
+<p>The engineering discipline is to choose the clock per workload and say which one you chose. Each lane gets the promise it can keep. The interactive lane promises a first token in seconds; the batch lane promises completion in hours. Caching, streaming, queueing discipline, capacity with headroom: each of those decisions is really this one decision, which clock is this work serving.</p>
+
+<p>The next time a tokens-per-second figure crosses your desk, ask what it is attached to: a single request or a fleet, at what batch size, under what load, and what the user saw in the meantime. The number is probably honest. The question is whether it is the number your users will feel.</p></section>
+
+      
+      
+
+      <div class="cite-block">
+        <strong>Cite this essay</strong>
+        <pre id="citation-text"></pre>
+        <button class="copy-btn" id="copy-citation" style="position:static;">Copy citation</button>
+      </div>
+
+      <p class="secondary discuss-link">
+        <a href="https://github.com/zfrqbl/zfrqbl-website/discussions" rel="noopener">Discuss this essay on GitHub</a>
+      </p>
+
+      
+    </article>
+  </main>
+
+  <footer class="container site-footer">
+    <small class="secondary">© <script>document.write(new Date().getFullYear())</script> ZFRQBL - Icons by Lucide (MIT).</small>
+  </footer>
+
+  <script>
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    });
+
+    document.querySelectorAll('.copy-btn').forEach(button => {
+      if (button.id === 'copy-citation') return;
+      button.addEventListener('click', () => {
+        const container = button.closest('.code-container');
+        if (!container) return;
+        const code = container.querySelector('code').innerText;
+        navigator.clipboard.writeText(code).then(() => {
+          button.innerText = 'Copied!';
+          setTimeout(() => button.innerText = 'Copy', 2000);
+        });
+      });
+    });
+
+    document.querySelectorAll('pre[class*="language-"]').forEach(pre => {
+      const cls = [...pre.classList].find(c => c.startsWith('language-'));
+      if (cls) {
+        const lang = cls.replace('language-', '').replace('prism-', '');
+        const container = pre.closest('.code-container') || pre.parentElement;
+        if (container && !container.querySelector('.code-lang')) {
+          const span = document.createElement('span');
+          span.className = 'code-lang';
+          span.textContent = lang;
+          container.prepend(span);
+        }
+      }
+    });
+
+    document.querySelectorAll('main h2[id], main h3[id], main h4[id]').forEach(heading => {
+      const anchor = document.createElement('a');
+      anchor.href = `#${heading.id}`;
+      anchor.className = 'heading-anchor';
+      anchor.setAttribute('aria-label', 'Permalink');
+      anchor.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigator.clipboard.writeText(window.location.href.split('#')[0] + `#${heading.id}`);
+        anchor.classList.add('copied');
+        setTimeout(() => anchor.classList.remove('copied'), 2000);
+        history.replaceState(null, '', `#${heading.id}`);
+      });
+      heading.prepend(anchor);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.key === 't' || e.key === 'T') {
+        document.getElementById('theme-toggle')?.click();
+      }
+    });
+
+    (function () {
+      const citeEl = document.getElementById('citation-text');
+      const copyBtn = document.getElementById('copy-citation');
+      if (!citeEl) return;
+
+      const title = document.querySelector('meta[property="og:title"]')?.content || document.title.replace(/\s*[—|]\s*ZFRQBL.*$/, '');
+      const url = document.querySelector('link[rel="canonical"]')?.href || location.href;
+      const author = document.querySelector('meta[name="author"]')?.content || 'Zafar';
+      const timeEl = document.querySelector('time[datetime]');
+      const year = timeEl ? new Date(timeEl.getAttribute('datetime')).getFullYear() : new Date().getFullYear();
+      const slug = (location.pathname.replace(/\/$/, '').split('/').pop() || 'essay').replace(/[^a-z0-9]+/gi, '_');
+
+      citeEl.textContent = `@misc{zfrqbl_${slug}_${year},\n  author = {${author}},\n  title  = {${title}},\n  year   = {${year}},\n  url    = {${url}}\n}`;
+
+      copyBtn?.addEventListener('click', () => {
+        navigator.clipboard.writeText(citeEl.textContent).then(() => {
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => copyBtn.textContent = 'Copy citation', 2000);
+        });
+      });
+    })();
+  </script>
+
+  <script defer src="/vendor/prism.min.js"></script>
+  <script defer src="/vendor/prism-python.min.js"></script>
+  <script defer src="/vendor/prism-javascript.min.js"></script>
+  <script defer src="/vendor/prism-bash.min.js"></script>
+  <script defer src="/vendor/prism-sql.min.js"></script>
+  <script defer src="/vendor/prism-markdown.min.js"></script>
+</body>
+</html>

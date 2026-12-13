@@ -5,9 +5,30 @@
     <link>https://zfrqbl.com/</link>
     <description>Daily notes on agent systems, model evaluation and software architecture, from an independent software engineer.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 11 Dec 2026 00:00:00 +0500</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 10:00:00 +0500</lastBuildDate>
     <atom:link href="https://zfrqbl.com/rss.xml" rel="self" type="application/rss+xml" />
     <generator>zfrqbl_publish.py</generator>
+    <item>
+      <title>Memory Is Not Context</title>
+      <link>https://zfrqbl.com/essays/memory-is-not-context</link>
+      <guid isPermaLink="true">https://zfrqbl.com/essays/memory-is-not-context</guid>
+      <pubDate>Sun, 13 Dec 2026 10:00:00 +0500</pubDate>
+      <description>A context window is capacity. Memory is what an agent can find again and decide matters: retrieval, consolidation, and deliberate forgetting.</description>
+    </item>
+    <item>
+      <title>Throughput Is Not Speed</title>
+      <link>https://zfrqbl.com/essays/throughput-is-not-speed</link>
+      <guid isPermaLink="true">https://zfrqbl.com/essays/throughput-is-not-speed</guid>
+      <pubDate>Sun, 13 Dec 2026 10:00:00 +0500</pubDate>
+      <description>Throughput is a fleet metric; latency is what a user feels. Why LLM systems brag about one and feel slow on the other, and how to tune for both.</description>
+    </item>
+    <item>
+      <title>Automation Is Not About Saving Time</title>
+      <link>https://zfrqbl.com/essays/automation-is-not-about-saving-time</link>
+      <guid isPermaLink="true">https://zfrqbl.com/essays/automation-is-not-about-saving-time</guid>
+      <pubDate>Sun, 13 Dec 2026 10:00:00 +0500</pubDate>
+      <description>Why I automate boring Python work: consistency, a written record, and freedom from tasks that punish attention lapses.</description>
+    </item>
     <item>
       <title>An Agent Memory That Learns: A 10-Day Field Test</title>
       <link>https://zfrqbl.com/essays/an-agent-memory-that-learns</link>

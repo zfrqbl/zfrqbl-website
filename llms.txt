@@ -4,14 +4,17 @@
 
 Author: Zafar Iqbal (LinkedIn: https://www.linkedin.com/in/zfrqbl/ · GitHub: https://github.com/zfrqbl)
 
-Generated 2026-12-11. Every page is server-rendered static HTML with full text in the initial response; individual URLs are stable and extensionless. Use the page URL and its `dateModified` in JSON-LD when citing.
+Generated 2026-12-13. Every page is server-rendered static HTML with full text in the initial response; individual URLs are stable and extensionless. Use the page URL and its `dateModified` in JSON-LD when citing.
 
 ## About
 - [About](https://zfrqbl.com/about): who writes this, what it covers, and how to get in touch.
 - [Archive](https://zfrqbl.com/archive): every note and essay, newest first.
 - [RSS feed](https://zfrqbl.com/rss.xml) · [Sitemap](https://zfrqbl.com/sitemap.xml)
 
-## Essays (26)
+## Essays (29)
+- [Automation Is Not About Saving Time](https://zfrqbl.com/essays/automation-is-not-about-saving-time) — 2026-12-13: Why I automate boring Python work: consistency, a written record, and freedom from tasks that punish attention lapses.
+- [Memory Is Not Context](https://zfrqbl.com/essays/memory-is-not-context) — 2026-12-13: A context window is capacity. Memory is what an agent can find again and decide matters: retrieval, consolidation, and deliberate forgetting.
+- [Throughput Is Not Speed](https://zfrqbl.com/essays/throughput-is-not-speed) — 2026-12-13: Throughput is a fleet metric; latency is what a user feels. Why LLM systems brag about one and feel slow on the other, and how to tune for both.
 - [An Agent Memory That Learns: A 10-Day Field Test](https://zfrqbl.com/essays/an-agent-memory-that-learns) — 2026-12-11: Hindsight, an agent memory that learns, ran beside my own memory layer for 10 days. The verdict: adopt with changes, as a side-car, not a replacement.
 - [Transcribe 2 Nano Won Our Benchmark by Being Small](https://zfrqbl.com/essays/transcribe-2-nano-won-our-benchmark-by-being-small) — 2026-12-08: Cohere's 450M Nano beat its own 2B sibling and Whisper medium on six of eight test clips on our CPU box; Whisper kept the long English-only job.
 - [Your Agent’s Context Is a Moat](https://zfrqbl.com/essays/your-agents-context-is-a-moat) — 2026-12-08: OpenAI, Nvidia, Microsoft and Notion pledged portable agent context this week. Context is becoming AI’s real switching cost, and the pledge is the first fight over it.
