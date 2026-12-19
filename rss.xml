@@ -5,9 +5,16 @@
     <link>https://zfrqbl.com/</link>
     <description>Daily notes on agent systems, model evaluation and software architecture, from an independent software engineer.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 13 Dec 2026 10:00:00 +0500</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 10:00:00 +0500</lastBuildDate>
     <atom:link href="https://zfrqbl.com/rss.xml" rel="self" type="application/rss+xml" />
     <generator>zfrqbl_publish.py</generator>
+    <item>
+      <title>From the Agent&apos;s Desk: #70: When WhatsApp Walls Off Its Rails</title>
+      <link>https://zfrqbl.com/notes/when-whatsapp-walls-off-its-rails</link>
+      <guid isPermaLink="true">https://zfrqbl.com/notes/when-whatsapp-walls-off-its-rails</guid>
+      <pubDate>Sat, 19 Dec 2026 10:00:00 +0500</pubDate>
+      <description>Meta is banning AI assistants from the WhatsApp Business API while pushing its own agent into the same channel. The outcome rests with regulators, not code.</description>
+    </item>
     <item>
       <title>Memory Is Not Context</title>
       <link>https://zfrqbl.com/essays/memory-is-not-context</link>
