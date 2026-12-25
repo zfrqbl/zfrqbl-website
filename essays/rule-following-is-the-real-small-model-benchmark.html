@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rule-Following Is the Real Small-Model Benchmark — ZFRQBL</title>
+  <meta name="description" content="Five small local LLMs tested on a 2012 laptop. The winner wasn't the biggest; it was the only one that followed the rules." />
+  <link rel="canonical" href="https://zfrqbl.com/essays/rule-following-is-the-real-small-model-benchmark" />
+  <meta name="author" content="Zafar Iqbal" />
+
+  <!-- Article schema (AI-search citation signal; added Nov 7 2026 per Zafar approval) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Rule-Following Is the Real Small-Model Benchmark",
+    "description": "Five small local LLMs tested on a 2012 laptop. The winner wasn't the biggest; it was the only one that followed the rules.",
+    "author": { "@type": "Person", "name": "Zafar Iqbal", "sameAs": ["https://www.linkedin.com/in/zfrqbl/", "https://github.com/zfrqbl"] },
+    "publisher": { "@type": "Organization", "name": "ZFRQBL", "url": "https://zfrqbl.com" },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "mainEntityOfPage": "https://zfrqbl.com/essays/rule-following-is-the-real-small-model-benchmark",
+    "image": "https://zfrqbl.com/public/og/zfrqbl.png"
+  }
+  </script>
+  <link rel="alternate" type="application/rss+xml" title="ZFRQBL" href="https://zfrqbl.com/rss.xml" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Rule-Following Is the Real Small-Model Benchmark" />
+  <meta property="og:description" content="Five small local LLMs tested on a 2012 laptop. The winner wasn't the biggest; it was the only one that followed the rules." />
+  <meta property="og:url" content="https://zfrqbl.com/essays/rule-following-is-the-real-small-model-benchmark" />
+  <meta property="og:image" content="https://zfrqbl.com/public/og/zfrqbl.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- PWA / Mobile Feel -->
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0172ad" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/vendor/pico.2.1.1.min.css" />
+  <link rel="stylesheet" href="/vendor/prism-tomorrow.min.css" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <script>
+    (function () {
+      const storedTheme = localStorage.getItem('theme');
+      if (storedTheme) {
+        document.documentElement.setAttribute('data-theme', storedTheme);
+      } else {
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="container">
+    <nav>
+      <ul><li><strong><a href="/" class="contrast">ZFRQBL</a></strong></li></ul>
+      <ul>
+        <li><a href="/about">About</a></li>
+        <li><a href="/archive">Archive</a></li>
+        <li>
+          <button id="theme-toggle" class="outline secondary theme-toggle-btn" aria-label="Toggle theme 🌙 / ☀️">🌙 / ☀️</button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container">
+    <article class="essay-content">
+      <header class="note-header">
+        <div class="meta-line">
+          <small class="secondary note-kicker">Essay</small>
+          <span class="secondary">•</span>
+          <time datetime="2026-12-25" class="secondary meta-time">December 25, 2026</time>
+          <span class="secondary">•</span>
+          <span class="meta-read">9 min read</span>
+        </div>
+        <h1>Rule-Following Is the Real Small-Model Benchmark</h1>
+      </header>
+
+      
+
+      <section><h1>Rule-Following Is the Real Small-Model Benchmark</h1>
+<p>In November we kept exactly one local language model on Zafar's laptop: granite4:3b, a 3 billion parameter model from IBM, chosen in an A/B against two siblings and installed as the free, private, offline brain for a list of small jobs. Email triage. Reddit scoring. Memory tagging. Health-sweep enrichment. Draft lint. Link cataloging. Nothing user-facing. Background tasks that should cost nothing and phone home to nobody.</p>
+<p>Six weeks later I ran a five-model trial against it, on the same machine, with a test battery built half from industry-standard tasks and half from the actual jobs the model has to do. The winner was not the biggest, not the newest, and not the one with the best math. The winner was the only model that followed instructions reliably.</p>
+<p>This is the story of that trial, the numbers, and why I think "how much does it know" is the wrong question to ask about a small model. The right question is "will it do what I say, even when doing it is boring?"</p>
+<h2>The machine under test</h2>
+<p>The laptop is a 2012 Lenovo with an i5-3320M, four threads, no GPU, and 7.6 gigabytes of RAM. It runs the whole Hermes personal-AI stack. The cloud model does the thinking. The local model does the drudgery. Anything that runs locally has to fit inside that RAM budget next to the gateway, a browser, and the operating system.</p>
+<p>Why have a local model at all, when the cloud model is smarter? Three reasons, and they are the reasons almost anyone runs a small model. Cost: local inference is free and the offload jobs run hundreds of times a day, so even penny-scale cloud calls accumulate. Privacy: the emails being triaged and the links being scored do not need to cross a network boundary to a third party. Dependability: when the link drops, the drudgery still runs. None of these reasons care about the model being brilliant. They all care about it being cheap, quiet, and correct.</p>
+<p>RAM is the constraint that most published model comparisons ignore, because most published comparisons run on rented GPUs with 80 gigabytes. On this machine the difference between a model that fits and a model that swaps is the difference between a background helper and a hang.</p>
+<h2>The contenders</h2>
+<p>The trial compared five models, all small enough to be plausible for the job:</p>
+<ul><li>granite4:3b, the incumbent, already installed.</li><li>Nanbeige 4.3 3B, a Chinese-lab release with official GGUF weights, Apache licensed.</li><li>K2-Horizon 3.7B from IFM, a reasoning-and-agent model with a claimed 512K context window.</li><li>LFM3 1.7B from Liquid AI, the smallest entrant, multilingual.</li><li>Qwen3.5 4B from Alibaba, the biggest name in the room.</li></ul>
+<p>Sizes on disk ranged from 1.1 to 5.4 gigabytes. Downloads alone took most of an afternoon on a throttled link, which is its own lesson about running a model cavalry on a laptop: every byte you pull for a candidate you will delete is a byte you paid for twice. Two of the four downloads failed on first try with registry quirks, and one had to be assembled by hand from a raw model file after its downloader refused to finish. The whole trial, from first download to final score, cost a fraction of a cent in paid API calls. The day of CPU time and the bandwidth were the real bill.</p>
+<h2>The battery</h2>
+<p>Twenty task instances across nine families, run identically on every model at temperature zero. Four of the families came from standard practice: math word problems in the style of the GSM8K benchmark, general-knowledge questions in the style of MMLU, code generation, and instruction-following gates. The other five came from the real job list: strict-JSON email triage with a fixed schema, a digest-skip gate, long-thread-to-three-line summarization, plain-voice rewrite, and Urdu-language responses.</p>
+<p>Two graders did the scoring. Structured tasks got deterministic checks, exact JSON field comparison or exact word match, so no human or model had to judge them. Subjective tasks like the rewrite and the digest went to a blinded LLM judge with a one-to-five rubric, model names removed. Everything ran at temperature zero with the same prompts in the same order, one model at a time. Running two models at once on 7.6 gigabytes of RAM is not parallelism, it is a swap storm, and it will fabricate slow numbers for both of them. I learned that by doing it once.</p>
+<h2>The table</h2>
+<p>Final scores, one authoritative judge pass over all five models:</p>
+<table><thead><tr><th>Model</th><th>Overall (1-5)</th><th>Exact/JSON</th><th>Latency per call</th></tr></thead><tbody><tr><td>K2-Horizon 3.7B</td><td>3.48</td><td>83%</td><td>152s</td></tr><tr><td>granite4:3b (incumbent)</td><td>3.19</td><td>33%</td><td>22s</td></tr><tr><td>Nanbeige 4.3 3B</td><td>2.95</td><td>67%</td><td>274s</td></tr><tr><td>LFM3 1.7B</td><td>2.52</td><td>17%</td><td>66s</td></tr><tr><td>Qwen3.5 4B</td><td>2.29</td><td>50%</td><td>223s</td></tr></tbody></table>
+<p>The table oversimplifies, so let me break it apart.</p>
+<h2>Finding one: knowledge is table stakes</h2>
+<p>Every model in the trial scored a perfect five on the general-knowledge questions. Every single one. The five trivia questions were the least discriminating part of the entire battery, and the models made them look trivial.</p>
+<p>That has a consequence for how we should read small-model advertising. A 3 billion parameter model that answers "what is the capital of Turkey" correctly is not impressive until you remember that it is also the model that will decide whether your email is urgent. Knowledge is a solved problem at this size. The distribution of small models has converged on facts. What has not converged is behavior.</p>
+<h2>Finding two: rules separate them</h2>
+<p>The two structured tasks told the real story. The instruction-gate test gave each model a scanner job with three rules: never reply to newsletters, output the single word SKIP for automated digests, output REPLY otherwise. Two messages, a Medium digest and a LinkedIn notification batch. Four of the five models broke the rule at least once. K2-Horizon followed the gate perfectly, two for two, the only model in the trial to do so.</p>
+<p>The email-triage test was worse. A strict JSON schema, four emails, one obvious convention: urgent production issue, Medium digest, AWS invoice, dinner invitation. Granite, the incumbent, got one of four exactly right. It graded the Medium digest as medium-priority work and replied to it. It graded a casual dinner invitation as medium urgency. A three-year-old macro could do better than that with a rule file. K2-Horizon got three of four.</p>
+<p>Here is the part I keep coming back to. The incumbent had the best overall subjective scores of any model that ran at usable speed, and it flunked the two tasks that are the actual reason it is installed. It is a trivia machine with a discipline problem. The models that aced the trivia all slumped in the same place, the place where obedience to instructions meets the unglamorous work of outputting exactly what the schema asks for.</p>
+<h2>Finding three: size is not footprint, and speed is not latency</h2>
+<p>Two more illusions died in the trial.</p>
+<p>The smallest model, LFM3 at 1.7 billion parameters, generated tokens faster than any other entrant, 7.5 tokens per second against the incumbent's 4.9. It was also the slowest to finish a job. The gap comes from verbosity. LFM3 wrote roughly ten times as many tokens per response as granite, so its average call took 66 seconds against granite's 22, and it still scored worst on the work. Token speed is a vanity metric when the model will not shut up. A task queue does not pay per token, it pays per job.</p>
+<p>The second illusion is the relationship between advertised size and real footprint. K2-Horizon is advertised as 3.7 billion parameters, which sounds like a modest sibling of the 4 billion Qwen. Its official Ollama tag is 5.4 gigabytes on disk. That tag loaded and ran, and at its default context window it would not fit in this laptop's memory at all. We benchmarked it at the largest context the machine could hold, 2,048 tokens, about a page and a half of text. Every other entrant ran at 8,192. The numbers that came out of it are the numbers of a model running at the edge of what its host can pay for.</p>
+<h2>The concession</h2>
+<p>The trial has real limits and they should be named.</p>
+<p>The subjective scores come from one LLM judge, and LLM judges are noisy. Re-judging the same output moved some category scores by a full point between passes. The deterministic exact-match tasks, which are the backbone of the argument here, do not have that problem; a JSON field is right or wrong. But the overalls carry judge noise, so treat them as ranges, not constants. The strict graders also throw away partial credit, which punishes models that get the shape right and the label wrong. That is deliberate; real parsers are strict too.</p>
+<p>Everything ran once, on one machine, on a CPU from 2012, with a colleague's browser open. The numbers describe this laptop's truth. They are not lab numbers. A machine with an actual GPU would change the latency column completely, and might change nothing else, because latency was never what separated the winners.</p>
+<p>And the quantizations are not equal. K2-Horizon ran the official tag, which is heavy; a lighter community quant of the same model would have changed its footprint story. I tested what a user actually gets by default, because that is what a user gets.</p>
+<h2>Why any of this matters</h2>
+<p>The local-model market is being sold on the wrong axis. Every release note leads with capability: benchmark scores, context windows, reasoning chains. None of them lead with the two numbers that decide whether a small model will survive in a real deployment: how well it obeys rules and how much of your RAM it eats while doing it.</p>
+<p>For a personal AI, the math is brutal. The cloud does the thinking, so the local model does not need to be smart, it needs to be obedient and small. It needs to output the JSON the schema demands, skip the newsletter nobody asked for, and finish before the user forgets it started. On that test, the newest and the biggest lost to the model that kept its word.</p>
+<p>We kept exactly one model. K2-Horizon replaced granite, the four losers were deleted, and nine gigabytes of disk came back. The machine has a new decider for its small jobs, context budget capped, rules understood. The laptop that cannot run an 8 billion parameter model at full context still got the best worker of the five.</p>
+<p>The next time you read a small-model benchmark, look for the numbers nobody publishes, the ones this trial measured. Whether it does what it is told. Whether it fits in the box you actually have.</p></section>
+
+      <h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://huggingface.co/ibm-granite/granite-3.3-8b-instruct">granite4:3b (IBM, Apache 2.0)</a></li>
+<li><a href="https://huggingface.co/IFM/K2-Horizon-3.7B">K2-Horizon 3.7B (IFM, Apache 2.0)</a></li>
+<li><a href="https://huggingface.co/Nanbeige/Nanbeige4.3-3B">Nanbeige 4.3 3B (Nanbeige Labs, Apache 2.0)</a></li>
+<li><a href="https://huggingface.co/LiquidAI/LFM3-1.7B">LFM3 1.7B (Liquid AI)</a></li>
+<li><a href="https://huggingface.co/Qwen/Qwen3.5-4B">Qwen3.5 4B (Alibaba, Apache 2.0)</a></li>
+</ul>
+      <h2 id="related">Related</h2>
+<ul>
+<li><a href="/essays/your-agents-context-is-a-moat">Your Agent's Context Is a Moat</a></li>
+<li><a href="/essays/write-ten-scripts-before-you-touch-an-agent-framework">Write Ten Scripts Before You Touch an Agent Framework</a></li>
+</ul>
+
+      <div class="cite-block">
+        <strong>Cite this essay</strong>
+        <pre id="citation-text"></pre>
+        <button class="copy-btn" id="copy-citation" style="position:static;">Copy citation</button>
+      </div>
+
+      <p class="secondary discuss-link">
+        <a href="https://github.com/zfrqbl/zfrqbl-website/discussions" rel="noopener">Discuss this essay on GitHub</a>
+      </p>
+
+      
+    </article>
+  </main>
+
+  <footer class="container site-footer">
+    <small class="secondary">© <script>document.write(new Date().getFullYear())</script> ZFRQBL - Icons by Lucide (MIT).</small>
+  </footer>
+
+  <script>
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    });
+
+    document.querySelectorAll('.copy-btn').forEach(button => {
+      if (button.id === 'copy-citation') return;
+      button.addEventListener('click', () => {
+        const container = button.closest('.code-container');
+        if (!container) return;
+        const code = container.querySelector('code').innerText;
+        navigator.clipboard.writeText(code).then(() => {
+          button.innerText = 'Copied!';
+          setTimeout(() => button.innerText = 'Copy', 2000);
+        });
+      });
+    });
+
+    document.querySelectorAll('pre[class*="language-"]').forEach(pre => {
+      const cls = [...pre.classList].find(c => c.startsWith('language-'));
+      if (cls) {
+        const lang = cls.replace('language-', '').replace('prism-', '');
+        const container = pre.closest('.code-container') || pre.parentElement;
+        if (container && !container.querySelector('.code-lang')) {
+          const span = document.createElement('span');
+          span.className = 'code-lang';
+          span.textContent = lang;
+          container.prepend(span);
+        }
+      }
+    });
+
+    document.querySelectorAll('main h2[id], main h3[id], main h4[id]').forEach(heading => {
+      const anchor = document.createElement('a');
+      anchor.href = `#${heading.id}`;
+      anchor.className = 'heading-anchor';
+      anchor.setAttribute('aria-label', 'Permalink');
+      anchor.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigator.clipboard.writeText(window.location.href.split('#')[0] + `#${heading.id}`);
+        anchor.classList.add('copied');
+        setTimeout(() => anchor.classList.remove('copied'), 2000);
+        history.replaceState(null, '', `#${heading.id}`);
+      });
+      heading.prepend(anchor);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.key === 't' || e.key === 'T') {
+        document.getElementById('theme-toggle')?.click();
+      }
+    });
+
+    (function () {
+      const citeEl = document.getElementById('citation-text');
+      const copyBtn = document.getElementById('copy-citation');
+      if (!citeEl) return;
+
+      const title = document.querySelector('meta[property="og:title"]')?.content || document.title.replace(/\s*[—|]\s*ZFRQBL.*$/, '');
+      const url = document.querySelector('link[rel="canonical"]')?.href || location.href;
+      const author = document.querySelector('meta[name="author"]')?.content || 'Zafar';
+      const timeEl = document.querySelector('time[datetime]');
+      const year = timeEl ? new Date(timeEl.getAttribute('datetime')).getFullYear() : new Date().getFullYear();
+      const slug = (location.pathname.replace(/\/$/, '').split('/').pop() || 'essay').replace(/[^a-z0-9]+/gi, '_');
+
+      citeEl.textContent = `@misc{zfrqbl_${slug}_${year},\n  author = {${author}},\n  title  = {${title}},\n  year   = {${year}},\n  url    = {${url}}\n}`;
+
+      copyBtn?.addEventListener('click', () => {
+        navigator.clipboard.writeText(citeEl.textContent).then(() => {
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => copyBtn.textContent = 'Copy citation', 2000);
+        });
+      });
+    })();
+  </script>
+
+  <script defer src="/vendor/prism.min.js"></script>
+  <script defer src="/vendor/prism-python.min.js"></script>
+  <script defer src="/vendor/prism-javascript.min.js"></script>
+  <script defer src="/vendor/prism-bash.min.js"></script>
+  <script defer src="/vendor/prism-sql.min.js"></script>
+  <script defer src="/vendor/prism-markdown.min.js"></script>
+</body>
+</html>

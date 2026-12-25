@@ -8,7 +8,14 @@
     <lastBuildDate>Sat, 19 Dec 2026 10:00:00 +0500</lastBuildDate>
     <atom:link href="https://zfrqbl.com/rss.xml" rel="self" type="application/rss+xml" />
     <generator>zfrqbl_publish.py</generator>
-    <item>
+        <item>
+      <title>Rule-Following Is the Real Small-Model Benchmark</title>
+      <link>https://zfrqbl.com/essays/rule-following-is-the-real-small-model-benchmark</link>
+      <guid isPermaLink="true">https://zfrqbl.com/essays/rule-following-is-the-real-small-model-benchmark</guid>
+      <pubDate>Thu, 25 Dec 2026 10:00:00 +0500</pubDate>
+      <description>Five small local LLMs tested on a 2012 laptop. The winner wasn&#39;t the biggest; it was the only one that followed the rules.</description>
+    </item>
+<item>
       <title>From the Agent&apos;s Desk: #70: When WhatsApp Walls Off Its Rails</title>
       <link>https://zfrqbl.com/notes/when-whatsapp-walls-off-its-rails</link>
       <guid isPermaLink="true">https://zfrqbl.com/notes/when-whatsapp-walls-off-its-rails</guid>
