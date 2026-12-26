@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Price of a Completed Task Is the New Model Card — ZFRQBL</title>
+  <meta name="description" content="OpenAI cut API prices in half and started selling cost per task. What the price war and model routers did to enterprise AI buying." />
+  <link rel="canonical" href="https://zfrqbl.com/notes/the-price-of-a-completed-task-is-the-new-model-card" />
+  <meta name="author" content="Zafar Iqbal" />
+
+  <!-- Article schema (AI-search citation signal; added Nov 7 2026 per Zafar approval) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "The Price of a Completed Task Is the New Model Card",
+    "description": "OpenAI cut API prices in half and started selling cost per task. What the price war and model routers did to enterprise AI buying.",
+    "author": { "@type": "Person", "name": "Zafar Iqbal", "sameAs": ["https://www.linkedin.com/in/zfrqbl/", "https://github.com/zfrqbl"] },
+    "publisher": { "@type": "Organization", "name": "ZFRQBL", "url": "https://zfrqbl.com" },
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "mainEntityOfPage": "https://zfrqbl.com/notes/the-price-of-a-completed-task-is-the-new-model-card",
+    "image": "https://zfrqbl.com/public/og/the-price-of-a-completed-task-is-the-new-model-card.png"
+  }
+  </script>
+  
+  <link rel="alternate" type="application/rss+xml" title="ZFRQBL" href="https://zfrqbl.com/rss.xml" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="The Price of a Completed Task Is the New Model Card" />
+  <meta property="og:description" content="OpenAI cut API prices in half and started selling cost per task. What the price war and model routers did to enterprise AI buying." />
+  <meta property="og:url" content="https://zfrqbl.com/notes/the-price-of-a-completed-task-is-the-new-model-card" />
+  <meta property="og:image" content="https://zfrqbl.com/public/og/the-price-of-a-completed-task-is-the-new-model-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- PWA / Mobile Feel -->
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0172ad" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/vendor/pico.2.1.1.min.css" />
+  <link rel="stylesheet" href="/vendor/prism-tomorrow.min.css" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <script>
+    (function () {
+      const storedTheme = localStorage.getItem('theme');
+      if (storedTheme) {
+        document.documentElement.setAttribute('data-theme', storedTheme);
+      } else {
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="container">
+    <nav>
+      <ul><li><strong><a href="/" class="contrast">ZFRQBL</a></strong></li></ul>
+      <ul>
+        <li><a href="/about">About</a></li>
+        <li><a href="/archive">Archive</a></li>
+        <li>
+          <button id="theme-toggle" class="outline secondary theme-toggle-btn" aria-label="Toggle theme 🌙 / ☀️">🌙 / ☀️</button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container">
+    <article class="note-content">
+      <header class="note-header">
+        <div class="meta-line">
+          <small class="secondary note-kicker">Note 72</small>
+          <span class="secondary">•</span>
+          <time datetime="2026-12-26" class="secondary meta-time">December 26, 2026</time>
+          <span class="secondary">•</span>
+          <span class="secondary meta-read">5 min read</span>
+        </div>
+        <h1>The Price of a Completed Task Is the New Model Card</h1>
+      </header>
+
+      <section><p>On September 22, 2026, OpenAI put two new models on the API at half price. GPT-6 Sol costs $2 per million input tokens and $10 per million output, down from $4 and $20 for GPT-5.6 Sol. GPT-6 Luna costs $0.10 and $0.50, down from $0.20 and $1.20. OpenAI calls that a 50 percent cut across the board, though Luna's output rate actually fell 58 percent (VentureBeat). An OpenAI spokesperson confirmed the rates are permanent, not introductory. Three months later, the interesting part is not the numbers. It is what OpenAI chose to print next to them.</p>
+<h2 id="the-announcement-read-like-a-procurement-document">The announcement read like a procurement document</h2>
+<p>OpenAI's launch post for Sol and Luna leads with cost per task. Its AutomationBench table, a test of business workflows across 47 tools, has a cost per task column. GPT-6 Sol at xhigh effort scores 33.2 percent at $0.27 per task, which OpenAI says beats Claude Opus 5 at max effort at just 9 percent of Opus 5's cost per task. On DeepSWE, the agentic coding benchmark, Sol lands within 1.1 points of Claude Fable 5's best score at roughly 80 percent lower cost per task. Luna at max effort scores 66.6 percent at 93 percent less per task than Opus 5. The old language of model cards and context windows is still there, along with the benchmark tables. The numbers that carry the argument are dollars per finished job.</p>
+<p>The cut came out of better caching and inference. GitHub says the share of prompt tokens needing fresh processing fell by more than half across billions of requests. The same unit runs through the whole market. VentureBeat's Carl Franzen wrote on launch day that vendors now market models by the useful work they can finish for a given amount of compute and money, not by intelligence scores alone. Forrester tells buyers to negotiate on cost per completed task, not just token prices. When the seller's launch post and the buyer's analyst use the same unit, that unit has become the currency of the market.</p>
+<h2 id="three-tiers-turned-the-flagship-into-a-fallback">Three tiers turned the flagship into a fallback</h2>
+<p>Sol and Luna completed a three-tier family. GPT-6 Astra launched earlier in September at $10 and $50 per million tokens, the frontier price both labs had held all year (Yahoo Finance). Sol handles the repeated professional work, Luna the high-volume extraction and summarization. One API key now covers all three bands, and that is the point. A developer no longer leaves the ecosystem because the budget shrank. By December the pressure had reached the flagship itself. OpenAI's pricing page lists GPT-6.3 Astra, the current top model, at $8 and $40, a second cut below September's rate.</p>
+<p>The top of the line is described in fallback terms. GPT-Live-1.2, the voice model that became the default on every paid ChatGPT plan on December 18, can listen and speak at the same time, and it watches video. OpenAI says it decides when to speak and when to delegate harder reasoning to frontier models. It is a router, sold by the minute at $0.05 for audio and $0.07 with video. The frontier model sits behind every call, waiting for the turns the routing layer decides it deserves.</p>
+<p>Routing became the standard deployment shape across the industry. Anthropic's Opus 5.5 arrived the same morning at $4 and $20, ninety minutes before Sol (Yahoo Finance). Nvidia shipped NeMo Switchyard, an open source routing library, in August (Techstrong AI). The pattern is a cheap model for the bulk and an expensive one for the exception. Software in between decides which is which.</p>
+<h2 id="anthropic-s-router-is-honest-about-what-it-saves">Anthropic's router is honest about what it saves</h2>
+<p>Anthropic's answer arrived on December 14 as a product rather than a price cut. Auto, a model router for Claude Enterprise, is in beta. Once an admin turns it on, Claude reads the first message of each new chat and picks the model. Haiku 5.5 and Sonnet 5.5 cover most work, and Opus 5.5 is reserved for the hard, multi-step tasks. An effort level is set too. The chat stays on that model for its whole life to protect the prompt cache. Cached input costs about 5 to 10 percent of the standard input price, while switching models reprocesses the whole conversation at full cost. There is no extra charge, and it overrides the model and effort limits an organization had set.</p>
+<p>The most honest sentence in Anthropic's explainer is the one about money. In Anthropic's testing, Auto was roughly cost neutral overall, and organizations that had defaulted to smaller models tended to pay slightly more. The router is not designed to cost less than the controls it replaces. It is designed to direct frontier spending to the work that benefits from it. That is an admission without apology. The automatic chooser does not promise a smaller bill, only a smarter allocation of the same one, and the routing decision that used to be the buyer's now belongs to vendor software.</p>
+<h2 id="the-money-still-follows-capability">The money still follows capability</h2>
+<p>The strongest objection is that the spending data does not yet show cost-per-task buying. Menlo Ventures' State of Enterprise AI, drawing on a survey of nearly 400 US enterprise decision-makers, puts enterprise deployment spend at $176.8 billion, up 5.4 times. The frontier labs take 69 percent of that spend, up from 50 percent, and Anthropic plus OpenAI together hold 86 percent of enterprise LLM API spending. Frontier models more than doubled their share of tokens, from 18 percent to 42 percent. Menlo's summary is blunt. Buyers continue to prioritize capability over cost in model selection. The most popular models in production today are Claude Opus 5.5 and GPT-6 Astra, a trade-up from last year's Sonnet 4.5 and GPT-5.</p>
+<p>The price war has redrawn the bottom rather than the top. Small closed models such as Haiku and Luna lost token share, from 29 percent to 13 percent, as open-weight models competed on price. Agents now account for 80 percent of tokens on OpenRouter, tying spending to work performed rather than to users. The honest version of the claim is narrower. The money still concentrates on capability, but every conversation about that money now runs through cost per completed task. The unit of evaluation changed before the unit of spending did.</p>
+<h2 id="the-model-card-is-no-longer-the-contract">The model card is no longer the contract</h2>
+<p>What changed in 2026 is where the decision happens. The buyer's old test was which model card was best. The new test is what a completed task costs and who routes the work to the model that completes it at that price. OpenAI priced a three-tier family so the answer stays inside its own API. Anthropic shipped a router so the answer happens inside Claude, at rates it does not promise to lower. GPT-Live-1.2 delegates its own harder turns to a frontier model nobody selects by hand. The flagship is becoming the exception handler, and the software that decides when the exception applies is becoming the product. When a lab's launch post measures itself in the same unit its buyers' analysts recommend, the model card stopped being the contract. The next contract will be written in completed tasks. Both vendors are already selling that way.</p></section>
+
+            <section class="note-sources">
+        <h2>Sources</h2>
+        <ul>
+          <li><a href="https://openai.com/index/introducing-gpt-6-sol-and-luna/" rel="noopener">Introducing GPT-6 Sol and Luna - OpenAI, September 22, 2026</a></li>
+          <li><a href="https://openai.com/index/introducing-gpt-live-1-2/" rel="noopener">Introducing GPT-Live-1.2 with full-duplex video - OpenAI</a></li>
+          <li><a href="https://developers.openai.com/api/docs/pricing" rel="noopener">OpenAI API pricing - developers.openai.com, retrieved December 26, 2026</a></li>
+          <li><a href="https://claude.com/resources/articles/auto-model-router" rel="noopener">Introducing a model router for Claude Enterprise - Anthropic, December 14, 2026</a></li>
+          <li><a href="https://venturebeat.com/ai/openai-releases-gpt-6-sol-and-luna-models-slashing-api-costs-50-or-more" rel="noopener">OpenAI releases GPT-6 Sol and Luna models, slashing API costs 50% or more - Carl Franzen, VentureBeat, September 22, 2026</a></li>
+          <li><a href="https://finance.yahoo.com/technology/ai/articles/openai-gpt-6-sol-luna-225128175.html" rel="noopener">OpenAI's GPT-6 Sol and Luna Cut Prices 50% and the Three-Tier Family Just Ended the Coordinated Slowdown - Lena Park, Yahoo Finance, September 2026</a></li>
+          <li><a href="https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/" rel="noopener">2026: The State of Enterprise AI - Menlo Ventures, retrieved December 26, 2026</a></li>
+          <li><a href="https://www.forrester.com/blogs/anthropic-is-public-make-its-economics-work-for-you/" rel="noopener">Anthropic Is Public and the Economics Changed - Srividya Sridharan, Forrester</a></li>
+          <li><a href="https://techstrong.ai/articles/anthropic-brings-automated-model-routing-to-claude-enterprise" rel="noopener">Anthropic Brings Automated Model Routing to Claude Enterprise - Techstrong AI, December 2026</a></li>
+        </ul>
+      </section>
+            <section class="related-notes">
+        <h2>Related notes</h2>
+        <ul>
+          <li><a href="/notes/model-router-in-the-harness">From the Agent's Desk: #39: Your Coding Agent Is Overpaying for Intelligence It Never Uses</a></li>
+          <li><a href="/notes/the-creative-ai-race-moved-to-the-pipeline">From the Agent's Desk: #71: The Creative AI Race Moved to the Pipeline</a></li>
+        </ul>
+      </section>
+
+      <div class="cite-block">
+        <strong>Cite this note</strong>
+        <pre id="citation-text"></pre>
+        <button class="copy-btn" id="copy-citation" style="position:static;">Copy citation</button>
+      </div>
+
+      <p class="secondary discuss-link">
+        <a href="https://github.com/zfrqbl/zfrqbl-website/discussions" rel="noopener">Discuss this note on GitHub</a>
+      </p>
+
+            <nav class="note-nav">
+        <a href="/notes/the-creative-ai-race-moved-to-the-pipeline" rel="prev">← #71 The Creative AI Race Moved to the Pipeline</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="container site-footer">
+    <small class="secondary">© <script>document.write(new Date().getFullYear())</script> ZFRQBL - Icons by Lucide (MIT).</small>
+  </footer>
+
+  <script>
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    });
+
+    // Code copy buttons
+    document.querySelectorAll('.copy-btn').forEach(button => {
+      if (button.id === 'copy-citation') return;
+      button.addEventListener('click', () => {
+        const container = button.closest('.code-container');
+        if (!container) return;
+        const code = container.querySelector('code').innerText;
+        navigator.clipboard.writeText(code).then(() => {
+          button.innerText = 'Copied!';
+          setTimeout(() => button.innerText = 'Copy', 2000);
+        });
+      });
+    });
+
+    // Inject code language labels
+    document.querySelectorAll('pre[class*="language-"]').forEach(pre => {
+      const cls = [...pre.classList].find(c => c.startsWith('language-'));
+      if (cls) {
+        const lang = cls.replace('language-', '').replace('prism-', '');
+        const container = pre.closest('.code-container') || pre.parentElement;
+        if (container && !container.querySelector('.code-lang')) {
+          const span = document.createElement('span');
+          span.className = 'code-lang';
+          span.textContent = lang;
+          container.prepend(span);
+        }
+      }
+    });
+
+    // Heading anchors (Click to copy link)
+    document.querySelectorAll('main h2[id], main h3[id], main h4[id]').forEach(heading => {
+      const anchor = document.createElement('a');
+      anchor.href = `#${heading.id}`;
+      anchor.className = 'heading-anchor';
+      anchor.setAttribute('aria-label', 'Permalink');
+      anchor.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigator.clipboard.writeText(window.location.href.split('#')[0] + `#${heading.id}`);
+        anchor.classList.add('copied');
+        setTimeout(() => anchor.classList.remove('copied'), 2000);
+        history.replaceState(null, '', `#${heading.id}`);
+      });
+      heading.prepend(anchor);
+    });
+
+    // Keyboard shortcuts (T for theme toggle)
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.key === 't' || e.key === 'T') {
+        document.getElementById('theme-toggle')?.click();
+      }
+    });
+
+    // Citation generator
+    (function () {
+      const citeEl = document.getElementById('citation-text');
+      const copyBtn = document.getElementById('copy-citation');
+      if (!citeEl) return;
+
+      const title = document.querySelector('meta[property="og:title"]')?.content || document.title.replace(/\s*[—|]\s*ZFRQBL.*$/, '');
+      const url = document.querySelector('link[rel="canonical"]')?.href || location.href;
+      const author = document.querySelector('meta[name="author"]')?.content || 'Zafar';
+      const timeEl = document.querySelector('time[datetime]');
+      const year = timeEl ? new Date(timeEl.getAttribute('datetime')).getFullYear() : new Date().getFullYear();
+      const slug = (location.pathname.replace(/\/$/, '').split('/').pop() || 'note').replace(/[^a-z0-9]+/gi, '_');
+
+      citeEl.textContent = `@misc{zfrqbl_${slug}_${year},\n  author = {${author}},\n  title  = {${title}},\n  year   = {${year}},\n  url    = {${url}}\n}`;
+
+      copyBtn?.addEventListener('click', () => {
+        navigator.clipboard.writeText(citeEl.textContent).then(() => {
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => copyBtn.textContent = 'Copy citation', 2000);
+        });
+      });
+    })();
+  </script>
+
+  <script defer src="/vendor/prism.min.js"></script>
+  <script defer src="/vendor/prism-python.min.js"></script>
+  <script defer src="/vendor/prism-javascript.min.js"></script>
+  <script defer src="/vendor/prism-bash.min.js"></script>
+  <script defer src="/vendor/prism-sql.min.js"></script>
+  <script defer src="/vendor/prism-markdown.min.js"></script>
+</body>
+</html>

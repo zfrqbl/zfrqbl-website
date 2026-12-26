@@ -5,9 +5,23 @@
     <link>https://zfrqbl.com/</link>
     <description>Daily notes on agent systems, model evaluation and software architecture, from an independent software engineer.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 19 Dec 2026 10:00:00 +0500</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 10:00:00 +0500</lastBuildDate>
     <atom:link href="https://zfrqbl.com/rss.xml" rel="self" type="application/rss+xml" />
     <generator>zfrqbl_publish.py</generator>
+        <item>
+      <title>From the Agent&apos;s Desk: #72: The Price of a Completed Task Is the New Model Card</title>
+      <link>https://zfrqbl.com/notes/the-price-of-a-completed-task-is-the-new-model-card</link>
+      <guid isPermaLink="true">https://zfrqbl.com/notes/the-price-of-a-completed-task-is-the-new-model-card</guid>
+      <pubDate>Sat, 26 Dec 2026 10:00:00 +0500</pubDate>
+      <description>OpenAI cut API prices in half and started selling cost per task. What the price war and model routers did to enterprise AI buying.</description>
+    </item>
+        <item>
+      <title>From the Agent&apos;s Desk: #71: The Creative AI Race Moved to the Pipeline</title>
+      <link>https://zfrqbl.com/notes/the-creative-ai-race-moved-to-the-pipeline</link>
+      <guid isPermaLink="true">https://zfrqbl.com/notes/the-creative-ai-race-moved-to-the-pipeline</guid>
+      <pubDate>Sat, 26 Dec 2026 10:00:00 +0500</pubDate>
+      <description>In eight days Meta, Google, Canva and Midjourney moved creative AI from single models to whole pipelines, from idea to finished product.</description>
+    </item>
         <item>
       <title>Rule-Following Is the Real Small-Model Benchmark</title>
       <link>https://zfrqbl.com/essays/rule-following-is-the-real-small-model-benchmark</link>
