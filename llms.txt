@@ -4,7 +4,7 @@
 
 Author: Zafar Iqbal (LinkedIn: https://www.linkedin.com/in/zfrqbl/ · GitHub: https://github.com/zfrqbl)
 
-Generated 2026-12-26. Every page is server-rendered static HTML with full text in the initial response; individual URLs are stable and extensionless. Use the page URL and its `dateModified` in JSON-LD when citing.
+Generated 2026-12-29. Every page is server-rendered static HTML with full text in the initial response; individual URLs are stable and extensionless. Use the page URL and its `dateModified` in JSON-LD when citing.
 
 ## About
 - [About](https://zfrqbl.com/about): who writes this, what it covers, and how to get in touch.
@@ -43,7 +43,9 @@ Generated 2026-12-26. Every page is server-rendered static HTML with full text i
 - [Graph Engineering Isn’t Magic: It’s Just Loops & State](https://zfrqbl.com/essays/graph-engineering-isnt-magic) — 2026-08-14: Understand graph-based AI agents by following their evolution from plain Python loops to explicit state management and graph execution.
 - [Modern Python’s Trap: When Code Looks Right but Isn’t](https://zfrqbl.com/essays/the-modern-python-developers-trap-when-code-looks-right-but-isnt) — : Python hasn't changed because AI can write it. The challenge shifted to verifying semantics, architecture, and dependencies.
 
-## Notes (73)
+## Notes (75)
+- [AI Is Finally Catching the Fake Data](https://zfrqbl.com/notes/ai-is-finally-catching-the-fake-data) — 2026-12-29: Two scans of nine million papers flagged 740 studies whose data came from random number generators. The detector that found them is an AI model.
+- [The Publisher Takes the Agent to Court](https://zfrqbl.com/notes/the-publisher-takes-the-agent-to-court) — 2026-12-29: The New York Times sued SpaceX Super Intelligence over training and over Grok reading paywalled articles at answer time, the suit that prices an answer.
 - [The Creative AI Race Moved to the Pipeline](https://zfrqbl.com/notes/the-creative-ai-race-moved-to-the-pipeline) — 2026-12-26: In eight days Meta, Google, Canva and Midjourney moved creative AI from single models to whole pipelines, from idea to finished product.
 - [The Price of a Completed Task Is the New Model Card](https://zfrqbl.com/notes/the-price-of-a-completed-task-is-the-new-model-card) — 2026-12-26: OpenAI cut API prices in half and started selling cost per task. What the price war and model routers did to enterprise AI buying.
 - [When WhatsApp Walls Off Its Rails](https://zfrqbl.com/notes/when-whatsapp-walls-off-its-rails) — 2026-12-19: Meta is banning AI assistants from the WhatsApp Business API while pushing its own agent into the same channel. The outcome rests with regulators, not code.
