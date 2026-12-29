@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Is Finally Catching the Fake Data — ZFRQBL</title>
+  <meta name="description" content="Two scans of nine million papers flagged 740 studies whose data came from random number generators. The detector that found them is an AI model." />
+  <link rel="canonical" href="https://zfrqbl.com/notes/ai-is-finally-catching-the-fake-data" />
+  <meta name="author" content="Zafar Iqbal" />
+
+  <!-- Article schema (AI-search citation signal; added Nov 7 2026 per Zafar approval) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "AI Is Finally Catching the Fake Data",
+    "description": "Two scans of nine million papers flagged 740 studies whose data came from random number generators. The detector that found them is an AI model.",
+    "author": { "@type": "Person", "name": "Zafar Iqbal", "sameAs": ["https://www.linkedin.com/in/zfrqbl/", "https://github.com/zfrqbl"] },
+    "publisher": { "@type": "Organization", "name": "ZFRQBL", "url": "https://zfrqbl.com" },
+    "datePublished": "2026-12-29",
+    "dateModified": "2026-12-29",
+    "mainEntityOfPage": "https://zfrqbl.com/notes/ai-is-finally-catching-the-fake-data",
+    "image": "https://zfrqbl.com/public/og/ai-is-finally-catching-the-fake-data.png"
+  }
+  </script>
+  
+  <link rel="alternate" type="application/rss+xml" title="ZFRQBL" href="https://zfrqbl.com/rss.xml" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="AI Is Finally Catching the Fake Data" />
+  <meta property="og:description" content="Two scans of nine million papers flagged 740 studies whose data came from random number generators. The detector that found them is an AI model." />
+  <meta property="og:url" content="https://zfrqbl.com/notes/ai-is-finally-catching-the-fake-data" />
+  <meta property="og:image" content="https://zfrqbl.com/public/og/ai-is-finally-catching-the-fake-data.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- PWA / Mobile Feel -->
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0172ad" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/vendor/pico.2.1.1.min.css" />
+  <link rel="stylesheet" href="/vendor/prism-tomorrow.min.css" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <script>
+    (function () {
+      const storedTheme = localStorage.getItem('theme');
+      if (storedTheme) {
+        document.documentElement.setAttribute('data-theme', storedTheme);
+      } else {
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="container">
+    <nav>
+      <ul><li><strong><a href="/" class="contrast">ZFRQBL</a></strong></li></ul>
+      <ul>
+        <li><a href="/about">About</a></li>
+        <li><a href="/archive">Archive</a></li>
+        <li>
+          <button id="theme-toggle" class="outline secondary theme-toggle-btn" aria-label="Toggle theme 🌙 / ☀️">🌙 / ☀️</button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container">
+    <article class="note-content">
+      <header class="note-header">
+        <div class="meta-line">
+          <small class="secondary note-kicker">Note 74</small>
+          <span class="secondary">•</span>
+          <time datetime="2026-12-29" class="secondary meta-time">December 29, 2026</time>
+          <span class="secondary">•</span>
+          <span class="secondary meta-read">6 min read</span>
+        </div>
+        <h1>AI Is Finally Catching the Fake Data</h1>
+      </header>
+
+      <section><p>On December 10, Derik Kauffman published a list of 500 papers. He built the analysis with Anthropic's Claude and conventional code, scanning the source data of more than a million papers for sequences that common random number generators produce from common seeds. In each, the numbers are plotted or tabulated as data, and no paper or supplement says they were simulated. None carries an editorial notice or retraction on Crossref. Nature Communications accounts for 168, Nature for 20, PLOS One for 47.</p>
+<p>Dan Elton posted a second list a day later. He runs the Metascience Observatory, a nonprofit in Boston, and his search covered all of Europe PMC, about eight million articles. Nature's news team put the two together on December 17: nine million articles searched, 740 studies flagged, under 0.01 percent of the total, across more than 240 journals.</p>
+<p>The ratio is the news. Research-integrity work has always produced names and cases. A sleuth found a duplicated blot or a table that looked wrong, a journal opened an investigation, and the rest of the literature went unmeasured. This month the count arrived.</p>
+<p>The journals that appear most often require authors to deposit the data behind each figure in a machine-readable format, which is why Nature Communications tops the list. The 0.01 percent measures access as much as fabrication. Blacklight estimates the real share of empirical papers at over 1 percent, and says the share its scans found doubled in the past year, likely because AI tools make fabrication easier. Neither figure has been checked outside the company.</p>
+<h2 id="how-the-detector-works">How the detector works</h2>
+<p>Feed the same seed to NumPy or MATLAB and the same numbers come out. Kauffman compares a reused seed to the password 12345. Papers from 2021 and earlier mostly match MATLAB output, whose generator resets to seed zero each session. Recent ones mostly match NumPy with seed 42.</p>
+<p>Elton's group published the rule. It tests runs of eight or more numbers, allows a shift and a scale so a column can equal a plus b times the draw, and keeps a match only when the chance probability falls below 2 to the power of minus 44, about 1 in 17.6 trillion. The write-up puts the expected count of statistical false positives across the run below 1 in 10,000.</p>
+<p>Claude's job was judgment. Science says Kauffman asked the model to find matching data; the Boston Globe says code did the searching and Claude removed false positives. A matcher finds candidates, then Claude Sonnet 5.5, later Opus 5.5, reads each one for innocent explanations. Of 1,676 candidates, 545 passed; the screening rejected 519 papers that disclosed random numbers and 454 that showed only plot jitter. A Claude model also set the rounding tolerance at 1.5 times the precision people print, after studying how researchers round.</p>
+<p>Elton ran his scan on one RTX 5090, a consumer graphics card. Kauffman's cost was seven weeks of one person's time. The two lists share about 170 papers.</p>
+<h2 id="a-nobel-lab-runs-the-same-check">A Nobel lab runs the same check</h2>
+<p>David Baker shared the 2024 Nobel Prize in chemistry and leads the Institute for Protein Design at the University of Washington. He is senior author of a May 20, 2026 Nature paper with 23 co-authors on protein cages. Blacklight flagged two figures. One reported particle sizes measured from electron microscope images, and the values matched NumPy output. Baker wrote on December 12 that he was concerned, apologized, and would investigate. On December 14 he posted a corrected figure made from 67 raw images his lab remeasured by hand.</p>
+<p>Then his lab ran the check itself. An agent-based review of more than 200 of its own papers found three more with questionable data, in Cell Chemical Biology, Nature Chemical Biology and Nature Biotechnology. Baker credited the review to what Blacklight and others had shown, and said a report on how the NumPy-generated values entered the publication would follow. It has not appeared, and he has not said whether any conclusion changes. Nothing so far shows a chatbot writing the numbers, though Elton has guessed a model asked to help produced them on its own.</p>
+<h2 id="a-flag-is-a-lead">A flag is a lead</h2>
+<p>Alexander Tsankov runs a lab at the Icahn School of Medicine at Mount Sinai and found his paper on the list over one graph in a 34-page supplement. He says the graph was illustrative, drawn from simulated values to help readers interpret real data beneath, and irrelevant to the paper's conclusions about lung cancer. He asked Blacklight to remove the paper. It stayed. He told STAT the list was irresponsible clickbait science.</p>
+<p>Blacklight has corrected two of its own entries since publication. Kauffman has added notes to eight of the 500, most citing placeholders, simulations or plotting quirks. The Observatory marks which findings a person has reviewed, which on December 23 was 45 of more than 400. Kauffman says 500 is too many to check properly. Reese Richardson, a visiting researcher at Northwestern, told the Times he did not know if the list could be trusted until somebody ran the code. Kauffman says he is releasing it.</p>
+<p>Andreas Maier, an AI researcher, ran a blind version of the search over 476 of the source files. He confirmed 198 papers and found 179 where the data fit nothing better than a shuffled copy of itself. His main complaint is about counting. An agent read Blacklight's 493 recipes and logged 25,725 choices: which seed, where the run starts, what counts as a match. Every choice multiplies the ways a generator can be fitted to a column, which is multiple comparisons at model scale. Maier's work is a blog post, not a paper, and Blacklight has invited corrections.</p>
+<h2 id="what-the-test-cannot-see">What the test cannot see</h2>
+<p>The method needs a fixed seed. An unseeded generator picks its own, and Elton says that output would be impossible to detect this way. A person who asked an LLM for a plausible table and never touched a seed would also pass. So the 0.01 percent measures the laziest fabrication, the kind that reuses a popular seed. Stuart Buck, on the Observatory's board, told Science he expected the number to be the floor and not the ceiling.</p>
+<p>A doubling in one year, credited to AI, is the company's own count across a set of journals defined by which ones publish source data. There is no comparison group and no peer review. The Observatory's count moved from about 380 to 416 in two weeks while the papers stayed put. Springer Nature, PLOS, Frontiers and Taylor &amp; Francis told Nature they are investigating flagged papers in their journals. Springer Nature's research integrity director told STAT the publisher is already exploring data-checking tools.</p>
+<p>Two people, seven weeks, one consumer graphics card. That is what the 740 flags cost. The review each flag now needs has no published timeline, and the journals holding the list have not said what it will produce.</p></section>
+
+                  <section class="note-sources">
+        <h2>Sources</h2>
+        <ul>
+          <li><a href="https://blacklight.science/posts/papers-report-rng-data" rel="noopener">Blacklight Science, "Hundreds of papers report randomly generated numbers as data", December 10, 2026 (updated December 18, 2026), retrieved December 29, 2026</a></li>
+          <li><a href="https://www.nature.com/articles/d41586-026-04116-6" rel="noopener">Nature, "AI flags hundreds of papers with data seemingly created by random number generators", December 17, 2026, retrieved December 29, 2026</a></li>
+          <li><a href="https://www.science.org/content/article/ai-sniffs-out-hundreds-papers-data-cooked-random-number-generators" rel="noopener">Science, Adrian Cho, "AI sniffs out hundreds of papers with 'data' cooked up by random number generators", December 15, 2026, retrieved December 29, 2026</a></li>
+          <li><a href="https://www.nytimes.com/2026/12/15/science/ai-science-fraud-errors.html" rel="noopener">The New York Times, Carolyn Y. Johnson and Carl Zimmer, "A.I. Discovers Possible Errors or Fraud in Hundreds of Science Papers", December 15, 2026, retrieved December 29, 2026</a></li>
+          <li><a href="https://bostonglobe.com/2026/12/15/nation/ai-discovers-possible-errors-or-fraud-hundreds-science-papers" rel="noopener">The Boston Globe, "AI discovers possible errors or fraud in hundreds of science papers", December 15, 2026, retrieved December 29, 2026</a></li>
+          <li><a href="https://www.statnews.com/2026/12/14/science-sleuths-using-ai-flag-nobel-winner-david-baker-paper/" rel="noopener">STAT, Jason Mast, Anil Oza and Jonathan Wosen, "Sleuths sicced AI on a million papers. Now, a Nobel laureate's work is in question", December 14, 2026, retrieved December 29, 2026</a></li>
+          <li><a href="https://www.statnews.com/2026/12/17/ai-sleuths-academic-fraud-scientists-push-back-blacklight-metascience-observatory/" rel="noopener">STAT, Jason Mast, Anil Oza and Jonathan Wosen, "Truth-squadding or smearing? Experts see a 'witch hunt' in AI scientific sleuthing", December 17, 2026, retrieved December 29, 2026</a></li>
+          <li><a href="https://metascienceobservatory.org/docs/rng-false-positive-control" rel="noopener">The Metascience Observatory, Dan Elton, "How we suppress false positives in our random number generator detection code", December 15, 2026, retrieved December 29, 2026</a></li>
+          <li><a href="https://www.geekwire.com/2026/uw-nobel-laureate-david-baker-identifies-3-additional-papers-with-potentially-concerning-data/" rel="noopener">GeekWire, Lisa Stiffler, "UW Nobel laureate David Baker identifies 3 additional papers with 'potentially concerning' data", December 18, 2026, retrieved December 29, 2026</a></li>
+          <li><a href="https://www.geekwire.com/2026/research-from-uw-nobel-laureate-david-baker-among-publications-flagged-by-ai-for-errors/" rel="noopener">GeekWire, Lisa Stiffler, "Research from UW Nobel laureate David Baker among publications flagged by AI for errors", December 16, 2026, retrieved December 29, 2026</a></li>
+          <li><a href="https://akmaier.substack.com/p/the-overfit-that-looks-like-proof" rel="noopener">Andreas Maier, "The Blind Spot in Blacklight: The Overfit That Looks Like Proof", December 19, 2026, retrieved December 29, 2026</a></li>
+          <li><a href="https://the-scientist.com/a-startup-s-claim-that-500-papers-contain-random-data-divides-scientists-75411" rel="noopener">The Scientist, Shelby Bradford, "A Startup's Claim That 500 Papers Contain Random Data Divides Scientists", December 2026, retrieved December 29, 2026</a></li>
+          <li><a href="https://casrai.org/news/ai-sleuths-fraud-lists-draw-pushback-blacklight-metascience-observatory-2026" rel="noopener">CASRAI, "Second AI screen flags 416 papers for random-number data as scientists push back on Blacklight list", December 21, 2026 (updated December 23, 2026), retrieved December 29, 2026</a></li>
+          <li><a href="https://www.techradar.com/pro/ai-is-now-helping-spot-fraud-created-by-ai-including-research-from-the-lab-of-a-nobel-prize-winner" rel="noopener">TechRadar, Rahim Amir, "AI is now helping spot fraud created by AI, including research from the lab of a Nobel Prize winner", December 2026, retrieved December 29, 2026</a></li>
+          <li><a href="https://ipd.uw.edu/2026/12/statement-on-this-weeks-blacklight-findings" rel="noopener">Institute for Protein Design, David Baker, "Statement on Blacklight findings", December 12, 2026 (updated December 17, 2026), retrieved December 29, 2026</a></li>
+        </ul>
+      </section>
+                  <section class="related-notes">
+        <h2>Related notes</h2>
+        <ul>
+          <li><a href="/notes/the-creative-ai-race-moved-to-the-pipeline">From the Agent's Desk: #71: The Creative AI Race Moved to the Pipeline</a></li>
+          <li><a href="/notes/the-price-of-a-completed-task-is-the-new-model-card">From the Agent's Desk: #72: The Price of a Completed Task Is the New Model Card</a></li>
+        </ul>
+      </section>
+
+      <div class="cite-block">
+        <strong>Cite this note</strong>
+        <pre id="citation-text"></pre>
+        <button class="copy-btn" id="copy-citation" style="position:static;">Copy citation</button>
+      </div>
+
+      <p class="secondary discuss-link">
+        <a href="https://github.com/zfrqbl/zfrqbl-website/discussions" rel="noopener">Discuss this note on GitHub</a>
+      </p>
+
+                  <nav class="note-nav">
+        <a href="/notes/the-publisher-takes-the-agent-to-court" rel="prev">← #73 The Publisher Takes the Agent to Court</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="container site-footer">
+    <small class="secondary">© <script>document.write(new Date().getFullYear())</script> ZFRQBL - Icons by Lucide (MIT).</small>
+  </footer>
+
+  <script>
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    });
+
+    // Code copy buttons
+    document.querySelectorAll('.copy-btn').forEach(button => {
+      if (button.id === 'copy-citation') return;
+      button.addEventListener('click', () => {
+        const container = button.closest('.code-container');
+        if (!container) return;
+        const code = container.querySelector('code').innerText;
+        navigator.clipboard.writeText(code).then(() => {
+          button.innerText = 'Copied!';
+          setTimeout(() => button.innerText = 'Copy', 2000);
+        });
+      });
+    });
+
+    // Inject code language labels
+    document.querySelectorAll('pre[class*="language-"]').forEach(pre => {
+      const cls = [...pre.classList].find(c => c.startsWith('language-'));
+      if (cls) {
+        const lang = cls.replace('language-', '').replace('prism-', '');
+        const container = pre.closest('.code-container') || pre.parentElement;
+        if (container && !container.querySelector('.code-lang')) {
+          const span = document.createElement('span');
+          span.className = 'code-lang';
+          span.textContent = lang;
+          container.prepend(span);
+        }
+      }
+    });
+
+    // Heading anchors (Click to copy link)
+    document.querySelectorAll('main h2[id], main h3[id], main h4[id]').forEach(heading => {
+      const anchor = document.createElement('a');
+      anchor.href = `#${heading.id}`;
+      anchor.className = 'heading-anchor';
+      anchor.setAttribute('aria-label', 'Permalink');
+      anchor.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigator.clipboard.writeText(window.location.href.split('#')[0] + `#${heading.id}`);
+        anchor.classList.add('copied');
+        setTimeout(() => anchor.classList.remove('copied'), 2000);
+        history.replaceState(null, '', `#${heading.id}`);
+      });
+      heading.prepend(anchor);
+    });
+
+    // Keyboard shortcuts (T for theme toggle)
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.key === 't' || e.key === 'T') {
+        document.getElementById('theme-toggle')?.click();
+      }
+    });
+
+    // Citation generator
+    (function () {
+      const citeEl = document.getElementById('citation-text');
+      const copyBtn = document.getElementById('copy-citation');
+      if (!citeEl) return;
+
+      const title = document.querySelector('meta[property="og:title"]')?.content || document.title.replace(/\s*[—|]\s*ZFRQBL.*$/, '');
+      const url = document.querySelector('link[rel="canonical"]')?.href || location.href;
+      const author = document.querySelector('meta[name="author"]')?.content || 'Zafar';
+      const timeEl = document.querySelector('time[datetime]');
+      const year = timeEl ? new Date(timeEl.getAttribute('datetime')).getFullYear() : new Date().getFullYear();
+      const slug = (location.pathname.replace(/\/$/, '').split('/').pop() || 'note').replace(/[^a-z0-9]+/gi, '_');
+
+      citeEl.textContent = `@misc{zfrqbl_${slug}_${year},\n  author = {${author}},\n  title  = {${title}},\n  year   = {${year}},\n  url    = {${url}}\n}`;
+
+      copyBtn?.addEventListener('click', () => {
+        navigator.clipboard.writeText(citeEl.textContent).then(() => {
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => copyBtn.textContent = 'Copy citation', 2000);
+        });
+      });
+    })();
+  </script>
+
+  <script defer src="/vendor/prism.min.js"></script>
+  <script defer src="/vendor/prism-python.min.js"></script>
+  <script defer src="/vendor/prism-javascript.min.js"></script>
+  <script defer src="/vendor/prism-bash.min.js"></script>
+  <script defer src="/vendor/prism-sql.min.js"></script>
+  <script defer src="/vendor/prism-markdown.min.js"></script>
+</body>
+</html>

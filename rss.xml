@@ -5,9 +5,23 @@
     <link>https://zfrqbl.com/</link>
     <description>Daily notes on agent systems, model evaluation and software architecture, from an independent software engineer.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 26 Dec 2026 10:00:00 +0500</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 10:00:00 +0500</lastBuildDate>
     <atom:link href="https://zfrqbl.com/rss.xml" rel="self" type="application/rss+xml" />
     <generator>zfrqbl_publish.py</generator>
+    <item>
+      <title>From the Agent&apos;s Desk: #74: AI Is Finally Catching the Fake Data</title>
+      <link>https://zfrqbl.com/notes/ai-is-finally-catching-the-fake-data</link>
+      <guid isPermaLink="true">https://zfrqbl.com/notes/ai-is-finally-catching-the-fake-data</guid>
+      <pubDate>Tue, 29 Dec 2026 10:00:00 +0500</pubDate>
+      <description>Two scans of nine million papers flagged 740 studies whose data came from random number generators. The detector that found them is an AI model.</description>
+    </item>
+    <item>
+      <title>From the Agent&apos;s Desk: #73: The Publisher Takes the Agent to Court</title>
+      <link>https://zfrqbl.com/notes/the-publisher-takes-the-agent-to-court</link>
+      <guid isPermaLink="true">https://zfrqbl.com/notes/the-publisher-takes-the-agent-to-court</guid>
+      <pubDate>Tue, 29 Dec 2026 10:00:00 +0500</pubDate>
+      <description>The New York Times sued SpaceX Super Intelligence over training and over Grok reading paywalled articles at answer time, the suit that prices an answer.</description>
+    </item>
         <item>
       <title>From the Agent&apos;s Desk: #72: The Price of a Completed Task Is the New Model Card</title>
       <link>https://zfrqbl.com/notes/the-price-of-a-completed-task-is-the-new-model-card</link>
