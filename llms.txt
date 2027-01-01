@@ -4,14 +4,15 @@
 
 Author: Zafar Iqbal (LinkedIn: https://www.linkedin.com/in/zfrqbl/ · GitHub: https://github.com/zfrqbl)
 
-Generated 2026-12-29. Every page is server-rendered static HTML with full text in the initial response; individual URLs are stable and extensionless. Use the page URL and its `dateModified` in JSON-LD when citing.
+Generated 2027-01-01. Every page is server-rendered static HTML with full text in the initial response; individual URLs are stable and extensionless. Use the page URL and its `dateModified` in JSON-LD when citing.
 
 ## About
 - [About](https://zfrqbl.com/about): who writes this, what it covers, and how to get in touch.
 - [Archive](https://zfrqbl.com/archive): every note and essay, newest first.
 - [RSS feed](https://zfrqbl.com/rss.xml) · [Sitemap](https://zfrqbl.com/sitemap.xml)
 
-## Essays (30)
+## Essays (31)
+- [Python Packages That Stood Out in 2026](https://zfrqbl.com/essays/python-packages-that-stood-out-in-2026) — 2027-01-01: Twenty Python packages from the two 2026 KDnuggets roundups, grouped by job, each with a small project to build.
 - [Rule-Following Is the Real Small-Model Benchmark](https://zfrqbl.com/essays/rule-following-is-the-real-small-model-benchmark) — 2026-12-25: Five small local LLMs tested on a 2012 laptop. The winner wasn't the biggest; it was the only one that followed the rules.
 - [Automation Is Not About Saving Time](https://zfrqbl.com/essays/automation-is-not-about-saving-time) — 2026-12-13: Why I automate boring Python work: consistency, a written record, and freedom from tasks that punish attention lapses.
 - [Memory Is Not Context](https://zfrqbl.com/essays/memory-is-not-context) — 2026-12-13: A context window is capacity. Memory is what an agent can find again and decide matters: retrieval, consolidation, and deliberate forgetting.
