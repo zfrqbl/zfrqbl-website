@@ -5,9 +5,16 @@
     <link>https://zfrqbl.com/</link>
     <description>Daily notes on agent systems, model evaluation and software architecture, from an independent software engineer.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 29 Dec 2026 10:00:00 +0500</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 00:00:00 +0500</lastBuildDate>
     <atom:link href="https://zfrqbl.com/rss.xml" rel="self" type="application/rss+xml" />
     <generator>zfrqbl_publish.py</generator>
+    <item>
+      <title>Python Packages That Stood Out in 2026</title>
+      <link>https://zfrqbl.com/essays/python-packages-that-stood-out-in-2026</link>
+      <guid isPermaLink="true">https://zfrqbl.com/essays/python-packages-that-stood-out-in-2026</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0500</pubDate>
+      <description>Twenty Python packages from the two 2026 KDnuggets roundups, grouped by job, each with a small project to build.</description>
+    </item>
     <item>
       <title>From the Agent&apos;s Desk: #74: AI Is Finally Catching the Fake Data</title>
       <link>https://zfrqbl.com/notes/ai-is-finally-catching-the-fake-data</link>

@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Packages That Stood Out in 2026 — ZFRQBL</title>
+  <meta name="description" content="Twenty Python packages from the two 2026 KDnuggets roundups, grouped by job, each with a small project to build." />
+  <link rel="canonical" href="https://zfrqbl.com/essays/python-packages-that-stood-out-in-2026" />
+  <meta name="author" content="Zafar Iqbal" />
+
+  <!-- Article schema (AI-search citation signal; added Nov 7 2026 per Zafar approval) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Python Packages That Stood Out in 2026",
+    "description": "Twenty Python packages from the two 2026 KDnuggets roundups, grouped by job, each with a small project to build.",
+    "author": { "@type": "Person", "name": "Zafar Iqbal", "sameAs": ["https://www.linkedin.com/in/zfrqbl/", "https://github.com/zfrqbl"] },
+    "publisher": { "@type": "Organization", "name": "ZFRQBL", "url": "https://zfrqbl.com" },
+    "datePublished": "2027-01-01",
+    "dateModified": "2027-01-01",
+    "mainEntityOfPage": "https://zfrqbl.com/essays/python-packages-that-stood-out-in-2026",
+    "image": "https://zfrqbl.com/public/og/zfrqbl.png"
+  }
+  </script>
+  <link rel="alternate" type="application/rss+xml" title="ZFRQBL" href="https://zfrqbl.com/rss.xml" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Python Packages That Stood Out in 2026" />
+  <meta property="og:description" content="Twenty Python packages from the two 2026 KDnuggets roundups, grouped by job, each with a small project to build." />
+  <meta property="og:url" content="https://zfrqbl.com/essays/python-packages-that-stood-out-in-2026" />
+  <meta property="og:image" content="https://zfrqbl.com/public/og/zfrqbl.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- PWA / Mobile Feel -->
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0172ad" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/vendor/pico.2.1.1.min.css" />
+  <link rel="stylesheet" href="/vendor/prism-tomorrow.min.css" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <script>
+    (function () {
+      const storedTheme = localStorage.getItem('theme');
+      if (storedTheme) {
+        document.documentElement.setAttribute('data-theme', storedTheme);
+      } else {
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="container">
+    <nav>
+      <ul><li><strong><a href="/" class="contrast">ZFRQBL</a></strong></li></ul>
+      <ul>
+        <li><a href="/about">About</a></li>
+        <li><a href="/archive">Archive</a></li>
+        <li>
+          <button id="theme-toggle" class="outline secondary theme-toggle-btn" aria-label="Toggle theme 🌙 / ☀️">🌙 / ☀️</button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container">
+    <article class="essay-content">
+      <header class="note-header">
+        <div class="meta-line">
+          <small class="secondary note-kicker">Essay</small>
+          <span class="secondary">•</span>
+          <time datetime="2027-01-01" class="secondary meta-time">January 1, 2027</time>
+          <span class="secondary">•</span>
+          <span class="secondary meta-read">36 min read</span>
+        </div>
+        <h1>Python Packages That Stood Out in 2026</h1>
+      </header>
+
+      
+
+      <section><p>Every December someone publishes a list of Python packages worth trying, and most of those lists name the same forty tools. I went a different way this year. Both of the KDnuggets roundups from 2026, one from February and one from December, made it onto my desk, so I merged the two and removed the duplicates. Four packages appeared on both lists: Polars, FastMCP, Pydantic AI, and Pyrefly. After deduplication I had twenty distinct packages, which is small enough to install and run instead of just bookmarking.</p>
+
+<p>The year gave the list a shape. DuckDB 2.0 shipped on October 21 with a long-term support commitment that runs through 2027. The Model Context Protocol ecosystem moved from proposal to stable, and FastMCP 4 became the standard way to build MCP servers in Python. In 2026 OpenAI acquired Astral, the company behind uv, Ruff, and ty, folding three of the most used developer tools into one organization. And Rust kept absorbing the parts of Python that need to be fast; industry estimates put Rust-backed native extensions at 25 to 33 percent of native packages on PyPI.</p>
+
+<p>The twenty packages below sit in four groups: data and analytics, AI agents, LLM applications and documents, and developer tooling. Each section ends with a small project idea, because a package you build something with teaches you more than a package you read about.</p>
+
+<h2 id="part-1-data-and-analytics">Part 1: Data and Analytics</h2>
+
+<p>### 1. Polars</p>
+
+<p>Polars is the Rust DataFrame engine that keeps trying to make pandas uncomfortable. It offers both a lazy API, where you build a query plan and let the engine optimize it before anything runs, and an eager API that behaves more like pandas. By the end of 2026 the project was on version 2.1. It still pulls only about a tenth of the PyPI downloads that pandas does, but that gap is closing, and in the workloads that matter, large files and complex aggregations, it is regularly the faster option.</p>
+
+<p>It matters in 2026 because the two libraries stopped being competitors and became a workflow. Most teams I know run pandas for interactive exploration and hand the heavy jobs to Polars. The lazy API is the reason. When you write a chain like scan_parquet, filter, group_by, and agg, Polars does not execute anything until you call collect. Until then it holds a query plan, which lets it push predicates down into the Parquet reader so it only decodes the rows and columns you actually use. On a folder of sales exports, that turns a job that reads a gigabyte into a job that reads a hundred megabytes.</p>
+
+<p>Three use cases cover most of the traffic. Lazy ETL over Parquet files, where the query planner does the optimizing. Fast group-by aggregates on in-memory frames where pandas starts to struggle above a few million rows. And mixed pandas or Polars projects, where the interop functions, pl.from_pandas and df.to_pandas, move data between the two without ceremony.</p>
+
+<div class="code-container">
+          <button class="copy-btn">Copy</button>
+          <pre><code class="language-python">import polars as pl
+
+top_products = (
+    pl.scan_parquet("sales/2026/*.parquet")
+    .filter(pl.col("region") == "EMEA")
+    .group_by("product")
+    .agg(pl.col("amount").sum().alias("revenue"))
+    .sort("revenue", descending=True)
+    .collect()
+)</code></pre>
+        </div>
+
+<p>Nothing is computed until collect at the end. The filter runs while files are being read, not after. That one property is why the lazy API keeps winning.</p>
+
+<p>A natural first project is a sales-analysis CLI that points at a directory of Parquet exports. Let it take a region flag, run the aggregate above, and print a table or write a summary file. You will learn the query planner faster by watching it skip work than by reading about it.</p>
+
+<p>### 2. DuckDB</p>
+
+<p>DuckDB is an embedded analytical SQL database. It runs inside your Python process, there is no server to install or port to manage, and it speaks SQL over Parquet, CSV, and JSON as if those files were tables. Version 2.0 landed on October 21 with a long-term support commitment through 2027, and it brought something new, the Quack protocol, which lets DuckDB serve databases over the network instead of only embedding in a process.</p>
+
+<p>The 2.0 release is why DuckDB matters more in 2026 than it did a year earlier. With Quack, an analyst can run DuckDB on a workstation and a small team can query it from their own machines, which quietly puts it in territory that used to belong to a local Postgres install. It is not a transaction-heavy OLTP database and nobody should pretend it is. The fit is analytical reads over data that is already shaped like tables. For read-heavy analytics over files, it is often the fastest path from data to answer. The upgrade from 1.x to 2.0 does have breaking changes, so the migration guide is worth reading before you bump the version pin.</p>
+
+<p>The everyday pattern is to point SQL at whatever you already have in memory. You can query a Polars frame, a pandas frame, or a directory of Parquet files with the same syntax. The query below reads from a Polars DataFrame that already exists in the process, aggregates it in SQL, and converts the result back to Polars with .pl(). Scanning files directly works too, and duckdb.sql("SELECT * FROM 'logs/*.parquet'") treats the glob as a table.</p>
+
+<div class="code-container">
+          <button class="copy-btn">Copy</button>
+          <pre><code class="language-python">import duckdb
+import polars as pl
+
+df = pl.read_parquet("sales/2026/*.parquet")
+
+revenue = duckdb.sql(
+    """
+    SELECT region, sum(amount) AS revenue
+    FROM df
+    WHERE amount &gt; 0
+    GROUP BY region
+    ORDER BY revenue DESC
+    """
+).pl()</code></pre>
+        </div>
+
+<p>A good starter project is a local log-analysis tool. Keep gzipped logs on disk, point DuckDB at them with SQL instead of loading everything into memory, and write a small script that turns the top offending lines into a CSV. It is the same query experience as a data warehouse, minus the warehouse.</p>
+
+<p>### 3. Narwhals</p>
+
+<p>Narwhals is one thin compatibility layer that sits on top of the dataframe libraries. You write your transformation logic once against the Narwhals API, and it runs on pandas, Polars, cuDF, Modin, or PyArrow. The property that makes this useful is that it returns the same type you passed in. Feed it a pandas DataFrame and you get a pandas DataFrame back; feed it a Polars frame and you get a Polars frame.</p>
+
+<p>It matters in 2026 because the dataframe world split further instead of consolidating. Polars took the fast-native crowd, pandas kept the ecosystem, and GPU users moved to cuDF. Any library that wanted to support more than one backend faced a fork, where writing against pandas meant staying slow and picking Polars meant losing users who are not on it. Narwhals removed that fork. The Pandas API you already know maps almost one to one, and the library does the translation, including the places where backends disagree on behavior. That is why Polars itself uses Narwhals internally for its own pandas interop. The stable API is deliberately small. If an operation is not in the Narwhals surface, it was probably backend-specific, which pushes you to write the general version instead of the pandas-only one.</p>
+
+<p>The two audiences are library authors and mixed teams. If you maintain a data package, supporting pandas and Polars becomes a few dozen lines of adapter code instead of a maintenance burden. If your team has both pandas users and Polars users, a shared analysis function can serve both without duplicating logic.</p>
+
+<div class="code-container">
+          <button class="copy-btn">Copy</button>
+          <pre><code class="language-python">import narwhals as nw
+
+def add_total(df):
+    return (
+        nw.from_native(df)
+        .with_columns((nw.col("price") * nw.col("qty")).alias("total"))
+        .to_native()
+    )
+
+pandas_result = add_total(pandas_df)   # a pandas DataFrame
+polars_result = add_total(polars_df)   # a Polars DataFrame</code></pre>
+        </div>
+
+<p>The identity rule is the whole design. from_native wraps the frame, with_columns expresses the logic once, and to_native hands back the original type.</p>
+
+<p>A sensible project is a backend-agnostic data-cleaning package built around deduplication, missing-value fills, and type casts, written against Narwhals and tested against every backend. That is also the fastest way to discover where the backends actually disagree.</p>
+
+<p>### 4. marimo</p>
+
+<p>marimo is a notebook that is stored as a plain Python file. Cells declare their inputs as function parameters, and when any input changes, only the cells that depend on it rerun. There is no hidden state because every value a cell uses is an explicit argument. The notebook diffs cleanly in Git, and because it is just Python, you can run it as a script with no notebook server at all.</p>
+
+<p>It matters in 2026 because notebooks kept their reputation problem. Hidden state, stale outputs, and merge conflicts make code review impossible. marimo answers all three by construction. The file is the notebook, so a pull request shows real changes. The dependency graph replaces "run all cells in order and hope", so a stale cell cannot lie about what the data looks like. Research groups and data teams that treat notebooks as software started moving to it for exactly these reasons, and the reactive execution is fast enough that it does not get in the way during exploration.</p>
+
+<p>The everyday uses are reproducible research notebooks and reactive dashboards. A slider, dropdown, or text box is just a widget object; when the widget changes, the cells that read it rerun automatically and the UI updates. You get dashboard behavior from a notebook file.</p>
+
+<div class="code-container">
+          <button class="copy-btn">Copy</button>
+          <pre><code class="language-python">import marimo as mo
+
+app = mo.App()
+
+@app.cell
+def _():
+    threshold = mo.ui.slider(0, 2000, value=250, label="Minimum order")
+    return threshold,
+
+@app.cell
+def _(orders, threshold):
+    big_orders = orders[orders["amount"] &gt; threshold.value]
+    return mo.ui.table(big_orders)</code></pre>
+        </div>
+
+<p>Move the slider and the second cell reruns with the new threshold. No explicit rerun needed, and no way for the table to drift from the slider value.</p>
+
+<p>A good first project is an interactive KPI dashboard notebook for whatever data you track weekly. Load the numbers, add a date-range picker and a threshold slider, and ship the .py file to teammates who run it with marimo run or plain python. The dashboard and its documentation live in one diffeable file.</p>
+
+<h2 id="part-2-ai-agents">Part 2: AI Agents</h2>
+
+<p>### 5. Pydantic AI</p>
+
+<p>Pydantic AI is the agent framework from the team behind the pydantic validation library. Its core idea is that an agent's output should be a typed, validated object. You declare the schema with a BaseModel, pass it as the output type, and the library guarantees that whatever comes back from the model fits the schema or the call fails. It is a library only, no hosted product, no vendor platform, so your agents run where your code runs.</p>
+
+<p>It matters in 2026 because agent reliability stopped being about prompt wording and became about output shape. A raw chat completion is a string you have to parse and hope. A Pydantic AI result is a validated invoice, order, or classification before it reaches your business logic. The framework works with OpenAI, Anthropic, Gemini, local models via Ollama, and anything that speaks the tool-calling format, so it does not lock you to one model provider. Version 1 shipped in 2025 and the API stayed stable through this year, which is more than most agent frameworks managed. That stability matters when extraction runs on a schedule; a changed API fails silently unless tests catch it, and a stable surface means fewer of those surprises.</p>
+
+<p>The standard use is structured extraction. Invoice text goes in, and validated fields come out. A second use is tool-calling agents where the intermediate steps are free-form but the final answer must match a schema. The third, and the one I appreciate most, is testing. Pydantic AI ships a TestModel that simulates a model offline, so unit tests run with no API key, no network, and no cost.</p>
+
+<div class="code-container">
+          <button class="copy-btn">Copy</button>
+          <pre><code class="language-python">from pydantic import BaseModel
+from pydantic_ai import Agent
+
+class Invoice(BaseModel):
+    number: str
+    vendor: str
+    total: float
+    line_items: list[str]
+
+agent = Agent(
+    "openai:gpt-4o",
+    output_type=Invoice,
+    system_prompt="Extract every field exactly as written.",
+)
+
+result = agent.run_sync("Invoice INV-1042, Northwind Traders, 1,240.50")
+invoice = result.output
+print(invoice.number, invoice.total)</code></pre>
+        </div>
+
+<p>result.output is an Invoice instance, not a dict you re-parse. If the model omits a required field or sends a non-numeric total, validation fails loudly.</p>
+
+<p>A natural project is an invoice data extractor. Drop PDF text or raw OCR output in, get validated records out, and catch malformed input in tests instead of in accounting.</p>
+
+<p>### 6. OpenAI Agents SDK</p>
+
+<p>The OpenAI Agents SDK is OpenAI's framework for building agents with tools, handoffs, guardrails, and session state. It is the successor to the earlier assistants and functions experiments, and by late 2026 it was the most downloaded of the new agent frameworks. It is still 0.x software, which means pin your version and read the changelog before upgrades.</p>
+
+<p>It matters in 2026 because it sits in the pragmatic middle of the agent design space. For most jobs a single agent with a few tools is the right shape, and the SDK makes that a ten-line program. When the job outgrows one agent, handoffs let an agent pass control to a specialist, and the framework implements the protocol. Guardrails run before or after the model and can reject input before it reaches the model or output before it reaches the user. Sessions carry conversation state across calls, which is what a real product needs. Because this is OpenAI's own SDK, new model capabilities land here first, but the 0.x versioning means APIs have broken before; pin the version and treat each upgrade as a small migration.</p>
+
+<div class="code-container">
+          <button class="copy-btn">Copy</button>
+          <pre><code class="language-python">from agents import Agent, Runner, function_tool
+
+@function_tool
+def get_order_status(order_id: str) -&gt; str:
+    return f"Order {order_id} is out for delivery"
+
+agent = Agent(
+    name="Support",
+    instructions="Answer only from get_order_status. Never invent tracking info.",
+    tools=[get_order_status],
+)
+
+result = Runner.run_sync(agent, "Where is my order 99881?")
+print(result.final_output)</code></pre>
+        </div>
+
+<p>The @function_tool decorator turns a plain Python function into a tool the model can call, and Runner.run_sync runs the whole loop synchronously so it drops into scripts and notebooks without an event loop dance. For interactive products the same agent runs through the streaming path, which supports partial tool output and progress updates, so the live version is not a rewrite of the scripted one.</p>
+
+<p>A solid project is a support bot that checks order status against your order service, refuses to answer from memory, and uses a guardrail to route refund requests to a human. That last piece, knowing when to hand off, is the part that separates a demo from a tool. The handoff deserves its own test, because a bot that never escalates looks fine in the demo and fails in production.</p>
+
+<p>### 7. Google Agent Development Kit</p>
+
+<p>The Google Agent Development Kit, or ADK, is Google's code-first agent framework for Gemini and Vertex AI. Code-first means the agent's logic lives in Python classes and functions rather than in a visual builder. ADK 2.0, the release that made the framework hard to ignore this year, added graph-based workflows, where you define the agent's control flow as an explicit graph of steps instead of leaving it to the model.</p>
+
+<p>It matters in 2026 for teams that are already on Google Cloud, because it is the shortest path from a prototype to a running service. The same agent you run locally with adk run deploys to Cloud Run or Vertex Agent Engine, and it speaks the Model Context Protocol, so it can call the same MCP tools your other agents use. The graph workflow is what makes it interesting beyond the vendor convenience. In a plain loop, branching logic like "check the disk, then decide whether to clean" lives in prompt text, which is fragile. In ADK 2.0 that branch is a node in the graph, visible and testable. Each graph step can carry its own retry and fallback policy, so a failed API call retries at that step instead of restarting the whole agent.</p>
+
+<p>Two use cases dominate. An ops automation agent with explicit steps, checking a service, deciding whether to act, and escalating when it cannot. And a deployed agent service behind an API, which the CLI handles end to end, including the secrets and environment variables you would otherwise wire by hand.</p>
+
+<div class="code-container">
+          <button class="copy-btn">Copy</button>
+          <pre><code class="language-python">from google.adk.agents import Agent
+from google.adk.tools import function_tool
+
+@function_tool
+def check_disk(host: str) -&gt; str:
+    return "72% used"
+
+ops_agent = Agent(
+    name="ops_agent",
+    model="gemini-2.5-pro",
+    instructions="Check disk usage, then decide whether a cleanup is needed.",
+    tools=[check_disk],
+)</code></pre>
+        </div>
+
+<p>You run it with the CLI, adk run ops_agent, and deploy the same definition with the adk deploy command. Prototype and production share one codebase.</p>
+
+<p>A sensible project is an ops automation agent that checks a health endpoint, restarts a container when it is unhealthy, and files a ticket when the restart does not help. The graph makes each of those steps a named, reviewable stage.</p>
+
+<p>### 8. FastMCP</p>
+
+<p>FastMCP is the Python framework for building Model Context Protocol servers, and its fourth major version shipped this year. The maintainers claim about 70 percent of MCP servers run on it, their number, so treat it as directional rather than audited. It is the framework behind several official servers, including GitHub's and Slack's, which is a better credibility signal than any self-reported percentage. The framework also gathered a small ecosystem of helpers for auth and logging, which matters once a server leaves the laptop.</p>
+
+<p>It matters in 2026 because MCP stopped being a proposal and became the way tools plug into assistants. Every serious assistant, IDE extension, and agent runner now talks to MCP servers, and FastMCP is how most of those servers get written in Python. The API is intentionally small. You decorate functions with @mcp.tool and they become callable by any MCP client. You get resource and prompt definitions almost for free, and the framework handles the JSON-RPC transport, including the Streamable HTTP transport that became the default this year. One server definition then speaks to desktop assistants over stdio and to remote clients over HTTP, and the framework picks the transport.</p>
+
+<p>The part I use most is the in-memory client. Instead of starting a server process and connecting over a port, you can construct a Client around the server object directly and test tools in the same process. That makes tests fast and reliable, no subprocess management in CI. The same Client works against a running remote server, so the test code doubles as a smoke test for the deployed endpoint.</p>
+
+<div class="code-container">
+          <button class="copy-btn">Copy</button>
+          <pre><code class="language-python">from fastmcp import FastMCP, Client
+
+mcp = FastMCP("dev-tools")
+
+@mcp.tool
+def lint_file(path: str) -&gt; str:
+    """Run ruff on a file and return the findings."""
+    return "2 errors, 1 auto-fixable"
+
+async def test():
+    async with Client(mcp) as client:
+        result = await client.call_tool("lint_file", {"path": "app.py"})
+        print(result)</code></pre>
+        </div>
+
+<p>One server definition, and it works both as a real server over stdio or HTTP and as an in-process object for tests.</p>
+
+<p>A worthwhile project is an MCP server that wraps your local dev tools such as lint, tests, and git status. Any MCP client can then ask "what does the linter say about this change" and get a real answer.</p>
+
+<p>### 9. Smolagents</p>
+
+<p>Smolagents is Hugging Face's agent framework, and its distinguishing move is that the agent writes code instead of emitting JSON tool calls. A CodeAgent reasons by generating a small Python program, executing it in a sandbox, and reacting to the result. The sandbox answers the obvious safety question, because execution runs in Docker or WebAssembly instead of on the host.</p>
+
+<p>It matters in 2026 because code-acting turned out to be the right shape for data analysis agents. A JSON call chain has to name a tool for every step, which breaks down when the task is "load this, transform it, plot that". A program can express all of it in a few lines of Python, and the agent can inspect the output and write the next step. Combined with the Hugging Face Hub's tool registry and the ability to run on small local models, Smolagents became the default starting point for people who want an agent that does actual computation rather than conversation. The sandbox also reframes the safety conversation, because the question stops being whether to run agent code and becomes which sandbox profile the task warrants.</p>
+
+<p>Two uses carry most of the value. A code-writing agent for data analysis that reads a CSV, computes aggregates, and produces a chart. And multi-step reasoning where each step is a tool call or a short program, with the agent reading results between steps. The framework is model-agnostic, so the same agent runs against a local model with no code changes, which matters when cost or privacy rules out a hosted one.</p>
+
+<div class="code-container">
+          <button class="copy-btn">Copy</button>
+          <pre><code class="language-python">from smolagents import CodeAgent, HfApiModel, DuckDuckGoSearchTool
+
+agent = CodeAgent(
+    tools=[DuckDuckGoSearchTool()],
+    model=HfApiModel(),
+    max_steps=6,
+    sandbox="docker",
+)
+
+agent.run("Fetch 2026 price data, then compute the 30-day change.")</code></pre>
+        </div>
+
+<p>The agent will write a program that searches, loads, computes, and prints, and it will fix its own code when the sandbox returns an error.</p>
+
+<p>A good project is a self-writing analysis agent. Hand it a dataset and a question, and have it return both the answer and the script it used. Keeping the script is the point, because it turns a one-off answer into a reproducible analysis.</p>
+
+<h2 id="part-3-llm-apps-documents-and-data">Part 3: LLM Apps, Documents and Data</h2>
+
+<p>### 10. MarkItDown</p>
+
+<p>MarkItDown is Microsoft's document converter built for LLM ingestion. It turns PDFs, Office files, HTML, and images into clean Markdown, which makes it the natural first step in any pipeline that feeds documents into a model. The project crossed about 86,000 GitHub stars during 2026, which is a lot of attention for a converter, and the attention is earned. The CLI and a small plugin model let teams add their own formats without forking the library, which is why it shows up in so many pipelines.</p>
+
+<p>It matters in 2026 because retrieval pipelines live or die on document quality, and most real documents arrive as PDFs and Office files that are hostile to chunking. A raw PDF extraction often produces broken tables, missing headings, and interleaved text that destroys meaning. MarkItDown maps the document structure to Markdown, so headings become headings, tables become tables, and a chunker can actually use the document's own organization. It also handles the OCR path for scanned pages, which covers the documents that libraries and archives keep sending. It is not a general-purpose scraper, and the scope discipline is the point. What it does, it does consistently across file types, which matters more in a pipeline than peak quality on a single format.</p>
+
+<p>The classic uses are feeding PDFs and Office files into LLM pipelines, and structuring a research archive so it is searchable. It is a drop-in step. Convert everything in a folder to Markdown, then embed the Markdown instead of the raw files.</p>
+
+<div class="code-container">
+          <button class="copy-btn">Copy</button>
+          <pre><code class="language-bash">markitdown quarterly-report.pdf &gt; report.md</code></pre>
+        </div>
+
+<p>The Python API is just as small. MarkItDown().convert("report.pdf").text_content gives you the Markdown string in code, which is what a batch pipeline needs.</p>
+
+<p>A solid project is a batch document-cleaning pipeline for a corpus. Walk a folder of PDFs and Office files, convert each to Markdown, strip headers and footers that repeat on every page, and write clean files for embedding. You will notice the quality difference the first time a question about a table in the middle of a report gets answered correctly. Run the conversion in CI so every new document lands in the archive already converted, and a parsing failure shows up as a broken build rather than as silent garbage in the index.</p>
+
+<p>### 11. LangExtract</p>
+
+<p>LangExtract is Google's structured extraction library. You declare the shape of what you want as a schema, and the library handles the rest, from prompt construction to validation and retries. It is built for long documents, where the cost of stuffing a whole contract into a context window is real, and it works with Gemini models on the cloud side or with local models through provider plugins.</p>
+
+<p>It matters in 2026 because extraction became a declared contract instead of a prompt-engineering exercise. The old way was a careful prompt telling the model to return JSON, followed by code that hoped the JSON was valid. LangExtract inverts that. The schema is the specification, the model is the executor, and validation is not optional. It chunks long inputs and extracts across the chunks, which is where the long-document optimization shows up. For a contract or a regulatory filing, sending one schema and getting structured rows back beats pasting the whole document into a chat window. The library also records which source document and paragraph each extracted row came from, which matters when a value has to be traced back to its origin for review. The provider abstraction matters for compliance too, because the same schema runs against Gemini in the cloud or against a local model behind a firewall, and the extraction code does not change.</p>
+
+<p>Two use cases carry most of the value. Entity detection over a corpus, pulling names, dates, and amounts out of thousands of documents. And schema-constrained extraction from contracts, where the output must fit a fixed shape or be flagged.</p>
+
+<div class="code-container">
+          <button class="copy-btn">Copy</button>
+          <pre><code class="language-python">from langextract import ExtractionPipeline
+from pydantic import BaseModel
+
+class ContractClause(BaseModel):
+    party_a: str
+    party_b: str
+    termination_days: int | None
+
+pipeline = ExtractionPipeline(schema=ContractClause, model="gemini-2.5-flash")
+rows = pipeline.extract_many(contract_texts)</code></pre>
+        </div>
+
+<p>The pipeline returns validated ContractClause objects or explicit failures, and the local-model plugin path lets you run the same schema against an Ollama model when the document cannot leave the building.</p>
+
+<p>A natural project is a contract clause extractor. Point it at a folder of agreements, get a table of parties and termination terms, and let a reviewer scan the differences instead of rereading every contract.</p>
+
+<p>### 12. GPT Pilot / Pythagora</p>
+
+<p>GPT Pilot is the AI developer companion from Pythagora, and it has been around long enough to have an opinion about how AI should write software. Instead of autocompleting the next line, it owns the whole feature. It asks clarifying questions first, then writes the code and runs it. When the run fails, it reads the error output and fixes what broke, then explains what changed and why. It can also generate documentation from existing code, which is the mode I would reach for first, because the codebase exists and the docs do not.</p>
+
+<p>It matters in 2026 because the center of gravity in AI coding moved from completion to task ownership. Autocomplete fills the next token; GPT Pilot starts from a spec and ends with a working feature. The approach has limits, and the tool is honest about them. It works best when the task is well scoped, and the generated code still needs a human review before it goes anywhere near production. What it removes is the blank page, which for a lot of features is the hard part. The tool positions itself to be reviewed rather than merged blindly. The generated code is a strong first draft that happens to run, and the review is where the human earns the salary.</p>
+
+<p>The practical uses are bootstrapping a feature from a spec, and generating documentation from code that nobody got around to documenting. It runs as a CLI and works alongside your existing editor rather than replacing it.</p>
+
+<div class="code-container">
+          <button class="copy-btn">Copy</button>
+          <pre><code class="language-bash">gpt-pilot
+# answer the setup questions, then paste a spec:
+# "Add a /health endpoint that reports database connectivity and uptime."
+# gpt-pilot writes the code, runs it, fixes failures, and explains the result.</code></pre>
+        </div>
+
+<p>The workflow is deliberately interactive. The clarifying questions happen before the code, which is where most of the value is, because a bad spec produces a confident wrong feature.</p>
+
+<p>A good project is scaffolding a small REST service from a spec and then reading every line it generates. The exercise teaches you what the tool is good at, and more usefully, what it is bad at. A useful variation is pointing it at a legacy module and asking for a test suite, because that forces it to read the code before it changes it.</p>
+
+<p>### 13. Data Formulator</p>
+
+<p>Data Formulator is a Microsoft Research project that turns intent and data into charts through an interactive agent workflow. You load a dataset and describe the chart you want in plain language. The agent picks the fields and applies the data transformation the chart needs, then builds the visualization. If the result is wrong, you steer it with follow-up instructions instead of switching to a charting library and starting over.</p>
+
+<p>It matters in 2026 because the bottleneck in exploratory analysis is often the chart setup, not the analysis itself. Turning "show me monthly revenue by region" into a working grouped chart means picking fields, reshaping data, and choosing encodings. Data Formulator takes that whole step off the table and makes the intent the interface. Under the hood the agent produces a Vega-Lite specification, so the result is a real chart you can export and refine, not a screenshot. The transformations it chose, the pivot or the aggregation, are visible in the spec and can be corrected directly. It is a research artifact more than a production tool, so treat it as a preview of where data analysis UIs are going rather than as infrastructure. The app runs locally, so the data never leaves your machine, which matters for the workbooks that nobody is allowed to copy.</p>
+
+<p>The two uses that stand out are natural-language charting and guided exploration, where you refine the mapping between data and chart interactively. It is a desktop-style tool rather than a library, so the snippet is the launch command.</p>
+
+<div class="code-container">
+          <button class="copy-btn">Copy</button>
+          <pre><code class="language-bash">pip install data-formulator
+data-formulator
+# load sales.csv, type: "broken line chart of monthly revenue split by region"</code></pre>
+        </div>
+
+<p>The agent builds the transformation and the chart, and you iterate from there. From an existing chart you can ask for the breakdown by a new dimension, and the agent re-derives the transformation instead of you rebuilding the chart by hand.</p>
+
+<p>A worthwhile project is an ad-hoc sales exploration dashboard for a small team. Load the quarterly export and answer the questions that come up in meetings, live, instead of preparing charts by hand beforehand.</p>
+
+<p>### 14. Morphik Core</p>
+
+<p>Morphik Core is a document platform for visually rich data. It stores, searches, and analyzes PDFs, images, and video, with an SDK for code and a web console for browsing what is stored. Documents are parsed and embedded when ingested, so search works over content and structure rather than over filenames.</p>
+
+<p>It matters in 2026 because RAG pipelines got good at text and stayed bad at documents. Most real documents carry meaning in tables, diagrams, and figures, and a plain chunker throws that away. Morphik handles those formats without a hand-built chain of OCR, layout parsing, and figure captioning. For research teams that work with papers, the payoff is search that can find a specific figure's content, not just the page it sits on. Metadata filters narrow the search to a date range, a document type, or a project folder, which keeps a growing corpus usable.</p>
+
+<p>The main uses are multimodal RAG and research-document search. The SDK covers ingestion and querying, and the console is the layer where a non-engineer can browse what the corpus contains and inspect what the retriever found. The console also shows the extracted layout and text for each document, which is how you catch a parsing failure before it poisons retrieval.</p>
+
+<div class="code-container">
+          <button class="copy-btn">Copy</button>
+          <pre><code class="language-python">from morphik import MorphikClient
+
+db = MorphikClient()
+db.ingest("attention-paper.pdf")
+
+hits = db.search("diagram of the attention mechanism")
+for hit in hits:
+    print(hit.snippet)</code></pre>
+        </div>
+
+<p>Ingest a paper, search for a concept, and get the passage and the figure context back out.</p>
+
+<p>A natural project is a paper-and-figure research assistant that answers questions across a folder of papers, citing the figure or table it used for the answer. That citation requirement is what makes it a tool rather than a demo. Start with one paper at a time and check whether the figure citations survive into the answers.</p>
+
+<p>### 15. ChainForge</p>
+
+<p>ChainForge is a visual prompt engineering and hypothesis testing tool. You build a graph of prompts, models, and variables, run the combinations, and compare the outputs side by side. Each node in the graph is a prompt template, a model, or a data source, and the edges are the runs. One graph can sweep a prompt across three models and five temperature settings in a single pass. Scoring is part of the flow. You can score outputs with custom metrics and see which prompt and model combination actually performs.</p>
+
+<p>It matters in 2026 because choosing a model and a prompt became a decision you can test instead of a vibe check. ChainForge treats the choice as an experiment. Vary the prompt phrasing, vary the temperature, run the same input across several models, and look at the outputs in one place. The robustness question, whether a prompt works when the input wording shifts, is the question it answers best. A prompt that nails one example and fails on the next is exactly the failure mode this tool surfaces. It also keeps every output on record, so a later prompt change is compared against a saved baseline instead of against memory.</p>
+
+<p>Use cases are comparing model outputs side by side, and prompt robustness testing across phrasings. It runs as a local web app, so it is a UI tool rather than a library. The evaluation nodes accept Python functions, so a scoring rule like "must name a number and a source" is a few lines of code, not a survey.</p>
+
+<div class="code-container">
+          <button class="copy-btn">Copy</button>
+          <pre><code class="language-bash">pip install chainforge
+chainforge serve
+# template prompt with {{topic}}, add gpt-4o and gemini-2.5-pro,
+# run, compare side by side, score on "mentions a number and a source".</code></pre>
+        </div>
+
+<p>The templates and variables make it easy to run the same structure across many inputs and models.</p>
+
+<p>A good project is a prompt evaluation harness for a product feature. Automate the runs, score the outputs, and commit the results so the prompt changes are reviewable like code changes. The graphs themselves live in the repo, which turns the harness into documentation of why a prompt is written the way it is.</p>
+
+<p>### 16. MostlyAI</p>
+
+<p>MostlyAI generates synthetic data that keeps the statistical properties of a real dataset while removing the privacy risk. You train a generative model on the original data, then sample as many synthetic rows as you need. The open-source Python SDK wraps the whole flow, and the hosted platform adds evaluation and larger workloads.</p>
+
+<p>It matters in 2026 because test data with real shapes but no personal information became more valuable as privacy rules tightened. Every pipeline needs fixtures, and the fixtures kept containing customer data because nobody had a practical way to make fake data that behaves like real data. MostlyAI closes that gap. The synthetic rows match distributions and correlations closely enough for tests, and none of them are real people. The SDK reports per-column quality metrics, so you can see which fields the synthetic data reproduces accurately and which drift. That stops the blind-trust problem synthetic data usually has, because the decision to use it becomes measurable. The second use case is augmentation, where a small dataset is too small to train on and the synthetic extension makes the model work. A third use is safe sharing. A synthetic copy of a sensitive table can go to a contractor or a benchmark without the negotiation that the real data would trigger. The evaluation reports double as evidence for auditors, because they show what the synthetic data preserves and what it hides.</p>
+
+<div class="code-container">
+          <button class="copy-btn">Copy</button>
+          <pre><code class="language-python">from mostlyai.sdk import MostlyAI
+
+mostly = MostlyAI()
+synth = mostly.train("customers", data=customers_df)
+sample = synth.generate(10_000)</code></pre>
+        </div>
+
+<p>Train once on the real distribution, generate ten thousand rows on demand, and keep the real data out of CI entirely.</p>
+
+<p>A sensible project is a synthetic dataset for an ML pipeline test suite. Train on the real distribution, generate unlimited test rows, and wire them into the test fixtures so no production data ever touches the test environment.</p>
+
+<h2 id="part-4-developer-tooling">Part 4: Developer Tooling</h2>
+
+<p>### 17. uv</p>
+
+<p>uv is the single Rust binary from Astral that replaces pip, virtualenv, pip-tools, and most of what pyenv does. It manages Python versions, creates environments, installs packages, and writes lockfiles, all from one command. Adoption hit 11 percent in the 2025 PSF and JetBrains Python Developers Survey, and by late 2026 the project was seeing roughly 128 million downloads in a 30-day window. Earlier in the year OpenAI acquired Astral, so uv, Ruff, and ty now share a parent company with the model vendor.</p>
+
+<p>The acquisition is the 2026 story. The community spent the year arguing about what an OpenAI-owned package manager means, and the honest answer is that nobody knows yet. What is observable is that the tools kept shipping on their normal cadence, the code stays open source, and uv runs entirely on your machine, so the blast radius of any corporate strategy change is small. The practical case for uv never depended on the ownership. It is the fastest way to go from an empty directory to a reproducible environment.</p>
+
+<p>The day-to-day uses are project scaffolding and reproducible environments. uv init creates a project with a pyproject.toml, uv add installs a dependency and records it with a pinned version, and uv run executes a script inside the project environment so you never think about activating a virtualenv again. The ad-hoc runner, uv run --with polars, installs a dependency for a single run, which makes a throwaway analysis reproducible without a pyproject commit. The lockfile is the part that matters for teams. It pins the entire dependency tree, so uv sync on another machine reproduces the environment exactly.</p>
+
+<div class="code-container">
+          <button class="copy-btn">Copy</button>
+          <pre><code class="language-bash">uv init sales-report
+cd sales-report
+uv add polars duckdb
+uv run python report.py</code></pre>
+        </div>
+
+<p>Three commands, and a new machine can rebuild the same environment with uv sync.</p>
+
+<p>A worthwhile project is a reproducible demo project. Initialize it with uv, add dependencies, commit the lockfile, and verify that a fresh clone with uv sync runs the demo without any manual setup. That one workflow is what makes uv more than a faster pip. It also manages the Python interpreter itself, so uv python install 3.12 gives a fresh machine the right runtime along with the right packages.</p>
+
+<p>### 18. Ruff</p>
+
+<p>Ruff is the linter and formatter in one Rust binary from Astral, and it became the default for new Python projects. By late 2026 it was pulling roughly 304 million downloads in a 30-day window. It replaced the old arrangement where a project needed flake8 for linting, black for formatting, and isort for import order, with a single command that does all three at native speed.</p>
+
+<p>It matters in 2026 because linting and formatting stopped being separate decisions. The ruff check command lints with autofix, so a huge share of findings are corrected by the tool itself, and ruff format settles the formatting question without a config debate. The preview rule set lets new lint categories roll in before they are stabilized, which keeps the tool current with the ecosystem's changing idioms. After the OpenAI acquisition the shipping pace did not visibly change, which for a tool that lives in every CI pipeline is the property that actually matters. The default rule set is useful without a config file, so a new project gets real checks on day one, and teams that want more discipline can graduate to stricter sets over time.</p>
+
+<p>The two uses that cover most teams are CI lint gates with autofix, and formatting standardization. A CI step that runs ruff check and fails on unfixable findings keeps style issues out of review, and ruff format in pre-commit or a format check in CI keeps the codebase uniformly formatted without anyone being the formatting police. Both commands are fast enough to run on every save in the editor, which is where the formatting argument quietly ends.</p>
+
+<div class="code-container">
+          <button class="copy-btn">Copy</button>
+          <pre><code class="language-bash">ruff check . --fix
+ruff format .</code></pre>
+        </div>
+
+<p>The first command reports and fixes lint findings; the second normalizes formatting. In CI you run ruff format --check instead of the plain formatter, so the gate is read-only.</p>
+
+<p>A good project is a pre-commit setup for an existing repo. Add Ruff, run check --fix and format once, then enforce both in CI. The cleanup pass on day one is usually small, and the gate keeps it that way.</p>
+
+<p>### 19. ty</p>
+
+<p>ty is Astral's type checker and language server, built on the same Rust parsing machinery as Ruff. It has been in beta since December 2025, with a stable release planned later this year. It takes a different stance from the established checkers. Instead of trying to be mypy-compatible in behavior, it checks what it is confident about and reports only findings it trusts, which keeps its feedback fast and low in false positives.</p>
+
+<p>It matters in 2026 because most Python codebases have no type checking at all, and the existing checkers made the first step expensive. Running mypy on a codebase with no annotations produces a wall of errors and demands a config project before any value shows. ty works the other way. Install it, run ty check, and get a small set of useful findings. Its incremental type-checking modes, from a permissive default up to a strict fail mode, let a team type its code gradually without a big-bang migration. The language server gives the same diagnostics in the editor, which is where the daily value lives. Because ty shares Ruff's parser, it understands new syntax the day it ships, and its diagnostic tiers can be tuned per directory, so a legacy package stays lenient while new code is strict.</p>
+
+<p>The uses are editor diagnostics and CI type checks with a progressive config. In the editor you see real problems as you type. In CI you start with the warning mode and move to failure mode per module as the code improves.</p>
+
+<div class="code-container">
+          <button class="copy-btn">Copy</button>
+          <pre><code class="language-bash">uv tool install ty
+ty check</code></pre>
+        </div>
+
+<p>Astral ships ty through uv itself, which is fitting. The same tool that manages your environment installs the checker that validates your types.</p>
+
+<p>A natural project is gradual typing on an existing codebase. Turn on ty in its permissive mode, fix the findings at the top of the list, and tighten the configuration module by module while watching the count of real bugs the checker catches. The point is not typing everything. The point is that the first hour with ty produces value, which is why teams keep it. The language server speaks LSP, so the same checking works in any editor that supports it, which covers most of the market.</p>
+
+<p>### 20. Pyrefly</p>
+
+<p>Pyrefly is Meta's type checker written in Rust, and it reached version 1.0 in 2025 and 1.4 by the end of 2026. It is the default type checker for Instagram's roughly 20 million lines of Python, which makes it one of the most battle-tested tools on this list. Meta also ships a one-command migration from mypy config, which lowers the switching cost considerably. The checker keeps an incremental cache between runs, so repeat checks on a large repo reuse the previous analysis instead of re-reading the whole tree.</p>
+
+<p>It matters in 2026 because it proved the case for Rust type checkers at a scale nobody else could claim. On a large monorepo, the incremental check time of the older tools is the thing that makes developers skip the check entirely, which defeats the purpose. Pyrefly was built with latency as a first-class requirement and then exercised against a codebase the size of a small country. The team dogfoods it in Meta's own monorepo CI, so a false positive at that scale surfaces within a day, a quality bar most open-source checkers never reach. The 1.0 line removed the last reason for a non-Meta team to wait. It checks the code you actually have, it is fast enough to run on every save, and the migration path means you do not need to rewrite your typing setup to try it.</p>
+
+<p>The two uses that stand out are fast checking on large repositories and migrating from mypy. The migration command reads the existing mypy configuration and produces a pyrefly.toml, so the first run is a matter of minutes, not a config project. Editor integration matters as much as the CLI. The language server surfaces problems in the file you are editing with the same fast engine, which turns the checker from a CI chore into a live tool.</p>
+
+<div class="code-container">
+          <button class="copy-btn">Copy</button>
+          <pre><code class="language-toml"># pyrefly.toml
+[tool.pyrefly]
+preset = "default"</code></pre>
+        </div>
+
+<p>With the preset set, the check is one command.</p>
+
+<div class="code-container">
+          <button class="copy-btn">Copy</button>
+          <pre><code class="language-bash">pyrefly check</code></pre>
+        </div>
+
+<p>The per-module strictness settings let a team keep loose mode for legacy code while enforcing strict mode on the modules that matter most.</p>
+
+<p>A sensible project is typing for a Django app. Run the mypy migration, set the default preset, and tighten module by module as the check times stay short. The Django model and view layer is where the payoff shows most, because it is where runtime attribute errors used to hide. The migration covers the common mypy options, and the few settings you adjust by hand fit on one commit.</p>
+
+<h2 id="conclusion">Conclusion</h2>
+
+<p>This list is a starting point, and a verdict is something you earn by building. Twenty packages is a lot to try, so start from the problem in front of you, not from the headlines.</p>
+
+<p>The data and analytics group is the most settled. If your data outgrows pandas or lives in Parquet, Polars and DuckDB will cover the compute, and Narwhals keeps the code portable between them. The AI agent group is the most crowded, which is a good reason to choose by constraint, with Pydantic AI for strict output shapes, the OpenAI Agents SDK for handoffs and guardrails, ADK for Google Cloud deployments, FastMCP for serving tools, and Smolagents for code-writing agents. The document group is where boring is good. Ingestion, extraction, and synthetic data tools make the rest of a pipeline reliable. The tooling group is the one to adopt first, because uv, Ruff, ty, and Pyrefly change how every other package on this list gets installed, checked, and shipped.</p>
+
+<p>One warning applies across all four groups. Check the version and status before you adopt. ty is still pre-1.0. The OpenAI Agents SDK is still 0.x, so pin it. DuckDB 2.0 introduced breaking changes from 1.x, so read the migration guide before you bump it. The Astral tools now sit under OpenAI, and their long-term trajectory is anyone's guess, which is another reason to keep environments pinned and reproducible.</p>
+
+<p>A year that ended with acquisitions and major version bumps is a good year to be conservative about the next one. The package worth installing is the one you can pin, reproduce, and rebuild from a lockfile in 2027. Everything else on this list is a candidate, and a candidate becomes a commitment only when you ship with it.</p></section>
+
+      
+      
+
+      <div class="cite-block">
+        <strong>Cite this essay</strong>
+        <pre id="citation-text"></pre>
+        <button class="copy-btn" id="copy-citation" style="position:static;">Copy citation</button>
+      </div>
+
+      <p class="secondary discuss-link">
+        <a href="https://github.com/zfrqbl/zfrqbl-website/discussions" rel="noopener">Discuss this essay on GitHub</a>
+      </p>
+
+      
+    </article>
+  </main>
+
+  <footer class="container site-footer">
+    <small class="secondary">© <script>document.write(new Date().getFullYear())</script> ZFRQBL - Icons by Lucide (MIT).</small>
+  </footer>
+
+  <script>
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    });
+
+    document.querySelectorAll('.copy-btn').forEach(button => {
+      if (button.id === 'copy-citation') return;
+      button.addEventListener('click', () => {
+        const container = button.closest('.code-container');
+        if (!container) return;
+        const code = container.querySelector('code').innerText;
+        navigator.clipboard.writeText(code).then(() => {
+          button.innerText = 'Copied!';
+          setTimeout(() => button.innerText = 'Copy', 2000);
+        });
+      });
+    });
+
+    document.querySelectorAll('pre[class*="language-"]').forEach(pre => {
+      const cls = [...pre.classList].find(c => c.startsWith('language-'));
+      if (cls) {
+        const lang = cls.replace('language-', '').replace('prism-', '');
+        const container = pre.closest('.code-container') || pre.parentElement;
+        if (container && !container.querySelector('.code-lang')) {
+          const span = document.createElement('span');
+          span.className = 'code-lang';
+          span.textContent = lang;
+          container.prepend(span);
+        }
+      }
+    });
+
+    document.querySelectorAll('main h2[id], main h3[id], main h4[id]').forEach(heading => {
+      const anchor = document.createElement('a');
+      anchor.href = `#${heading.id}`;
+      anchor.className = 'heading-anchor';
+      anchor.setAttribute('aria-label', 'Permalink');
+      anchor.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigator.clipboard.writeText(window.location.href.split('#')[0] + `#${heading.id}`);
+        anchor.classList.add('copied');
+        setTimeout(() => anchor.classList.remove('copied'), 2000);
+        history.replaceState(null, '', `#${heading.id}`);
+      });
+      heading.prepend(anchor);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.key === 't' || e.key === 'T') {
+        document.getElementById('theme-toggle')?.click();
+      }
+    });
+
+    (function () {
+      const citeEl = document.getElementById('citation-text');
+      const copyBtn = document.getElementById('copy-citation');
+      if (!citeEl) return;
+
+      const title = document.querySelector('meta[property="og:title"]')?.content || document.title.replace(/\s*[—|]\s*ZFRQBL.*$/, '');
+      const url = document.querySelector('link[rel="canonical"]')?.href || location.href;
+      const author = document.querySelector('meta[name="author"]')?.content || 'Zafar';
+      const timeEl = document.querySelector('time[datetime]');
+      const year = timeEl ? new Date(timeEl.getAttribute('datetime')).getFullYear() : new Date().getFullYear();
+      const slug = (location.pathname.replace(/\/$/, '').split('/').pop() || 'essay').replace(/[^a-z0-9]+/gi, '_');
+
+      citeEl.textContent = `@misc{zfrqbl_${slug}_${year},\n  author = {${author}},\n  title  = {${title}},\n  year   = {${year}},\n  url    = {${url}}\n}`;
+
+      copyBtn?.addEventListener('click', () => {
+        navigator.clipboard.writeText(citeEl.textContent).then(() => {
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => copyBtn.textContent = 'Copy citation', 2000);
+        });
+      });
+    })();
+  </script>
+
+  <script defer src="/vendor/prism.min.js"></script>
+  <script defer src="/vendor/prism-python.min.js"></script>
+  <script defer src="/vendor/prism-javascript.min.js"></script>
+  <script defer src="/vendor/prism-bash.min.js"></script>
+  <script defer src="/vendor/prism-sql.min.js"></script>
+  <script defer src="/vendor/prism-markdown.min.js"></script>
+</body>
+</html>
